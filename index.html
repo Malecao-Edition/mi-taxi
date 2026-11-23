@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="TaxiTracker">
-    <title>TaxiTracker v3.3</title>
+    <title>TaxiTracker v3.5</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +37,11 @@
             /* COLOR CELESTE PASTEL */
             --pastel-blue: #7ad1f5;
             --pastel-blue-bg: rgba(122, 209, 245, 0.16);
+            --electric-blue: #244bff;
+            --route-nuevo-chimbote: 182,232,255;
+            --route-chimbote: 255,232,163;
+            --route-santa: 193,237,189;
+            --route-neutral: 193,200,214;
             --font-text: 'Inter', sans-serif;
             --font-title: 'Montserrat', sans-serif;
         }
@@ -74,7 +79,7 @@
         .shift-timer { font-family: var(--font-title); font-size: 24px; font-weight: 800; color: var(--text-main); }
         .shift-meta { font-size: 12px; color: var(--text-muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
         .shift-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; }
-        .btn-shift-start { background: var(--green); color: #000; font-family: var(--font-title); font-weight: 700; border: none; padding: 14px; border-radius: 12px; width: 100%; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-shift-start { background: var(--electric-blue); color: #fff; font-family: var(--font-title); font-weight: 700; border: none; padding: 14px; border-radius: 12px; width: 100%; cursor: pointer; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 16px rgba(36,75,255,0.32); }
         .btn-shift-end { background: var(--red); color: #fff; font-family: var(--font-title); font-weight: 700; border: none; padding: 10px 14px; border-radius: 10px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; }
         .btn-shift-adjust { background: #2c2c35; color: white; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 12px; font-size: 12px; cursor: pointer; font-weight: 600; }
 
@@ -143,19 +148,42 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .route-selector { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 5px; position: relative; }
+        [data-from="nuevo-chimbote"] { --route-from: var(--route-nuevo-chimbote); }
+        [data-from="chimbote"] { --route-from: var(--route-chimbote); }
+        [data-from="santa"] { --route-from: var(--route-santa); }
+        [data-to="nuevo-chimbote"] { --route-to: var(--route-nuevo-chimbote); }
+        [data-to="chimbote"] { --route-to: var(--route-chimbote); }
+        [data-to="santa"] { --route-to: var(--route-santa); }
+
+        .route-panel { background: linear-gradient(150deg, #202634, var(--card-bg) 70%); border-color: #333e54; }
+        .route-panel .section-title { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); min-height: 34px; color: #eef3ff; font-size: 12px; letter-spacing: .5px; gap: 4px; }
+        .route-panel .section-title > span { grid-column: 2; display: flex; align-items: center; gap: 7px; }
+        .route-panel .section-title > span i { color: #9abaff; }
+        .route-panel .edit-mode-btn { grid-column: 3; justify-self: end; color: #c4d6ff; background: #2a3448; border-radius: 9px; padding: 8px; }
+        .route-panel .edit-mode-btn[hidden] { display: none; }
+        .route-selector { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; position: relative; }
         .route-card-wrap { position: relative; display: flex; flex-direction: column; gap: 7px; }
-        .btn-route { background: #2c2c35; color: var(--text-main); border: 1px solid transparent; padding: 12px 5px; border-radius: 12px; font-size: 12px; font-weight: 500; cursor: pointer; min-height: 62px; }
-        .btn-route:active { transform: scale(0.97); background: #3a3a45; }
+        .btn-route { position: relative; display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 7px; text-align: center; background: #272e3c; color: var(--text-main); border: 1px solid #3c465d; border-radius: 13px; padding: 10px 9px; font-size: 12px; cursor: pointer; min-height: 80px; }
+        .btn-route:active { transform: scale(0.97); }
+        .route-new { grid-column: 1 / -1; display: block; min-height: 44px; border: 1px dashed var(--yellow); color: var(--yellow); text-align: center; }
+        .route-new[hidden] { display: none; }
+        .route-label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; font-weight: 750; overflow-wrap: anywhere; }
+        .route-arrow { color: #b4c1d9; font-size: .9em; }
+        .btn-route .route-label { justify-content: center; }
+        .route-origin { color: rgb(var(--route-from, 255,255,255)); }
+        .route-destination { color: rgb(var(--route-to, 255,255,255)); }
+        .route-metrics { color: #b6c2d7; font-size: 10px; line-height: 1.35; }
         .route-edit-actions { display: none; grid-template-columns: repeat(3, 1fr); gap: 5px; }
         .editing .route-edit-actions { display: grid; }
         .route-mini-btn { border: none; border-radius: 9px; padding: 7px 4px; background: #3a3a45; color: white; font-size: 11px; font-weight: 800; cursor: pointer; }
         .route-mini-btn.danger { background: var(--red); }
         .route-mini-btn:disabled { opacity: .35; cursor: default; }
 
-        .active-vuelta-card { display: none; background: var(--blue-bg); border: 1px solid var(--blue); border-radius: 16px; padding: 20px; text-align: center; }
+        .active-vuelta-card { display: none; background: #222b3b; border: 1px solid #435779; border-radius: 14px; padding: 16px; text-align: center; }
         .active-vuelta-card.active { display: block; }
-        .vuelta-name { font-size: 18px; color: var(--blue); margin-bottom: 5px; }
+        .vuelta-name { font-size: 17px; margin-bottom: 5px; }
+        .vuelta-name .route-label { justify-content: center; }
+        .vuelta-label { font-size: 11px; color: #b6c2d7; margin-top: 13px; }
         .vuelta-income { font-size: 36px; color: var(--green); margin: 10px 0; font-variant-numeric: tabular-nums; }
         .btn-end-vuelta { background: var(--red); color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; width: 100%; font-size: 15px; margin-top: 10px; font-family: var(--font-text); }
 
@@ -170,6 +198,7 @@
         .btn { border: none; border-radius: 14px; padding: 16px 5px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: var(--font-title); }
         .btn:active { transform: scale(0.95); }
         .btn-income { background-color: var(--green-bg); color: var(--green); border: 1px solid rgba(52, 199, 89, 0.3); position: relative; }
+        .btn-income.taxi-quick { gap: 6px; background: var(--yellow-bg); color: #ffe29b; border-color: rgba(255,214,10,0.35); }
         
         /* BOTONES DE COMBUSTIBLES Y GASTOS (GLP PLOMO) */
         .fuel-buttons-grid {
@@ -241,11 +270,10 @@
             color: var(--yellow);
         }
 
-        .sync-actions-container {
+        .expense-cloud-actions {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
-            margin-top: 5px;
         }
         .btn-sync {
             width: 100%;
@@ -264,8 +292,12 @@
             text-align: center;
         }
         .btn-sync:active { transform: scale(0.98); }
-        .btn-sync-cloud { background: #2c2c35; color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.12); }
-        .btn-sync-shift { background: linear-gradient(135deg, #34c759, #28a745); color: #000; box-shadow: 0 4px 15px rgba(52, 199, 89, 0.25); }
+        .btn-sync-cloud { background: #263653; color: #dce8ff; border: 1px solid #415a82; }
+        .btn-sync-shift { background: var(--green-bg); color: #b0f1c2; border: 1px solid rgba(52,199,89,0.34); }
+        .btn-sync:disabled { opacity: .65; cursor: wait; }
+        dialog.modal-card { margin: auto; color: var(--text-main); width: calc(100% - 36px); }
+        dialog.modal-card::backdrop { background: rgba(0,0,0,0.72); }
+        .cloud-options { display: grid; gap: 9px; }
 
         .edit-mode-btn { background: none; border: none; color: var(--blue); font-size: 12px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 5px; }
         .delete-badge { display: none; position: absolute; top: -6px; right: -6px; background: var(--red); color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 12px; line-height: 22px; text-align: center; font-weight: bold; }
@@ -292,6 +324,14 @@
         .day-cell.negative .day-net { color: var(--red); }
         .day-cell.selected { outline: 2px solid var(--yellow); background: rgba(255,214,10,0.14); }
         .day-cell.today .day-number:after { content: ""; display: block; width: 5px; height: 5px; background: var(--yellow); border-radius: 50%; margin: 3px auto 0; }
+        #month-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+        #month-grid .day-cell { min-height: 50px; }
+        #month-grid .day-net { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .day-fuel-icons { display: flex; justify-content: center; gap: 4px; font-size: 10px; line-height: 1; }
+        .fuel-legend { display: flex; justify-content: flex-end; gap: 12px; margin-top: 9px; color: #c7cbd6; font-size: 11px; }
+        .fuel-legend i { margin-right: 3px; }
+        .fuel-icon-glp { color: var(--lead); }
+        .fuel-icon-gasolina { color: #ff7870; }
 
         .diary-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
         .diary-mini-card { background: rgba(0,0,0,0.24); border: 1px solid rgba(255,255,255,0.06); border-radius: 14px; padding: 10px 8px; text-align: center; }
@@ -306,7 +346,8 @@
         .records-panel { background: var(--card-bg); border-radius: 18px; padding: 16px; border: 1px solid rgba(255,255,255,0.05); }
         .record-card { background: #24242c; border-radius: 14px; padding: 12px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); }
         .record-main { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-        .record-title { font-weight: 800; font-family: var(--font-title); font-size: 13px; margin-bottom: 4px; }
+        .record-main > div:first-child { min-width: 0; }
+        .record-title { font-weight: 800; font-family: var(--font-title); font-size: 13px; margin-bottom: 4px; overflow-wrap: anywhere; }
         .record-meta { font-size: 11px; color: var(--text-muted); line-height: 1.5; }
         .record-amount { font-family: var(--font-title); font-weight: 800; font-size: 15px; white-space: nowrap; }
         .record-amount.inc { color: var(--green); }
@@ -314,7 +355,17 @@
         .record-amount.info { color: var(--blue); }
         .record-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
         .record-actions.summary-actions { grid-template-columns: repeat(3, 1fr); }
-        .route-summary-card { background: linear-gradient(135deg, rgba(10,132,255,0.16), rgba(122,209,245,0.15)); border: 1px solid rgba(10,132,255,0.22); }
+        .route-tint, .modal-card.route-tint, .btn-route.route-tint, .active-vuelta-card.route-tint {
+            background-color: #18191f;
+            background-image: linear-gradient(105deg,
+                rgba(var(--route-from, var(--route-neutral)), 0.18) 0%,
+                transparent 49%,
+                rgba(var(--route-to, var(--route-neutral)), 0.16) 100%);
+        }
+        .route-summary-card.route-tint, .modal-card.route-tint { border-color: rgba(255,255,255,0.14); }
+        .btn-route.route-tint:active { border-color: #697a9a; }
+        .route-summary-card .record-meta, #summary-edit-modal .field-label { color: #c7cbd6; }
+        .record-title i, .detail-row span i { margin-right: 3px; }
         .route-total-pill { background: rgba(52,199,89,0.14); color: var(--green); border-radius: 999px; padding: 7px 10px; font-family: var(--font-title); font-weight: 800; white-space: nowrap; }
         .route-detail-list { display: none; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); padding-top: 10px; }
         .route-detail-list.show { display: block; }
@@ -487,6 +538,19 @@
 
         .stat-row { display: flex; justify-content: space-between; margin-top: 10px; font-size: 13px; align-items: center; }
         .chart-container { position: relative; height: 180px; width: 100%; margin-top: 15px; }
+        .fuel-stats .section-title { color: #ffd088; }
+        .fuel-month { margin-bottom: 10px; color: #c7cbd6; font-size: 12px; text-transform: capitalize; }
+        .fuel-totals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .fuel-stat { padding: 10px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: var(--card-soft); display: grid; gap: 5px; min-width: 0; }
+        .fuel-stat span { font-size: 12px; color: #c7cbd6; }
+        .fuel-stat strong { font-size: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+        .fuel-total { padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); gap: 8px; }
+        .fuel-total strong { color: #ffd088; text-align: right; font-variant-numeric: tabular-nums; }
+        .fuel-history-picker { text-align: left; }
+        .fuel-history-total { margin: 12px 0; }
+        .fuel-history-list { display: grid; gap: 7px; list-style: none; max-height: min(45vh, 380px); overflow-y: auto; }
+        .fuel-history-entry { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; padding: 9px 10px; }
+        .fuel-history-entry strong { font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
         .backup-panel { background: #1c1c21; border: 1px dashed #444; padding: 20px; border-radius: 16px; text-align: center; }
         .btn-backup { background: #2c2c35; color: white; border: none; padding: 12px; width: 100%; border-radius: 10px; margin-top: 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 600; }
@@ -498,7 +562,7 @@
 
 <div class="app-container">
     <div class="app-header">
-        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">v3.3</span></div>
+        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">v3.5</span></div>
     </div>
 
     <!-- VISTA TURNO -->
@@ -532,17 +596,17 @@
         </div>
 
         <!-- Control de Ruta -->
-        <div class="card-panel">
+        <div class="card-panel route-panel">
             <div class="section-title">
-                <span>Control de Ruta</span>
+                <span><i class="fa-solid fa-route" aria-hidden="true"></i> Control de Ruta</span>
                 <button class="edit-mode-btn" id="btn-edit-routes" onclick="toggleEditRoutes()"><i class="fa-solid fa-gear"></i> Editar</button>
             </div>
 
             <div id="route-selector" class="route-selector"></div>
-            <div id="active-vuelta" class="active-vuelta-card">
-                <div class="vuelta-name" id="ui-vuelta-name">Ruta Activa</div>
-                <div style="font-size: 11px; color: var(--blue); margin-bottom: 10px;" id="ui-vuelta-info">0 km</div>
-                <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Recaudado en esta vuelta:</div>
+            <div id="active-vuelta" class="active-vuelta-card route-tint">
+                <div class="vuelta-name" id="ui-vuelta-name">Ruta activa</div>
+                <div class="route-metrics" id="ui-vuelta-info"></div>
+                <div class="vuelta-label">Recaudado en esta vuelta</div>
                 <div class="vuelta-income" id="ui-vuelta-income">S/ 0.00</div>
                 <button class="btn-end-vuelta" onclick="endVuelta()"><i class="fa-solid fa-flag-checkered"></i> Terminar Vuelta</button>
             </div>
@@ -567,19 +631,14 @@
                     <i class="fa-solid fa-gas-pump"></i> Gasolina
                 </button>
             </div>
-            <button class="btn btn-expense btn-expense-alt" onclick="openExpenseModal()">
-                <i class="fa-solid fa-money-bill-1"></i> Otros Gastos Múltiples
-            </button>
-        </div>
-
-        <!-- Botones de Sincronización -->
-        <div class="sync-actions-container">
-            <button class="btn-sync btn-sync-cloud" onclick="syncCloudData()" id="btn-sync-cloud">
-                <i class="fa-solid fa-cloud-arrow-up"></i> Subir a la Nube
-            </button>
-            <button class="btn-sync btn-sync-shift" onclick="syncShiftData()" id="btn-sync-shift">
-                <i class="fa-solid fa-briefcase"></i> Subir Jornada Laboral
-            </button>
+            <div class="expense-cloud-actions">
+                <button class="btn btn-expense btn-expense-alt" onclick="openExpenseModal()">
+                    <i class="fa-solid fa-money-bill-1" aria-hidden="true"></i> Otros Gastos
+                </button>
+                <button class="btn-sync btn-sync-cloud" onclick="document.getElementById('cloud-dialog').showModal()" aria-haspopup="dialog">
+                    <i class="fa-solid fa-cloud" aria-hidden="true"></i> Nube
+                </button>
+            </div>
         </div>
     </div>
 
@@ -597,6 +656,10 @@
                 </div>
             </div>
             <div class="month-grid" id="month-grid"></div>
+            <div class="fuel-legend">
+                <span><i class="fa-solid fa-gas-pump-right fuel-icon-glp" aria-hidden="true"></i> Gas GLP</span>
+                <span><i class="fa-solid fa-gas-pump fuel-icon-gasolina" aria-hidden="true"></i> Gasolina</span>
+            </div>
             <div class="diary-summary-grid">
                 <div class="diary-mini-card"><span>Ingresos</span><strong style="color:var(--green)" id="diary-inc">S/ 0.00</strong></div>
                 <div class="diary-mini-card"><span>Gastos</span><strong style="color:var(--red)" id="diary-exp">S/ 0.00</strong></div>
@@ -712,6 +775,27 @@
             </div>
         </div>
 
+        <section class="card-panel fuel-stats" aria-labelledby="fuel-stats-title">
+            <h2 class="section-title" id="fuel-stats-title"><span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Gastos de Combustible</span></h2>
+            <p class="fuel-month" id="fuel-stats-month">Mes actual</p>
+            <div class="fuel-totals">
+                <div class="fuel-stat">
+                    <span><i class="fa-solid fa-gas-pump-right fuel-icon-glp" aria-hidden="true"></i> Gas GLP</span>
+                    <strong id="fuel-stats-glp">S/ 0.00</strong>
+                    <span id="fuel-stats-glp-count">0 cargas</span>
+                </div>
+                <div class="fuel-stat">
+                    <span><i class="fa-solid fa-gas-pump fuel-icon-gasolina" aria-hidden="true"></i> Gasolina</span>
+                    <strong id="fuel-stats-gasolina">S/ 0.00</strong>
+                    <span id="fuel-stats-gasolina-count">0 cargas</span>
+                </div>
+            </div>
+            <div class="stat-row fuel-total"><span>Total del mes</span> <strong id="fuel-stats-total">S/ 0.00</strong></div>
+            <button class="btn-backup" type="button" onclick="openFuelHistory()" aria-haspopup="dialog">
+                <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Ver historial de combustible
+            </button>
+        </section>
+
         <!-- Respaldo de Datos -->
         <div class="backup-panel">
             <div class="section-title" style="justify-content: center;"><i class="fa-solid fa-download"></i> Respaldo de Datos</div>
@@ -729,10 +813,40 @@
     <button class="nav-btn" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-bar nav-icon"></i><span>Stats</span></button>
 </div>
 
-<!-- MODAL OTRO COBRO RÁPIDO CON TECLADO NUMÉRICO -->
+<dialog id="cloud-dialog" class="modal-card" aria-labelledby="cloud-dialog-title">
+    <div class="modal-title" id="cloud-dialog-title"><i class="fa-solid fa-cloud" style="color:var(--pastel-blue)" aria-hidden="true"></i> Nube</div>
+    <div class="cloud-options">
+        <button class="btn-sync btn-sync-cloud" onclick="syncCloudData()" id="btn-sync-cloud">
+            <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Subir a la Nube
+        </button>
+        <button class="btn-sync btn-sync-shift" onclick="syncShiftData()" id="btn-sync-shift">
+            <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Subir Jornada Laboral
+        </button>
+        <form method="dialog">
+            <button class="modal-btn cancel" style="width:100%;">Cerrar</button>
+        </form>
+    </div>
+</dialog>
+
+<dialog id="fuel-history-dialog" class="modal-card" aria-labelledby="fuel-history-title">
+    <h2 class="modal-title" id="fuel-history-title"><i class="fa-solid fa-gas-pump fuel-icon-gasolina" aria-hidden="true"></i> Historial de combustible</h2>
+    <label class="field-label" for="fuel-history-month">Mes</label>
+    <select id="fuel-history-month" class="edit-select fuel-history-picker" onchange="renderFuelHistory(this.value)"></select>
+    <div class="stat-row fuel-total fuel-history-total" aria-live="polite">
+        <span id="fuel-history-count">0 cargas</span>
+        <strong id="fuel-history-total">S/ 0.00</strong>
+    </div>
+    <p class="empty-note" id="fuel-history-empty" hidden>Sin cargas de combustible en este mes.</p>
+    <ul class="fuel-history-list" id="fuel-history-list" aria-label="Cargas de combustible del mes"></ul>
+    <form method="dialog">
+        <button class="btn-backup">Cerrar</button>
+    </form>
+</dialog>
+
+<!-- MODAL DE COBRO RÁPIDO CON TECLADO NUMÉRICO -->
 <div id="other-income-modal" class="modal-overlay">
     <div class="modal-card">
-        <div class="modal-title"><i class="fa-solid fa-hand-holding-dollar" style="color:var(--green)"></i> Cobro de Pasaje / Otro</div>
+        <div class="modal-title" id="other-income-title"><i class="fa-solid fa-hand-holding-dollar" style="color:var(--green)"></i> <span>Cobro de Pasaje / Otro</span></div>
         <div class="form-grid">
             <div class="full">
                 <label class="field-label">Monto del cobro (S/)</label>
@@ -800,7 +914,7 @@
 
 <!-- MODAL EDITAR RUTA Y PASAJES -->
 <div id="summary-edit-modal" class="modal-overlay">
-    <div class="modal-card">
+    <div class="modal-card route-tint">
         <div class="modal-title"><i class="fa-solid fa-route" style="color:var(--blue)"></i> Editar ruta y pasajes</div>
         <input type="hidden" id="summary-vuelta-id">
         <div class="form-grid">
@@ -817,7 +931,7 @@
                 <input type="time" id="summary-hora" class="edit-input">
             </div>
             <div class="full">
-                <label class="field-label">Pasajes registrados</label>
+                <label class="field-label" id="summary-income-label">Pasajes registrados</label>
                 <div id="summary-passenger-list" class="summary-passenger-list"></div>
             </div>
         </div>
@@ -857,10 +971,10 @@
     </div>
 </div>
 
-<!-- MODAL OTROS GASTOS MÚLTIPLES (CON LLANTA INCLUIDA) -->
+<!-- MODAL OTROS GASTOS -->
 <div id="expense-modal" class="modal-overlay">
     <div class="modal-card">
-        <div class="modal-title"><i class="fa-solid fa-receipt" style="color:var(--yellow)"></i> Registrar Gasto Múltiple</div>
+        <div class="modal-title"><i class="fa-solid fa-receipt" style="color:var(--yellow)"></i> Otros Gastos</div>
         <div class="form-grid">
             <div class="full">
                 <label class="field-label">Concepto / Nombre del Gasto</label>
@@ -889,6 +1003,9 @@
                     </button>
                     <button type="button" class="quick-chip-btn" onclick="setExpenseConcept('Alimento')">
                         <i class="fa-solid fa-utensils"></i> Alimento
+                    </button>
+                    <button type="button" class="quick-chip-btn" onclick="setExpenseConcept('Línea')">
+                        <i class="fa-thumbprint fa-light fa-file fa-solid" aria-hidden="true"></i> Línea
                     </button>
                 </div>
             </div>
@@ -977,6 +1094,10 @@
 
 <script>
     const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzOwq-Mc_HZ5vuWF1TCRu17H-pWr6CI_BQ9FFwLMIXcs3QLPTuj654DeJ6Z4nUPGL8M/exec";
+    const FUEL_TYPES = {
+        glp: { label: 'Gas GLP', icon: 'fa-gas-pump-right' },
+        gasolina: { label: 'Gasolina', icon: 'fa-gas-pump' }
+    };
 
     let defaultAmounts = [2.00, 2.50, 3.00, 3.50, 4.00, 5.00];
     let customAmounts = JSON.parse(localStorage.getItem('taxiButtons')) || defaultAmounts;
@@ -1261,7 +1382,7 @@
                         <i class="fa-solid fa-moon"></i> No hay jornada activa en este momento
                     </div>
                     <button class="btn-shift-start" onclick="startShift()">
-                        <i class="fa-solid fa-play"></i> Iniciar Jornada de Trabajo
+                        <i class="fa-solid fa-play"></i> Iniciar Jornada Laboral
                     </button>
                 </div>
             `;
@@ -1401,31 +1522,12 @@
             return alert("No hay rutas ni registros independientes pendientes para subir a la nube.");
         }
 
-        const btn = document.getElementById('btn-sync-cloud');
-        const origHtml = btn.innerHTML;
-        btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Subiendo...";
-        btn.style.opacity = "0.7";
-
-        try {
-            await fetch(GOOGLE_SHEET_URL, {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(independentRecords)
-            });
-            showToast("✅ Registros independientes subidos");
-            currentShift = currentShift.filter(t => t.shift_id);
-            localStorage.setItem('taxiCurrentShift', JSON.stringify(currentShift));
-            updateShiftUI();
-        } catch (error) {
-            alert("Error de conexión al subir a la nube.");
-        } finally {
-            btn.innerHTML = origHtml;
-            btn.style.opacity = "1";
-        }
+        await uploadPendingRecords(independentRecords, 'btn-sync-cloud',
+            "✅ Registros independientes subidos", "Error de conexión al subir a la nube.");
     }
 
     async function syncShiftData() {
+        if (document.getElementById('btn-sync-shift').disabled) return;
         if (isVueltaActive) return alert("⚠️ Termina la vuelta activa antes de subir la jornada.");
 
         if (activeShift) {
@@ -1440,27 +1542,38 @@
             return alert("No hay registros de jornada laboral pendientes para subir.");
         }
 
-        const btn = document.getElementById('btn-sync-shift');
+        await uploadPendingRecords(shiftRecords, 'btn-sync-shift',
+            "✅ Jornada laboral subida con éxito", "Error de conexión al subir la jornada laboral.");
+    }
+
+    async function uploadPendingRecords(records, buttonId, successMessage, errorMessage) {
+        const btn = document.getElementById(buttonId);
+        if (btn.disabled) return;
+
+        const dialog = document.getElementById('cloud-dialog');
+        const buttons = dialog.querySelectorAll('.btn-sync');
         const origHtml = btn.innerHTML;
         btn.innerHTML = "<i class='fa-solid fa-spinner fa-spin'></i> Subiendo...";
-        btn.style.opacity = "0.7";
+        buttons.forEach(button => { button.disabled = true; });
 
         try {
+            const sentRecords = new Set(records.map(record => JSON.stringify(record)));
             await fetch(GOOGLE_SHEET_URL, {
                 method: 'POST',
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(shiftRecords)
+                body: JSON.stringify(records)
             });
-            showToast("✅ Jornada laboral subida con éxito");
-            currentShift = currentShift.filter(t => !t.shift_id);
+            currentShift = currentShift.filter(record => !sentRecords.has(JSON.stringify(record)));
             localStorage.setItem('taxiCurrentShift', JSON.stringify(currentShift));
             updateShiftUI();
+            dialog.close();
+            showToast(successMessage);
         } catch (error) {
-            alert("Error de conexión al subir la jornada laboral.");
+            alert(errorMessage);
         } finally {
             btn.innerHTML = origHtml;
-            btn.style.opacity = "1";
+            buttons.forEach(button => { button.disabled = false; });
         }
     }
 
@@ -1639,6 +1752,87 @@
         document.getElementById('monthly-modal').classList.remove('show');
     }
 
+    function getRecordLabels(record) {
+        return [record.categoria, record.ruta].map(value => String(value ?? '').trim().toLowerCase());
+    }
+
+    function getFuelType(labels) {
+        if (labels.some(label => /^(?:g\.?l\.?p\.?|gas(?:\s+g\.?l\.?p\.?)?)$/.test(label))) return 'glp';
+        return labels.includes('gasolina') ? 'gasolina' : '';
+    }
+
+    function getFuelIcon(type) {
+        return `<i class="fa-solid ${FUEL_TYPES[type].icon} fuel-icon-${type}" aria-hidden="true"></i>`;
+    }
+
+    function getFuelExpenses() {
+        const expenses = [];
+        masterHistory.forEach(record => {
+            if (record.tipo !== 'Gasto') return;
+            const type = getFuelType(getRecordLabels(record));
+            if (!type) return;
+
+            const { dateKey, timeKey } = parseRecordDate(record);
+            const amount = parseFloat(record.monto);
+            expenses.push({ type, dateKey, timeKey, month: getMonthKey(dateKey), amount: Number.isFinite(amount) ? amount : 0 });
+        });
+        return expenses;
+    }
+
+    function formatLoadCount(count) {
+        return `${count} carga${count === 1 ? '' : 's'}`;
+    }
+
+    function renderFuelStats(monthKey) {
+        const totals = { glp: 0, gasolina: 0 };
+        const counts = { glp: 0, gasolina: 0 };
+        getFuelExpenses().forEach(expense => {
+            if (expense.month !== monthKey) return;
+            totals[expense.type] += expense.amount;
+            counts[expense.type]++;
+        });
+
+        document.getElementById('fuel-stats-month').textContent = getMonthName(monthKey);
+        Object.keys(FUEL_TYPES).forEach(type => {
+            document.getElementById(`fuel-stats-${type}`).textContent = `S/ ${totals[type].toFixed(2)}`;
+            document.getElementById(`fuel-stats-${type}-count`).textContent = formatLoadCount(counts[type]);
+        });
+        document.getElementById('fuel-stats-total').textContent = `S/ ${(totals.glp + totals.gasolina).toFixed(2)}`;
+    }
+
+    function openFuelHistory() {
+        const expenses = getFuelExpenses();
+        const currentMonth = getMonthKey(toDateKey(new Date()));
+        const recordedMonths = [...new Set(expenses.map(expense => expense.month))].sort().reverse();
+        const months = [...new Set([currentMonth, ...recordedMonths])].sort().reverse();
+        const picker = document.getElementById('fuel-history-month');
+        picker.innerHTML = months.map(month =>
+            `<option value="${escapeHtml(month)}">${getMonthName(month)}</option>`
+        ).join('');
+        picker.value = recordedMonths.includes(currentMonth) ? currentMonth : (recordedMonths[0] || currentMonth);
+        renderFuelHistory(picker.value, expenses);
+        document.getElementById('fuel-history-dialog').showModal();
+    }
+
+    function renderFuelHistory(month, expenses = getFuelExpenses()) {
+        const records = expenses.filter(expense => expense.month === month)
+            .sort((a, b) => b.dateKey.localeCompare(a.dateKey) || b.timeKey.localeCompare(a.timeKey));
+        const total = records.reduce((sum, expense) => sum + expense.amount, 0);
+
+        document.getElementById('fuel-history-count').textContent = formatLoadCount(records.length);
+        document.getElementById('fuel-history-total').textContent = `S/ ${total.toFixed(2)}`;
+        document.getElementById('fuel-history-empty').hidden = records.length > 0;
+        document.getElementById('fuel-history-list').innerHTML = records.map(expense => `
+            <li class="record-card fuel-history-entry">
+                <div>
+                    <div class="record-title">${getFuelIcon(expense.type)} ${FUEL_TYPES[expense.type].label}</div>
+                    <div class="record-meta">${escapeHtml(displayDate(expense.dateKey))} · ${escapeHtml(expense.timeKey)}</div>
+                </div>
+                <strong>S/ ${expense.amount.toFixed(2)}</strong>
+            </li>`
+        ).join('');
+    }
+
     /* CALCULAR ESTADÍSTICAS Y RÉCORDS HISTÓRICOS AUTOMÁTICOS */
     function calculateStats() {
         const now = new Date();
@@ -1686,6 +1880,7 @@
         document.getElementById('st-mes-ingreso').innerText = `S/ ${mes.inc.toFixed(2)}`;
         document.getElementById('st-mes-gasto').innerText = `S/ ${mes.exp.toFixed(2)}`;
         document.getElementById('st-mes-neta').innerText = `S/ ${(mes.inc - mes.exp).toFixed(2)}`;
+        renderFuelStats(currentMonthKey);
 
         // ====== 1. RÉCORD DE MEJOR JORNADA ======
         let recordShift = { net: 0, sub: 'Sin turnos' };
@@ -1982,23 +2177,50 @@
         }).join('');
     }
 
+    function escapeHtml(value) {
+        const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(value ?? '').replace(/[&<>"']/g, char => entities[char]);
+    }
+
+    function getRouteCity(place = '') {
+        const name = place.trim().toLowerCase();
+        if (/^(nuevo|nvo\.?|n\.)\s+chimbote$/.test(name)) return 'nuevo-chimbote';
+        if (name === 'chimbote' || name === 'santa') return name;
+        return '';
+    }
+
+    function getRoutePresentation(name) {
+        const routeName = String(name ?? '').trim();
+        const parts = routeName.match(/^(.+?)\s*(?:➔|→|--?>|\s+a\s+)\s*(.+)$/i);
+        const [, origin, destination] = parts || [null, routeName, ''];
+        const from = getRouteCity(origin);
+        const to = getRouteCity(destination);
+        const label = destination
+            ? `<span class="route-origin">${escapeHtml(origin)}</span>
+               <span class="route-arrow" aria-label="a">→</span>
+               <span class="route-destination">${escapeHtml(destination)}</span>`
+            : `<span class="route-origin">${escapeHtml(origin)}</span>`;
+        return { from, to, label: `<span class="route-label">${label}</span>` };
+    }
+
     function renderRoutes() {
         const container = document.getElementById('route-selector');
-        container.innerHTML = '';
-        customRoutes.forEach((ruta, index) => {
-            container.innerHTML += `
+        const routes = customRoutes.map((ruta, index) => {
+            const { from, to, label } = getRoutePresentation(ruta.name);
+            return `
                 <div class="route-card-wrap">
-                    <button class="btn-route" onclick="handleRouteClick(${index})">
-                        ${ruta.name}<br><span style="color:var(--text-muted); font-size:10px;">${ruta.km}km - ${ruta.min}m</span><span class="delete-badge"><i class="fa-solid fa-xmark"></i></span>
+                    <button class="btn-route route-tint" data-from="${from}" data-to="${to}" onclick="handleRouteClick(${index})">
+                        ${label}
+                        <span class="route-metrics"><i class="fa-solid fa-road" aria-hidden="true"></i> ${escapeHtml(ruta.km)} km · ${escapeHtml(ruta.min)} min</span>
                     </button>
                     <div class="route-edit-actions">
-                        <button class="route-mini-btn" onclick="moveRoute(${index}, -1)" ${index === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
-                        <button class="route-mini-btn" onclick="moveRoute(${index}, 1)" ${index === customRoutes.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
-                        <button class="route-mini-btn danger" onclick="deleteRoute(${index})"><i class="fa-solid fa-trash"></i></button>
+                        <button class="route-mini-btn" aria-label="Subir ruta" onclick="moveRoute(${index}, -1)" ${index === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
+                        <button class="route-mini-btn" aria-label="Bajar ruta" onclick="moveRoute(${index}, 1)" ${index === customRoutes.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
+                        <button class="route-mini-btn danger" aria-label="Borrar ruta" onclick="deleteRoute(${index})"><i class="fa-solid fa-trash"></i></button>
                     </div>
                 </div>`;
-        });
-        container.innerHTML += `<button class="btn-route" id="btn-add-route" style="display:none; border: 1px dashed var(--yellow); color: var(--yellow);" onclick="addNewRoute()"><i class="fa-solid fa-plus"></i> Nueva</button>`;
+        }).join('');
+        container.innerHTML = routes + `<button class="btn-route route-new" id="btn-add-route" ${isEditRoutes ? '' : 'hidden'} onclick="addNewRoute()"><i class="fa-solid fa-plus"></i> Nueva ruta</button>`;
     }
 
     function moveRoute(index, direction) {
@@ -2007,8 +2229,6 @@
         const [route] = customRoutes.splice(index, 1);
         customRoutes.splice(newIndex, 0, route);
         renderRoutes();
-        document.getElementById('route-selector').classList.add('editing');
-        document.getElementById('btn-add-route').style.display = "block";
         saveAll();
     }
 
@@ -2016,8 +2236,6 @@
         if(confirm(`¿Borrar "${customRoutes[index].name}"?`)) {
             customRoutes.splice(index, 1);
             renderRoutes();
-            document.getElementById('route-selector').classList.add('editing');
-            document.getElementById('btn-add-route').style.display = "block";
             saveAll();
         }
     }
@@ -2028,11 +2246,11 @@
         if (isEditRoutes) {
             container.classList.add('editing');
             document.getElementById('btn-edit-routes').innerHTML = "<i class='fa-solid fa-check'></i> Listo";
-            document.getElementById('btn-add-route').style.display = "block";
+            document.getElementById('btn-add-route').hidden = false;
         } else {
             container.classList.remove('editing');
             document.getElementById('btn-edit-routes').innerHTML = "<i class='fa-solid fa-gear'></i> Editar";
-            document.getElementById('btn-add-route').style.display = "none";
+            document.getElementById('btn-add-route').hidden = true;
             saveAll();
         }
     }
@@ -2063,6 +2281,7 @@
                 </div>`;
         });
         container.innerHTML += `<button class="btn btn-income" style="background: #2c2c35; color: white; border: none;" onclick="manualIncome()">Otro <i class="fa-solid fa-plus" style="margin-left:5px; font-size:12px"></i></button>`;
+        container.innerHTML += `<button class="btn btn-income taxi-quick" onclick="manualIncome('Taxi')"><i class="fa-sharp-duotone fa-solid fa-taxi" aria-hidden="true"></i> Taxi</button>`;
         container.innerHTML += `<button class="btn btn-income" id="btn-add-new" style="display:none; background: var(--blue); color:white; border:none;" onclick="addNewAmount()"><i class="fa-solid fa-plus"></i></button>`;
     }
 
@@ -2159,12 +2378,15 @@
         if(document.getElementById('view-stats').classList.contains('active')) calculateStats();
     }
 
-    /* MODAL OTRO COBRO CON TECLADO NUMÉRICO */
-    function manualIncome() {
+    /* Modal de cobro con teclado numérico */
+    function manualIncome(category = 'Pasaje') {
         if (isEditMode) return;
+        const modal = document.getElementById('other-income-modal');
         const input = document.getElementById('other-income-input');
         input.value = '';
-        document.getElementById('other-income-modal').classList.add('show');
+        modal.dataset.category = category;
+        document.querySelector('#other-income-title span').textContent = category === 'Taxi' ? 'Cobro de Taxi' : 'Cobro de Pasaje / Otro';
+        modal.classList.add('show');
         setTimeout(() => {
             input.focus();
             input.click();
@@ -2179,7 +2401,8 @@
         const input = document.getElementById('other-income-input');
         const val = input.value;
         if (val && !isNaN(val.replace(',', '.')) && parseFloat(val.replace(',', '.')) > 0) {
-            addTransaction('Ingreso', 'Pasaje', val);
+            const category = document.getElementById('other-income-modal').dataset.category || 'Pasaje';
+            addTransaction('Ingreso', category, val, category === 'Taxi' ? category : '');
             closeOtherIncomeModal();
         } else {
             alert("Por favor ingresa un monto válido.");
@@ -2221,7 +2444,7 @@
         closeFuelModal();
     }
 
-    /* ====== SISTEMA GASTOS MÚLTIPLES (CON LLANTA) ====== */
+    /* Otros gastos */
     function openExpenseModal() {
         document.getElementById('expense-name').value = '';
         document.getElementById('expense-amount').value = '';
@@ -2259,10 +2482,14 @@
         let rutaObj = customRoutes[rutaIndex];
         currentVueltaId = "V-" + Math.floor(Math.random() * 10000);
         document.getElementById('route-selector').style.display = 'none';
-        document.querySelector('.card-panel .section-title').style.display = 'none';
-        document.getElementById('active-vuelta').classList.add('active');
-        document.getElementById('ui-vuelta-name').innerText = rutaObj.name;
-        document.getElementById('ui-vuelta-info').innerText = `${rutaObj.km} km - ${rutaObj.min} min`;
+        document.getElementById('btn-edit-routes').hidden = true;
+        const activeRoute = document.getElementById('active-vuelta');
+        const { from, to, label } = getRoutePresentation(rutaObj.name);
+        activeRoute.dataset.from = from;
+        activeRoute.dataset.to = to;
+        activeRoute.classList.add('active');
+        document.getElementById('ui-vuelta-name').innerHTML = label;
+        document.getElementById('ui-vuelta-info').innerText = `${rutaObj.km} km · ${rutaObj.min} min`;
         updateShiftUI();
     }
 
@@ -2282,7 +2509,7 @@
         currentVueltaId = "";
         currentVueltaIncome = 0;
         document.getElementById('route-selector').style.display = 'grid';
-        document.querySelector('.card-panel .section-title').style.display = 'flex';
+        document.getElementById('btn-edit-routes').hidden = false;
         document.getElementById('active-vuelta').classList.remove('active');
         updateShiftUI();
     }
@@ -2312,7 +2539,7 @@
     }
 
     function changeCalendarMonth(delta) {
-        calendarCursor.setMonth(calendarCursor.getMonth() + delta);
+        calendarCursor = new Date(calendarCursor.getFullYear(), calendarCursor.getMonth() + delta, 1);
         renderDiary();
     }
 
@@ -2321,16 +2548,18 @@
         renderDiary();
     }
 
-    function getDayTotals(dateKey) {
+    function getDayTotals(records) {
         let inc = 0, exp = 0;
-        masterHistory.forEach(t => {
-            const parsed = parseRecordDate(t);
-            if (parsed.dateKey === dateKey) {
-                if (t.tipo === 'Ingreso') inc += parseFloat(t.monto || 0);
-                if (t.tipo === 'Gasto') exp += parseFloat(t.monto || 0);
+        const fuelTypes = new Set();
+        records.forEach(t => {
+            if (t.tipo === 'Ingreso') inc += parseFloat(t.monto || 0);
+            if (t.tipo === 'Gasto') {
+                exp += parseFloat(t.monto || 0);
+                const fuel = getFuelType(getRecordLabels(t));
+                if (fuel) fuelTypes.add(fuel);
             }
         });
-        return { inc, exp, net: inc - exp };
+        return { inc, exp, net: inc - exp, fuelTypes };
     }
 
     function renderDiary() {
@@ -2340,33 +2569,64 @@
 
     function renderMonthCalendar() {
         const grid = document.getElementById('month-grid');
-        grid.innerHTML = '';
         const monthName = calendarCursor.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
         document.getElementById('diary-month-label').innerText = monthName;
         document.getElementById('diary-selected-label').innerText = `Día seleccionado: ${displayDate(selectedDateKey)}`;
-        ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(w => grid.innerHTML += `<div class="weekday">${w}</div>`);
+        const cells = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(w => `<div class="weekday">${w}</div>`);
 
         const year = calendarCursor.getFullYear();
         const month = calendarCursor.getMonth();
         const first = new Date(year, month, 1);
         const last = new Date(year, month + 1, 0);
+        const monthKey = getMonthKey(toDateKey(first));
+        const todayKey = toDateKey(new Date());
+        const recordsByDay = new Map();
+        masterHistory.forEach(record => {
+            const { dateKey } = parseRecordDate(record);
+            if (getMonthKey(dateKey) !== monthKey) return;
+            if (!recordsByDay.has(dateKey)) recordsByDay.set(dateKey, []);
+            recordsByDay.get(dateKey).push(record);
+        });
+
         const firstOffset = (first.getDay() + 6) % 7;
-        for (let i = 0; i < firstOffset; i++) grid.innerHTML += `<div class="day-cell empty"></div>`;
+        for (let i = 0; i < firstOffset; i++) cells.push('<div class="day-cell empty"></div>');
         for (let day = 1; day <= last.getDate(); day++) {
             const dateObj = new Date(year, month, day);
             const dateKey = toDateKey(dateObj);
-            const totals = getDayTotals(dateKey);
-            const hasData = totals.inc !== 0 || totals.exp !== 0 || masterHistory.some(t => parseRecordDate(t).dateKey === dateKey);
+            const records = recordsByDay.get(dateKey) || [];
+            const totals = getDayTotals(records);
+            const hasData = records.length > 0;
             const isSelected = dateKey === selectedDateKey;
-            const isToday = dateKey === toDateKey(new Date());
+            const isToday = dateKey === todayKey;
             const tone = totals.net >= 0 ? 'positive' : 'negative';
             const netText = hasData ? `S/ ${Math.abs(totals.net).toFixed(0)}` : '';
-            grid.innerHTML += `
-                <button class="day-cell ${hasData ? 'has-data' : ''} ${tone} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}" onclick="selectDiaryDate('${dateKey}')">
+            const fuels = Object.keys(FUEL_TYPES).filter(type => totals.fuelTypes.has(type));
+            const fuelIcons = fuels.length
+                ? `<span class="day-fuel-icons" role="img" aria-label="${fuels.map(type => FUEL_TYPES[type].label).join(', ')}">${fuels.map(getFuelIcon).join('')}</span>`
+                : '';
+            cells.push(`
+                <button class="day-cell ${hasData ? 'has-data' : ''} ${tone} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}" aria-pressed="${isSelected}" onclick="selectDiaryDate('${dateKey}')">
                     <span class="day-number">${day}</span>
                     <span class="day-net">${netText}</span>
-                </button>`;
+                    ${fuelIcons}
+                </button>`);
         }
+        grid.innerHTML = cells.join('');
+    }
+
+    function getDiaryIcon(record) {
+        const labels = getRecordLabels(record);
+        if (record.tipo === 'Ingreso' && labels[0] === 'taxi') {
+            return '<i class="fa-sharp-duotone fa-solid fa-taxi" style="color:var(--yellow)" aria-hidden="true"></i>';
+        }
+        const fuel = getFuelType(labels);
+        if (fuel) return getFuelIcon(fuel);
+        if (labels.includes('aceite')) return '<i class="fa-solid fa-oil-can-drip" style="color:var(--yellow)" aria-hidden="true"></i>';
+        if (labels.includes('llanta')) return '<i class="fa-solid fa-circle-notch" style="color:var(--orange)" aria-hidden="true"></i>';
+        if (labels.includes('línea') || labels.includes('linea')) {
+            return '<i class="fa-thumbprint fa-light fa-file fa-solid" style="color:var(--pastel-blue)" aria-hidden="true"></i>';
+        }
+        return '';
     }
 
     function renderSelectedDayRecords() {
@@ -2374,7 +2634,7 @@
         const dayRecords = masterHistory
             .filter(t => parseRecordDate(t).dateKey === selectedDateKey)
             .sort((a,b) => getRecordTimestamp(b) - getRecordTimestamp(a));
-        const totals = getDayTotals(selectedDateKey);
+        const totals = getDayTotals(dayRecords);
         document.getElementById('diary-inc').innerText = `S/ ${totals.inc.toFixed(2)}`;
         document.getElementById('diary-exp').innerText = `S/ ${totals.exp.toFixed(2)}`;
         document.getElementById('diary-net').innerText = `S/ ${totals.net.toFixed(2)}`;
@@ -2405,6 +2665,7 @@
         Object.entries(routeGroups).forEach(([vueltaId, items]) => {
             const first = items[items.length - 1] || items[0];
             const ruta = first.ruta || 'Ruta';
+            const { from, to, label } = getRoutePresentation(ruta);
             const ingresos = items.filter(x => x.tipo === 'Ingreso').reduce((sum, x) => sum + parseFloat(x.monto || 0), 0);
             const gastos = items.filter(x => x.tipo === 'Gasto').reduce((sum, x) => sum + parseFloat(x.monto || 0), 0);
             
@@ -2418,7 +2679,9 @@
             const startTime = parseRecordDate(items[items.length - 1]).timeKey;
             const endTime = parseRecordDate(items[0]).timeKey;
             const detailId = `detail-${String(vueltaId).replace(/[^a-zA-Z0-9]/g, '')}`;
-            const pasajes = items.filter(x => x.tipo === 'Ingreso');
+            const cobros = items.filter(x => x.tipo === 'Ingreso');
+            const taxiCount = cobros.filter(x => x.categoria === 'Taxi').length;
+            const passengerCount = cobros.length - taxiCount;
             const detailItems = items.filter(x => !(x.tipo === 'Info' && x.categoria === 'RutaKM'));
             let detailHtml = '';
             detailItems.slice().sort((a,b) => getRecordTimestamp(a) - getRecordTimestamp(b)).forEach(item => {
@@ -2426,19 +2689,19 @@
                 const detailAmount = item.tipo === 'Info'
                     ? `${item.monto}`
                     : `${item.tipo === 'Ingreso' ? '+' : '-'} S/ ${parseFloat(item.monto || 0).toFixed(2)}`;
-                detailHtml += `<div class="detail-row"><span>${p.timeKey} · ${item.tipo} · ${item.categoria}</span><strong>${detailAmount}</strong></div>`;
+                detailHtml += `<div class="detail-row"><span>${getDiaryIcon(item)}${p.timeKey} · ${escapeHtml(item.tipo)} · ${escapeHtml(item.categoria)}</span><strong>${escapeHtml(detailAmount)}</strong></div>`;
             });
             if(detailItems.length === 0) detailHtml = `<div class="empty-note" style="padding:8px;">Sin pasajes registrados en esta ruta</div>`;
             cards.push({
                 time: getRecordTimestamp(items[0]),
                 html: `
-                <div class="record-card route-summary-card">
+                <div class="record-card route-summary-card route-tint" data-from="${from}" data-to="${to}">
                     <div class="record-main">
                         <div>
-                            <div class="record-title"><i class="fa-solid fa-route" style="color:var(--blue)"></i> ${ruta}</div>
+                            <div class="record-title"><i class="fa-solid fa-route" aria-hidden="true"></i> ${label}</div>
                             <div class="record-meta">
                                 <i class="fa-regular fa-clock"></i> ${startTime} - ${endTime} · <i class="fa-regular fa-calendar"></i> ${displayDate(selectedDateKey)}<br>
-                                ${pasajes.length} pasajes${gastos > 0 ? ` · Gastos S/ ${gastos.toFixed(2)}` : ''}${kmDist ? `<br><span class="route-km-bold"><i class="fa-solid fa-road"></i> Trayecto: ${kmDist} km</span>` : ''}
+                                ${passengerCount} pasaje${passengerCount === 1 ? '' : 's'}${taxiCount ? ` · ${taxiCount} taxi${taxiCount === 1 ? '' : 's'}` : ''}${gastos > 0 ? ` · Gastos S/ ${gastos.toFixed(2)}` : ''}${kmDist ? `<br><span class="route-km-bold"><i class="fa-solid fa-road"></i> Trayecto: ${escapeHtml(kmDist)} km</span>` : ''}
                             </div>
                         </div>
                         <div class="route-total-pill">S/ ${ingresos.toFixed(2)}</div>
@@ -2459,13 +2722,9 @@
             const prefix = t.tipo === 'Ingreso' ? '+' : (t.tipo === 'Gasto' ? '-' : '');
             const amountText = t.tipo === 'Info' ? `${t.monto}${t.categoria === 'RutaKM' ? ' km' : ''}` : `${prefix} S/ ${parseFloat(t.monto || 0).toFixed(2)}`;
             
-            // Iconos contextuales con GLP en plomo y Llanta
-            let iconHeader = '<i class="fa-solid fa-receipt"></i>';
-            if (t.categoria === 'GLP' || t.ruta === 'GLP') iconHeader = '<i class="fa-solid fa-gas-pump-right" style="color:var(--lead)"></i>';
-            else if (t.categoria === 'Gasolina' || t.ruta === 'Gasolina') iconHeader = '<i class="fa-solid fa-gas-pump" style="color:var(--red)"></i>';
-            else if (t.categoria === 'Aceite' || t.ruta === 'Aceite') iconHeader = '<i class="fa-solid fa-oil-can-drip" style="color:var(--yellow)"></i>';
-            else if (t.categoria === 'Llanta' || t.ruta === 'Llanta') iconHeader = '<i class="fa-solid fa-circle-notch" style="color:var(--orange)"></i>';
-            else if (t.tipo === 'Ingreso') iconHeader = '<i class="fa-solid fa-money-bill-wave" style="color:var(--green)"></i>';
+            const iconHeader = getDiaryIcon(t) || (t.tipo === 'Ingreso'
+                ? '<i class="fa-solid fa-money-bill-wave" style="color:var(--green)" aria-hidden="true"></i>'
+                : '<i class="fa-solid fa-receipt" aria-hidden="true"></i>');
 
             cards.push({
                 time: getRecordTimestamp(t),
@@ -2473,13 +2732,13 @@
                 <div class="record-card">
                     <div class="record-main">
                         <div>
-                            <div class="record-title">${iconHeader} ${t.ruta || t.categoria || 'Registro'}</div>
+                            <div class="record-title">${iconHeader} ${escapeHtml(t.ruta || t.categoria || 'Registro')}</div>
                             <div class="record-meta">
                                 <i class="fa-regular fa-clock"></i> ${parsed.timeKey} · <i class="fa-regular fa-calendar"></i> ${displayDate(parsed.dateKey)}<br>
-                                ${t.tipo} · ${t.categoria || 'General'}
+                                ${escapeHtml(t.tipo)} · ${escapeHtml(t.categoria || 'General')}
                             </div>
                         </div>
-                        <div class="record-amount ${amountClass}">${amountText}</div>
+                        <div class="record-amount ${amountClass}">${escapeHtml(amountText)}</div>
                     </div>
                     <div class="record-actions">
                         <button class="small-action edit" onclick="openEditModal(${t.id})"><i class="fa-solid fa-pen"></i> Editar</button>
@@ -2518,6 +2777,8 @@
 
         const passengerList = document.getElementById('summary-passenger-list');
         const incomeItems = items.filter(t => t.tipo === 'Ingreso');
+        document.getElementById('summary-income-label').textContent = incomeItems.some(item => item.categoria === 'Taxi')
+            ? 'Cobros registrados' : 'Pasajes registrados';
         if(incomeItems.length === 0) {
             passengerList.innerHTML = `<div class="empty-note" style="padding:8px;">Esta ruta no tiene pasajes para editar.</div>`;
         } else {
@@ -2527,24 +2788,28 @@
                     <div class="summary-passenger-row">
                         <div class="summary-passenger-number">${idx + 1}</div>
                         <div>
-                            <div class="summary-passenger-meta">${parsed.timeKey} · Pasaje</div>
+                            <div class="summary-passenger-meta">${parsed.timeKey} · ${item.categoria === 'Taxi' ? 'Taxi' : 'Pasaje'}</div>
                             <input type="number" step="0.01" inputmode="decimal" min="0" class="edit-input summary-passenger-input" data-passenger-id="${item.id}" value="${parseFloat(item.monto || 0).toFixed(2)}">
                         </div>
                     </div>`;
             }).join('');
         }
 
-        updateSummaryRouteInfo();
-        select.onchange = updateSummaryRouteInfo;
+        updateSummaryRouteInfo(currentName);
+        select.onchange = () => updateSummaryRouteInfo();
         document.getElementById('summary-edit-modal').classList.add('show');
     }
 
-    function updateSummaryRouteInfo() {
+    function updateSummaryRouteInfo(originalRouteName) {
         const select = document.getElementById('summary-ruta-select');
         const route = customRoutes[parseInt(select.value, 10)];
         const info = document.getElementById('summary-route-info');
+        const modalCard = document.querySelector('#summary-edit-modal .modal-card');
+        const { from, to } = getRoutePresentation(originalRouteName ?? route?.name);
+        modalCard.dataset.from = from;
+        modalCard.dataset.to = to;
         if(route) {
-            info.innerHTML = `<strong style="color:var(--text-main);">Ruta seleccionada:</strong> ${route.name}<br><strong style="color:var(--text-main);">Kilómetros:</strong> ${route.km} km · <strong style="color:var(--text-main);">Tiempo aprox.:</strong> ${route.min} min`;
+            info.innerHTML = `<strong style="color:var(--text-main);">Ruta seleccionada:</strong> ${escapeHtml(route.name)}<br><strong style="color:var(--text-main);">Kilómetros:</strong> ${escapeHtml(route.km)} km · <strong style="color:var(--text-main);">Tiempo aprox.:</strong> ${escapeHtml(route.min)} min`;
         } else {
             info.innerHTML = `Selecciona una ruta para actualizar el resumen.`;
         }
@@ -2744,7 +3009,7 @@
         let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObj));
         let downloadAnchorNode = document.createElement('a');
         downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", `TaxiTracker_v3.3_Respaldo.json`);
+        downloadAnchorNode.setAttribute("download", `TaxiTracker_v3.5_Respaldo.json`);
         document.body.appendChild(downloadAnchorNode);
         downloadAnchorNode.click();
         downloadAnchorNode.remove();

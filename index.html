@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="TaxiTracker">
-    <title>TaxiTracker v3.5</title>
+    <title>TaxiTracker v3.9</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -556,17 +556,119 @@
         .btn-backup { background: #2c2c35; color: white; border: none; padding: 12px; width: 100%; border-radius: 10px; margin-top: 10px; font-size: 13px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 600; }
         #file-input { display: none; }
         #toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: rgba(52, 199, 89, 0.95); color: white; padding: 12px 24px; border-radius: 25px; font-size: 14px; opacity: 0; pointer-events: none; z-index: 9999; transition: 0.3s; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3); backdrop-filter: blur(5px); white-space: nowrap; }
+        /* V3.6 — selector de modalidades y menús compactos */
+        [hidden] { display: none !important; }
+        :root { --mode-color:#007A3D; --mode-ink:#fff; }
+        .app-header { align-items:center; margin-bottom:0; gap:6px; }
+        .app-title { padding-top:0; min-width:0; gap:5px; white-space:nowrap; font-size:17px; }
+        .header-actions { display:flex; align-items:center; gap:5px; flex-shrink:0; }
+        .header-icon { width:34px; height:35px; border-radius:12px; border:1px solid #ffffff17; background:var(--card-soft); font-size:18px; cursor:pointer; }
+        .header-icon.expense { color:var(--red); }
+        .header-icon.cloud { color:var(--pastel-blue); }
+        .header-icon.backup { color:var(--yellow); }
+        .shift-earnings-grid.two-columns { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        #view-stats[data-stats-mode="general"] #stats-mode-switch { order:-3; }
+        #view-stats[data-stats-mode="general"] #month-summary-card { order:-2; }
+        #view-stats[data-stats-mode="general"] #mode-extra-stats { order:-1; }
+        .record-grid.three-records { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        .record-grid.three-records .record-box { min-width:0; padding:9px 5px; }
+        .record-grid.three-records .record-box-amount { font-size:14px; }
+        .record-grid.three-records .record-box-sub { font-size:10px; overflow-wrap:anywhere; }
+        #backup-dialog .backup-panel { padding:0; border:0; background:none; }
+        @media(max-width:370px){ .app-title{font-size:14px;gap:4px} .app-header .badge-v2{padding:3px 5px;font-size:9px;letter-spacing:0} .header-icon{width:31px;height:33px;font-size:15px} .header-actions{gap:4px} }
+
+        .fa-utility-can:before { content:"\f613"; font-family:"Font Awesome 6 Free"; font-weight:900; }
+        .mode-switch { display:flex; gap:4px; padding:4px; background:var(--card-soft); border:1px solid #ffffff12; border-radius:15px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; touch-action:pan-x; }
+        .mode-switch::-webkit-scrollbar { display:none; }
+        .mode-btn { flex:1 0 auto; scroll-snap-align:center; border:0; border-radius:11px; background:none; color:var(--text-muted); padding:11px 10px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; transition:background .2s,color .2s; }
+        .mode-btn.selected { background:var(--mc); color:var(--mi); box-shadow:0 2px 8px #0004; }
+        #view-turno .btn-shift-start { background:var(--mode-color); color:var(--mode-ink); box-shadow:none; }
+        #view-turno .shift-status-box:not(.inactive) { border-color:var(--mode-color); }
+        #view-turno .shift-badge { background:var(--mode-color); color:var(--mode-ink); }
+        #view-turno .btn-shift-start:disabled,.ride-actions button:disabled { opacity:.35; cursor:not-allowed; }
+        .ride-card { border-top:3px solid var(--mode-color); }
+        .ride-timer { font:800 36px var(--font-title); text-align:center; margin:14px 0; font-variant-numeric:tabular-nums; letter-spacing:1px; }
+        .ride-status { color:var(--text-muted); font-size:11px; text-transform:none; }
+        .ride-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+        .ride-actions button { padding:12px 7px; min-height:44px; border:0; border-radius:11px; font-weight:800; font-size:13px; cursor:pointer; }
+        .ride-pay { background:var(--mode-color); color:var(--mode-ink); }
+        .ride-finish { background:var(--red-bg); color:var(--red); }
+        .ride-preview { background:#ffffff08; border-radius:10px; padding:10px; margin-top:10px; }
+        .ride-preview .stat-row { font-size:12px; }
+        .mode-tag { font-size:10px; padding:3px 7px; border-radius:7px; display:inline-block; font-weight:bold; background:var(--mc); color:var(--mi); margin-right:4px; }
+        .mode-note { font-size:11px; color:var(--text-muted); margin-top:8px; line-height:1.5; }
+        #chart-fallback { display:flex; gap:5px; justify-content:space-around; height:100%; align-items:stretch; }
+        .fallback-day { flex:1; min-width:0; display:flex; flex-direction:column; gap:5px; align-items:center; }
+        .fallback-bars { flex:1; display:flex; align-items:flex-end; justify-content:center; gap:3px; width:100%; border-bottom:1px solid #ffffff25; }
+        .fallback-bars span { width:34%; border-radius:4px 4px 0 0; }
+        .fallback-day small { color:var(--text-muted); font-size:10px; white-space:nowrap; }
+        .mode-stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+        .mode-stat { padding:12px; background:var(--card-soft); border-radius:12px; }
+        .mode-stat span { display:block; color:var(--text-muted); font-size:11px; margin-bottom:5px; }
+        .mode-stat strong { font-size:16px; }
+        .record-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .expenses-menu { display:grid; gap:9px; }
+        .expenses-menu button { width:100%; margin:0; }
+        #ride-edit-fields { display:grid; gap:10px; }
+        #ride-edit-fields .form-grid { margin:0; }
+        #view-turno[data-mode="linea"] .quick-grid .btn-income:not([id]) { border-color:#007A3D; }
+        @media(max-width:350px){ .mode-btn{padding:10px 8px;font-size:10px;} .app-title{font-size:13px;gap:3px;} }
+    
+        #view-stats[data-stats-mode="general"] #month-summary-card {background:linear-gradient(145deg,#16382f,#18242b 65%);border:1px solid #38c98b55;padding:20px;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > div:last-child {grid-template-columns:1fr 1fr!important;gap:10px!important;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > div:last-child > div {background:#0003;border-radius:12px;padding:13px 6px;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > div:last-child > div:last-child {grid-column:1/-1;background:#35d39914;border:1px solid #35d39944;}
+        #view-stats[data-stats-mode="general"] #st-mes-neta {font-size:29px!important;color:#72efb6!important;}
+        #view-stats[data-stats-mode="general"] #st-mes-ingreso,#view-stats[data-stats-mode="general"] #st-mes-gasto {font-size:20px!important;}
+        #period-income-card {border:1px solid var(--accent);background:linear-gradient(145deg,#242c29,#18191f);}
+        .period-grid {display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+        .period-grid>div {padding:14px 10px;background:#ffffff08;border-radius:12px;}
+        .period-grid>div:first-child {grid-column:1/-1;border-left:4px solid var(--accent);}
+        .period-grid span {display:block;color:var(--text-muted);font-size:11px;margin-bottom:7px;}
+        .period-grid strong {font-size:21px;color:var(--accent);font-variant-numeric:tabular-nums;}
+        .period-grid>div:first-child strong {font-size:32px;}
+        #view-turno:not([data-mode="linea"]) .shift-earnings-card {border-color:var(--mode-color);background:linear-gradient(145deg,#252c28,#1c1c21);}
+        #view-turno:not([data-mode="linea"]) .shift-earnings-item strong {font-size:23px;color:var(--mode-color)!important;}
+        #view-turno:not([data-mode="linea"]) .shift-earnings-title {color:var(--mode-color);}
+        #view-turno[data-mode="linea"] .mode-btn.selected {box-shadow:0 0 14px #00d66b55;}
+        /* V3.9 — ingresos prioritarios y acciones compactas */
+        #view-stats:is([data-stats-mode="indrive"],[data-stats-mode="taxi"],[data-stats-mode="lineap"]) #stats-mode-switch {order:-3;}
+        #view-stats:is([data-stats-mode="indrive"],[data-stats-mode="taxi"],[data-stats-mode="lineap"]) #period-income-card {order:-2;}
+        #view-stats[data-stats-mode="lineap"] #stats-record-card {order:-1;}
+        .header-icon.notebook {color:#D4ACFF;}
+        .fa-notebook:before {content:"\f02d";font-family:"Font Awesome 6 Free";font-weight:900;}
+        .header-actions {gap:4px;}
+        .header-icon {width:32px;}
+        .mode-btn {padding-inline:8px;}
+        @media(max-width:385px){
+            .header-icon {width:29px;height:33px;font-size:15px;}
+            .app-title {font-size:14px;gap:4px;}
+            .app-header .badge-v2 {padding:3px 5px;font-size:9px;letter-spacing:0;}
+        }
+        @media(max-width:340px){
+            .app-title {font-size:13px;gap:3px;}
+            .app-title>i {display:none;}
+            .header-actions {gap:3px;}
+            .header-icon {width:28px;}
+        }
     </style>
 </head>
 <body>
 
 <div class="app-container">
     <div class="app-header">
-        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">v3.5</span></div>
+        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">v3.9</span></div>
+        <div class="header-actions">
+            <button type="button" class="header-icon expense" title="Gastos" aria-label="Gastos" onclick="openExpensesMenu()"><i class="fa-duotone fa-solid fa-utility-can" aria-hidden="true"></i></button>
+            <button type="button" class="header-icon cloud" title="Nube" aria-label="Nube" onclick="openCloudMenu()"><i class="fa-solid fa-cloud" aria-hidden="true"></i></button>
+            <button type="button" class="header-icon notebook" title="Anotar Tablero" aria-label="Anotar Tablero" onclick="el('dashboard-dialog').showModal()"><i class="fa-solid fa-notebook" aria-hidden="true"></i></button>
+            <button type="button" class="header-icon backup" title="Respaldo de datos" aria-label="Respaldo de datos" onclick="el('backup-dialog').showModal()"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></button>
+        </div>
     </div>
 
     <!-- VISTA TURNO -->
-    <div id="view-turno" class="view active">
+    <div id="view-turno" class="view active" data-mode="linea">
+        <div class="mode-switch" id="turn-mode-switch" aria-label="Modalidad de trabajo"></div>
         
         <!-- Control de Jornada -->
         <div id="shift-container"></div>
@@ -574,17 +676,14 @@
         <!-- Módulo Ganancias por Turno -->
         <div class="shift-earnings-card">
             <div class="shift-earnings-header">
-                <div class="shift-earnings-title"><i class="fa-solid fa-gauge-high"></i> Ganancias por Turno</div>
-                <div class="shift-earnings-actions">
-                    <button class="btn-turn-add-expense" onclick="openExpenseModal()" title="Registrar Gasto"><i class="fa-solid fa-plus"></i> Gasto</button>
-                </div>
+                <div class="shift-earnings-title"><i class="fa-solid fa-gauge-high"></i> <span id="turn-earnings-label">Ganancias por Turno</span></div>
             </div>
-            <div class="shift-earnings-grid">
+            <div class="shift-earnings-grid" id="turn-earnings-grid">
                 <div class="shift-earnings-item">
                     <span>Ingresos</span>
                     <strong style="color:var(--green);" id="turn-ingresos">S/ 0.00</strong>
                 </div>
-                <div class="shift-earnings-item">
+                <div class="shift-earnings-item" id="turn-expense-item">
                     <span>Gastos</span>
                     <strong style="color:var(--red);" id="turn-gastos">S/ 0.00</strong>
                 </div>
@@ -596,7 +695,7 @@
         </div>
 
         <!-- Control de Ruta -->
-        <div class="card-panel route-panel">
+        <div class="card-panel route-panel" id="line-route-panel">
             <div class="section-title">
                 <span><i class="fa-solid fa-route" aria-hidden="true"></i> Control de Ruta</span>
                 <button class="edit-mode-btn" id="btn-edit-routes" onclick="toggleEditRoutes()"><i class="fa-solid fa-gear"></i> Editar</button>
@@ -613,7 +712,7 @@
         </div>
 
         <!-- Cobro Rápido -->
-        <div class="card-panel">
+        <div class="card-panel" id="line-quick-panel">
             <div class="section-title">
                 <span>Cobro Rápido</span>
                 <button class="edit-mode-btn" id="btn-edit-mode" onclick="toggleEditMode()"><i class="fa-solid fa-pen"></i> Editar</button>
@@ -621,25 +720,19 @@
             <div class="quick-grid" id="buttons-container"></div>
         </div>
 
-        <!-- BOTONES DE GASTOS Y COMBUSTIBLES: GLP Plomo y Gasolina Rojo -->
-        <div>
-            <div class="fuel-buttons-grid">
-                <button class="btn-fuel btn-fuel-glp" onclick="openDirectFuel('GLP')">
-                    <i class="fa-solid fa-gas-pump-right"></i> GLP
-                </button>
-                <button class="btn-fuel btn-fuel-gasolina" onclick="openDirectFuel('Gasolina')">
-                    <i class="fa-solid fa-gas-pump"></i> Gasolina
-                </button>
+        <section class="card-panel ride-card" id="ride-panel" hidden>
+            <div class="section-title"><span><i class="fa-solid fa-car-side"></i> Control de carrera</span><span class="ride-status" id="ride-status">En espera</span></div>
+            <div class="ride-timer" id="ride-timer">00:00:00</div>
+            <button class="btn-shift-start" id="btn-start-ride" onclick="startRide()"><i class="fa-solid fa-play"></i> Iniciar carrera</button>
+            <div class="ride-actions">
+                <button class="ride-pay" id="btn-ride-pay" onclick="openRidePayment()"><i class="fa-solid fa-wallet"></i> Pago</button>
+                <button class="ride-finish" id="btn-end-ride" onclick="finishRide()"><i class="fa-solid fa-flag-checkered"></i> Terminar carrera</button>
             </div>
-            <div class="expense-cloud-actions">
-                <button class="btn btn-expense btn-expense-alt" onclick="openExpenseModal()">
-                    <i class="fa-solid fa-money-bill-1" aria-hidden="true"></i> Otros Gastos
-                </button>
-                <button class="btn-sync btn-sync-cloud" onclick="document.getElementById('cloud-dialog').showModal()" aria-haspopup="dialog">
-                    <i class="fa-solid fa-cloud" aria-hidden="true"></i> Nube
-                </button>
-            </div>
-        </div>
+            <div class="ride-preview" id="ride-preview" hidden></div>
+            <p class="mode-note" id="ride-note"></p>
+            <button class="btn-backup" id="btn-cancel-ride" onclick="cancelRide()" hidden><i class="fa-solid fa-ban"></i> Cancelar carrera</button>
+            <button class="btn-backup" id="btn-quick-taxi" onclick="quickTaxi()"><i class="fa-solid fa-taxi"></i> Cobro rápido Taxi</button>
+        </section>
     </div>
 
     <!-- VISTA DIARIO / CALENDARIO -->
@@ -672,27 +765,23 @@
             <div id="records-list"></div>
         </section>
 
-        <div class="card-panel" style="border-left: 4px solid var(--yellow);">
-            <div class="section-title" style="color: var(--yellow);">Anotar Tablero</div>
-            <div class="input-row">
-                <input type="number" id="input-odo" class="km-input" placeholder="Odómetro">
-                <input type="text" id="input-hrs" class="km-input" placeholder="Horas">
-            </div>
-            <button class="btn-save-km" onclick="saveDashboardData()"><i class="fa-solid fa-floppy-disk"></i> Guardar Tablero</button>
-        </div>
+
     </div>
 
     <!-- VISTA STATS -->
-    <div id="view-stats" class="view">
+    <div id="view-stats" class="view" data-stats-mode="linea">
+        <div class="mode-switch" id="stats-mode-switch" aria-label="Filtro de estadísticas"></div>
+        <section class="card-panel" id="mode-extra-stats" hidden></section>
         
         <!-- Rendimiento Semanal (Gráfico) -->
-        <div class="card-panel">
+        <div class="card-panel" id="stats-chart-card">
             <div class="section-title"><i class="fa-solid fa-chart-bar"></i> Rendimiento Semanal</div>
-            <div class="chart-container"><canvas id="myChart"></canvas></div>
+            <div class="chart-container"><canvas id="myChart"></canvas><div id="chart-fallback" hidden aria-label="Ingresos y gastos de los últimos siete días"></div></div>
         </div>
 
         <!-- Ganancias Semanal -->
-        <div class="card-panel" style="border-left: 4px solid var(--blue);">
+        <div id="period-income-card" class="card-panel" hidden></div>
+        <div id="weekly-summary-card" class="card-panel" style="border-left: 4px solid var(--blue);">
             <div class="section-title" style="color: var(--blue);">
                 <span><i class="fa-solid fa-calendar-week"></i> Ganancias Semanal</span>
                 <span style="font-size:10px; color:var(--text-muted); text-transform:none;">Últimos 7 días</span>
@@ -705,14 +794,14 @@
         </div>
 
         <!-- NUEVA SECCIÓN: RÉCORDS DE GANANCIAS HISTÓRICOS -->
-        <div class="record-trophy-panel">
+        <div class="record-trophy-panel" id="stats-record-card">
             <div class="section-title" style="color: var(--yellow); margin-bottom: 4px;">
                 <span><i class="fa-solid fa-trophy"></i> Récords de Ganancias</span>
                 <span class="badge-record-live"><i class="fa-solid fa-bolt"></i> Máximos</span>
             </div>
             <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">Tus mayores ganancias netas registradas:</div>
-            <div class="record-grid">
-                <div class="record-box">
+            <div class="record-grid" id="stats-record-grid">
+                <div class="record-box" id="record-shift-box">
                     <span class="record-box-label"><i class="fa-solid fa-briefcase"></i> Jornada</span>
                     <strong class="record-box-amount" id="rec-shift-amount" style="color:var(--green);">S/ 0.00</strong>
                     <span class="record-box-sub" id="rec-shift-sub">-</span>
@@ -723,6 +812,11 @@
                     <span class="record-box-sub" id="rec-day-sub">-</span>
                 </div>
                 <div class="record-box">
+                    <span class="record-box-label"><i class="fa-solid fa-calendar-week"></i> Semana</span>
+                    <strong class="record-box-amount" id="rec-week-amount" style="color:var(--orange);">S/ 0.00</strong>
+                    <span class="record-box-sub" id="rec-week-sub">-</span>
+                </div>
+                <div class="record-box">
                     <span class="record-box-label"><i class="fa-solid fa-calendar-days"></i> Mes</span>
                     <strong class="record-box-amount" id="rec-month-amount" style="color:var(--yellow);">S/ 0.00</strong>
                     <span class="record-box-sub" id="rec-month-sub">-</span>
@@ -731,7 +825,7 @@
         </div>
 
         <!-- Ganancias por Turno (Semanal) -->
-        <div class="card-panel" style="border-left: 4px solid var(--green);">
+        <div class="card-panel" id="stats-shift-history" style="border-left: 4px solid var(--green);">
             <div class="section-title" style="color: var(--green);">
                 <span><i class="fa-solid fa-clock-rotate-left"></i> Ganancias por Turno (Semanal)</span>
                 <span id="st-shift-total-count" style="font-size:11px; color:var(--text-muted); text-transform:none;">0 turnos</span>
@@ -751,9 +845,9 @@
         </div>
 
         <!-- Ganancias por Mes (Minimalista con Botón Bonito) -->
-        <div class="month-minimal-card" onclick="openMonthlyModal()">
+        <div class="month-minimal-card" id="month-summary-card" onclick="openMonthlyModal()">
             <div class="section-title" style="color: var(--pastel-blue); margin-bottom: 8px;">
-                <span><i class="fa-solid fa-calendar-days"></i> Ganancias por Mes</span>
+                <span><i class="fa-solid fa-calendar-days"></i> <span id="month-summary-title">Ganancias por Mes</span></span>
                 <button type="button" class="btn-detail-pill" onclick="event.stopPropagation(); openMonthlyModal();">
                     Ver detalle <i class="fa-solid fa-arrow-up-right-from-square"></i>
                 </button>
@@ -775,7 +869,7 @@
             </div>
         </div>
 
-        <section class="card-panel fuel-stats" aria-labelledby="fuel-stats-title">
+        <section class="card-panel fuel-stats" id="stats-fuel-panel" aria-labelledby="fuel-stats-title" hidden>
             <h2 class="section-title" id="fuel-stats-title"><span><i class="fa-solid fa-gas-pump" aria-hidden="true"></i> Gastos de Combustible</span></h2>
             <p class="fuel-month" id="fuel-stats-month">Mes actual</p>
             <div class="fuel-totals">
@@ -796,13 +890,6 @@
             </button>
         </section>
 
-        <!-- Respaldo de Datos -->
-        <div class="backup-panel">
-            <div class="section-title" style="justify-content: center;"><i class="fa-solid fa-download"></i> Respaldo de Datos</div>
-            <button class="btn-backup" style="background: var(--blue);" onclick="exportData()"><i class="fa-solid fa-circle-up"></i> Descargar Datos</button>
-            <button class="btn-backup" onclick="document.getElementById('file-input').click()"><i class="fa-solid fa-circle-down"></i> Importar Datos</button>
-            <input type="file" id="file-input" accept=".json" onchange="importData(event)">
-        </div>
 
     </div>
 </div>
@@ -813,8 +900,46 @@
     <button class="nav-btn" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-bar nav-icon"></i><span>Stats</span></button>
 </div>
 
+<dialog class="modal-card" id="dashboard-dialog" aria-labelledby="dashboard-dialog-title">
+    <div class="modal-title" id="dashboard-dialog-title"><i class="fa-solid fa-notebook" style="color:var(--yellow)"></i> Anotar Tablero</div>
+    <div class="input-row">
+        <input type="number" min="0" id="input-odo" class="km-input" placeholder="Odómetro" aria-label="Odómetro">
+        <input type="text" id="input-hrs" class="km-input" placeholder="Horas" aria-label="Horas">
+    </div>
+    <button class="btn-save-km" onclick="saveDashboardData()"><i class="fa-solid fa-floppy-disk"></i> Guardar Tablero</button>
+    <form method="dialog"><button class="modal-btn cancel" style="width:100%;margin-top:10px">Cerrar</button></form>
+</dialog>
+
+<dialog class="modal-card" id="backup-dialog" aria-labelledby="backup-dialog-title">
+    <div class="modal-title" id="backup-dialog-title"><i class="fa-solid fa-file-arrow-down" style="color:var(--yellow)"></i> Respaldo de Datos</div>
+    <div class="backup-panel">
+        <button type="button" class="btn-backup" style="background:var(--blue)" onclick="exportData()"><i class="fa-solid fa-download"></i> Descargar Datos</button>
+        <button type="button" class="btn-backup" onclick="el('file-input').click()"><i class="fa-solid fa-file-import"></i> Importar Datos</button>
+        <input type="file" id="file-input" accept=".json,application/json" onchange="importData(event)">
+        <form method="dialog"><button class="modal-btn cancel" style="width:100%;margin-top:10px">Cerrar</button></form>
+    </div>
+</dialog>
+
+<dialog id="expenses-dialog" class="modal-card" aria-labelledby="expenses-dialog-title">
+    <div class="modal-title" id="expenses-dialog-title"><i class="fa-solid fa-oil-can" style="color:var(--red)"></i> Gastos</div>
+    
+    <div class="expenses-menu">
+        <button class="btn-fuel btn-fuel-glp" onclick="expenseChoice('GLP')"><i class="fa-solid fa-gas-pump-right"></i> GLP</button>
+        <button class="btn-fuel btn-fuel-gasolina" onclick="expenseChoice('Gasolina')"><i class="fa-solid fa-gas-pump"></i> Gasolina</button>
+        <button class="btn btn-expense btn-expense-alt" onclick="expenseChoice('other')"><i class="fa-solid fa-receipt"></i> Otros gastos</button>
+        <form method="dialog"><button class="modal-btn cancel" style="width:100%;">Cerrar</button></form>
+    </div>
+</dialog>
+<dialog id="ride-pay-dialog" class="modal-card" aria-labelledby="ride-pay-title">
+    <div class="modal-title" id="ride-pay-title"><i class="fa-solid fa-wallet"></i> Pago de carrera</div>
+    <label class="field-label" id="ride-pay-label" for="ride-pay-input">Monto (S/)</label>
+    <input class="edit-input" id="ride-pay-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" oninput="previewRidePayment()">
+    <div class="ride-preview" id="ride-pay-preview"></div>
+    <div class="modal-actions"><button class="modal-btn cancel" onclick="document.getElementById('ride-pay-dialog').close()">Cancelar</button><button class="modal-btn save" onclick="saveRidePayment()">Guardar pago</button></div>
+</dialog>
 <dialog id="cloud-dialog" class="modal-card" aria-labelledby="cloud-dialog-title">
     <div class="modal-title" id="cloud-dialog-title"><i class="fa-solid fa-cloud" style="color:var(--pastel-blue)" aria-hidden="true"></i> Nube</div>
+    <p class="mode-note" id="cloud-mode-label"></p>
     <div class="cloud-options">
         <button class="btn-sync btn-sync-cloud" onclick="syncCloudData()" id="btn-sync-cloud">
             <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i> Subir a la Nube
@@ -900,10 +1025,17 @@
                 <label class="field-label">Monto</label>
                 <input type="number" step="0.01" inputmode="decimal" id="edit-monto" class="edit-input" placeholder="0.00">
             </div>
-            <div class="full">
+            <div class="full" id="edit-category-field">
                 <label class="field-label">Categoría</label>
                 <input type="text" id="edit-categoria" class="edit-input" placeholder="GLP, Gasolina, Aceite, Llanta, Pasaje...">
             </div>
+        </div>
+        <div id="ride-edit-fields" hidden>
+            <div class="form-grid">
+                <div><label class="field-label">KM hasta pasajero</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km-pickup" class="edit-input" placeholder="Sin dato"></div>
+                <div><label class="field-label">KM del viaje</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km-trip" class="edit-input" placeholder="Sin dato"></div>
+            </div>
+            <div class="ride-preview" id="edit-ride-preview"></div>
         </div>
         <div class="modal-actions">
             <button class="modal-btn cancel" onclick="closeEditModal()">Cancelar</button>
@@ -983,6 +1115,7 @@
             <div class="full">
                 <label class="field-label">Sugerencias rápidas:</label>
                 <div class="quick-chips-grid">
+                    <button type="button" class="quick-chip-btn" id="expense-recharge" hidden onclick="setExpenseConcept('Recarga InDrive')"><i class="fa-solid fa-mobile-screen-button"></i> Recarga InDrive</button>
                     <button type="button" class="quick-chip-btn" onclick="setExpenseConcept('Aceite')">
                         <i class="fa-solid fa-oil-can-drip"></i> Aceite
                     </button>
@@ -1115,6 +1248,18 @@
     let activeShift = JSON.parse(localStorage.getItem('taxiActiveShift')) || null;
     let shiftsHistory = JSON.parse(localStorage.getItem('taxiShiftsHistory')) || [];
 
+    const MODES = {
+        linea:{name:'Línea N°1',color:'#007A3D',ink:'#fff'},
+        indrive:{name:'InDrive',color:'#A7E92F',ink:'#111'},
+        taxi:{name:'Taxi',color:'#FFD60A',ink:'#111'},
+        lineap:{name:'Línea P',color:'#FF79D1',ink:'#18101A'},
+        general:{name:'General',color:'#7AD1F5',ink:'#111'}
+    };
+    const MODE_KEYS = ['linea','indrive','taxi','lineap'];
+    let workMode = MODE_KEYS.includes(localStorage.getItem('taxiWorkMode')) ? localStorage.getItem('taxiWorkMode') : 'linea';
+    let statsMode = 'linea';
+    let activeRide = JSON.parse(localStorage.getItem('taxiActiveRide') || 'null');
+    let storedVuelta = JSON.parse(localStorage.getItem('taxiActiveVuelta') || 'null');
     let isEditMode = false;
     let isEditRoutes = false;
     let isVueltaActive = false;
@@ -1133,11 +1278,15 @@
 
     function init() {
         normalizeStoredRecords();
+        restoreVuelta();
+        saveAll();
         renderButtons();
         renderRoutes();
         renderShiftUI();
         updateShiftUI();
+        renderModeUI();
         startShiftTimer();
+        bindModeSwipes();
     }
 
     function isNextDay(dateKey1, dateKey2) {
@@ -1150,7 +1299,9 @@
 
     function normalizeStoredRecords() {
         let changed = false;
+        const migratedExpenseByShift=new Map();
         masterHistory.forEach(t => {
+            if (!MODE_KEYS.includes(t.mode) && t.mode!=='general') { t.mode='linea'; changed=true; }
             if (!t.id) { t.id = Date.now() + Math.floor(Math.random() * 100000); changed = true; }
             if (!t.dateKey || !t.timeKey) {
                 const parsed = parseRecordDate(t);
@@ -1163,9 +1314,20 @@
                 t.ruta = t.categoria || 'Gasto';
                 changed = true;
             }
+            if (t.tipo==='Gasto' && (t.mode!=='general'||t.shift_id)) {
+                if(t.shift_id && isOperatingExpense(t)){
+                    const ref=shiftsHistory.find(x=>String(x.id)===String(t.shift_id));
+                    if(ref&&(t.dateKey===ref.dateKey||isNextDay(ref.dateKey,t.dateKey))){
+                        const sid=String(t.shift_id);
+                        migratedExpenseByShift.set(sid,(migratedExpenseByShift.get(sid)||0)+Number(t.monto||0));
+                    }
+                }
+                makeExpenseGeneral(t);changed=true;
+            }
         });
 
         currentShift.forEach(t => {
+            if (!MODE_KEYS.includes(t.mode) && t.mode!=='general') { t.mode = masterHistory.find(r=>String(r.id)===String(t.id))?.mode || 'linea'; changed=true; }
             if (!t.dateKey || !t.timeKey) {
                 const parsed = parseRecordDate(t);
                 t.dateKey = parsed.dateKey;
@@ -1177,6 +1339,7 @@
                 t.ruta = t.categoria || 'Gasto';
                 changed = true;
             }
+            if (t.tipo==='Gasto' && (t.mode!=='general'||t.shift_id)) {makeExpenseGeneral(t);changed=true;}
             if (activeShift) {
                 if (t.shift_id === activeShift.id) {
                     if (t.dateKey !== activeShift.dateKey && !isNextDay(activeShift.dateKey, t.dateKey)) {
@@ -1187,12 +1350,22 @@
             }
         });
 
+        if (activeShift && !MODE_KEYS.includes(activeShift.mode)) { activeShift.mode='linea'; changed=true; }
         shiftsHistory.forEach(s => {
+            if (!MODE_KEYS.includes(s.mode)) { s.mode='linea'; changed=true; }
             if (!s.legs) {
                 s.legs = [];
                 changed = true;
             }
         });
+        for(const [sid,amount] of migratedExpenseByShift){
+            const shift=shiftsHistory.find(x=>String(x.id)===sid);
+            if(shift){
+                shift.expense=money(Math.max(0,Number(shift.expense||0)-amount));
+                shift.net=money(Number(shift.income||0)-shift.expense);
+                changed=true;
+            }
+        }
         if (changed) saveAll();
     }
 
@@ -1278,6 +1451,9 @@
         localStorage.setItem('taxiRoutes', JSON.stringify(customRoutes));
         localStorage.setItem('taxiActiveShift', JSON.stringify(activeShift));
         localStorage.setItem('taxiShiftsHistory', JSON.stringify(shiftsHistory));
+        localStorage.setItem('taxiWorkMode', workMode);
+        localStorage.setItem('taxiActiveRide', JSON.stringify(activeRide));
+        localStorage.setItem('taxiActiveVuelta', JSON.stringify(isVueltaActive ? {index:currentRutaIdx,id:currentVueltaId} : null));
     }
 
     function getActiveShiftTransactions() {
@@ -1297,7 +1473,7 @@
         const validShiftRecords = getActiveShiftTransactions();
         validShiftRecords.forEach(t => {
             if (t.tipo === 'Ingreso') inc += parseFloat(t.monto || 0);
-            else if (t.tipo === 'Gasto') exp += parseFloat(t.monto || 0);
+            else if (isOperatingExpense(t)) exp += parseFloat(t.monto || 0);
         });
         return { inc, exp, net: inc - exp };
     }
@@ -1310,7 +1486,7 @@
         let inc = 0, exp = 0;
         records.forEach(t => {
             if (t.tipo === 'Ingreso') inc += parseFloat(t.monto || 0);
-            else if (t.tipo === 'Gasto') exp += parseFloat(t.monto || 0);
+            else if (isOperatingExpense(t)) exp += parseFloat(t.monto || 0);
         });
         s.income = inc;
         s.expense = exp;
@@ -1374,21 +1550,25 @@
     function renderShiftUI() {
         const container = document.getElementById('shift-container');
         if (!container) return;
+        // Taxi no inicia nuevas jornadas; permite cerrar una jornada antigua restaurada.
+        container.hidden=['taxi','lineap'].includes(workMode)&&(!activeShift||activeShift.mode!==workMode);
+        if(container.hidden){container.innerHTML='';return;}
 
-        if (!activeShift) {
+        if (!activeShift || activeShift.mode !== workMode) {
+            const blocked = !!activeShift || !!activeRide || (isVueltaActive && workMode!=='linea');
             container.innerHTML = `
                 <div class="shift-status-box inactive card-panel">
                     <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
-                        <i class="fa-solid fa-moon"></i> No hay jornada activa en este momento
+                        <i class="fa-solid fa-moon"></i> ${activeShift ? 'Jornada activa en '+MODES[activeShift.mode].name : (workMode==='indrive' ? 'Jornada opcional · puedes iniciar una carrera directamente' : 'No hay jornada activa en este momento')}
                     </div>
-                    <button class="btn-shift-start" onclick="startShift()">
+                    <button class="btn-shift-start" onclick="startShift()" ${blocked?'disabled':''}>
                         <i class="fa-solid fa-play"></i> Iniciar Jornada Laboral
                     </button>
                 </div>
             `;
         } else {
             const startTimeStr = activeShift.startTime;
-            const liveDuration = formatDuration(Date.now() - activeShift.startTimestamp);
+            const liveDuration = clockText(Date.now() - activeShift.startTimestamp);
             container.innerHTML = `
                 <div class="shift-status-box card-panel">
                     <div class="shift-status-header">
@@ -1398,7 +1578,7 @@
                     <div class="shift-timer" id="live-shift-timer">${liveDuration}</div>
                     <div class="shift-meta">
                         <span><i class="fa-solid fa-calendar-day"></i> ${displayDate(activeShift.dateKey)}</span>
-                        <span><i class="fa-solid fa-arrows-rotate"></i> <strong id="shift-live-vueltas">0</strong> Vueltas</span>
+                        <span><i class="fa-solid fa-arrows-rotate"></i> <strong id="shift-live-vueltas">0</strong> ${workMode==='linea'?'Vueltas':'Carreras'}</span>
                     </div>
                     <div class="shift-actions">
                         <button class="btn-shift-end" onclick="finishShift()">
@@ -1416,15 +1596,22 @@
         shiftTimerInterval = setInterval(() => {
             if (activeShift) {
                 const el = document.getElementById('live-shift-timer');
-                if (el) el.innerText = formatDuration(Date.now() - activeShift.startTimestamp);
+                if (el) el.innerText = clockText(Date.now() - activeShift.startTimestamp);
             }
-        }, 30000);
+            updateRideClock();
+            const day=toDateKey(new Date()); if(window.lastStatsDay!==day){window.lastStatsDay=day;updateShiftUI();if(el('view-stats').classList.contains('active')){calculateStats();renderChart();}}
+        }, 1000);
     }
 
     function startShift() {
+        if(workMode==='taxi'||workMode==='lineap')return;
+        if (activeShift) return alert('Finaliza la jornada activa antes de iniciar otra.');
+        if ((activeRide && activeRide.mode!==workMode) || (isVueltaActive && workMode!=='linea')) return alert('Termina la operación activa primero.');
+        if (activeRide) return alert('Termina la carrera independiente antes de iniciar una jornada.');
         const now = new Date();
         activeShift = {
-            id: Date.now(),
+            id: newShiftId(),
+            mode: workMode,
             dateKey: toDateKey(now),
             startTime: toTimeKey(now),
             startTimestamp: now.getTime(),
@@ -1452,7 +1639,11 @@
     }
 
     function cancelActiveShift() {
+        if (!activeShift || activeShift.mode!==workMode) return;
+        if (isVueltaActive || activeRide) return alert('Termina primero la operación en curso.');
         if (confirm("¿Descartar la jornada en curso? El marcador volverá a 0.")) {
+            const id=activeShift.id;
+            for (const record of [...masterHistory,...currentShift]) if(String(record.shift_id)===String(id)) record.shift_id=null;
             activeShift = null;
             saveAll();
             renderShiftUI();
@@ -1461,7 +1652,8 @@
     }
 
     function finishShift(skipConfirm = false) {
-        if (!activeShift) return false;
+        if (!activeShift || activeShift.mode!==workMode) return false;
+        if (activeRide) { alert('Termina la carrera en curso antes de finalizar la jornada.'); return false; }
         if (isVueltaActive) {
             alert("⚠️ Por favor termina la vuelta en curso antes de finalizar la jornada.");
             return false;
@@ -1479,7 +1671,7 @@
 
         const summaryText = `🏁 FINALIZAR JORNADA\n\n` +
             `⏱️ Duración: ${formatDuration(durationMs)} (${activeShift.startTime} - ${endTimeStr})\n` +
-            `🔄 Vueltas completas: ${vueltasData.fullVueltas} (${vueltasData.totalLegs} tramos)\n` +
+            (workMode==='linea' ? `🔄 Vueltas completas: ${vueltasData.fullVueltas} (${vueltasData.totalLegs} tramos)\n` : `Carreras: ${getActiveShiftTransactions().filter(isRideIncome).length}\n`) +
             `💵 Ingresos: S/ ${inc.toFixed(2)}\n` +
             `⛽ Gastos: S/ ${exp.toFixed(2)}\n` +
             `💰 Ganancia Neta: S/ ${(inc - exp).toFixed(2)}\n\n` +
@@ -1489,6 +1681,7 @@
 
         const shiftEntry = {
             id: activeShift.id || Date.now(),
+            mode: activeShift.mode,
             dateKey: activeShift.dateKey,
             startTime: activeShift.startTime,
             endTime: endTimeStr,
@@ -1515,9 +1708,9 @@
     }
 
     async function syncCloudData() {
-        if (isVueltaActive) return alert("⚠️ Termina la vuelta activa antes de subir.");
+        if (isVueltaActive || activeRide) return alert("Termina la operación activa antes de subir.");
 
-        const independentRecords = currentShift.filter(t => !t.shift_id);
+        const independentRecords = currentShift.filter(t => !t.shift_id && (t.mode===workMode||t.mode==='general'));
         if (independentRecords.length === 0) {
             return alert("No hay rutas ni registros independientes pendientes para subir a la nube.");
         }
@@ -1528,16 +1721,16 @@
 
     async function syncShiftData() {
         if (document.getElementById('btn-sync-shift').disabled) return;
-        if (isVueltaActive) return alert("⚠️ Termina la vuelta activa antes de subir la jornada.");
+        if (isVueltaActive || activeRide) return alert("Termina la operación activa antes de subir la jornada.");
 
-        if (activeShift) {
+        if (activeShift && activeShift.mode===workMode) {
             const accept = confirm("¿Deseas finalizar la jornada laboral actual y subir sus datos a la nube?");
             if (!accept) return;
             const closed = finishShift(true);
             if (!closed) return;
         }
 
-        const shiftRecords = currentShift.filter(t => t.shift_id);
+        const shiftRecords = currentShift.filter(t => t.shift_id && t.mode===workMode);
         if (shiftRecords.length === 0) {
             return alert("No hay registros de jornada laboral pendientes para subir.");
         }
@@ -1568,7 +1761,7 @@
             localStorage.setItem('taxiCurrentShift', JSON.stringify(currentShift));
             updateShiftUI();
             dialog.close();
-            showToast(successMessage);
+            showToast('Envío realizado · recepción no verificable');
         } catch (error) {
             alert(errorMessage);
         } finally {
@@ -1578,7 +1771,13 @@
     }
 
     function updateShiftUI() {
-        const totals = getActiveShiftTotals();
+        const hasShift=activeShift && activeShift.mode===workMode;
+        const dayRecords=masterHistory.filter(t=>t.mode===workMode && parseRecordDate(t).dateKey===toDateKey(new Date()));
+        const totals=hasShift ? getActiveShiftTotals() : (workMode==='linea'?{inc:0,exp:0,net:0}:getDayTotals(dayRecords));
+        document.getElementById('turn-earnings-label').textContent=hasShift||workMode==='linea'?'Ganancias por turno':'Ganancias de hoy';
+        const hideExpense=workMode!=='linea';
+        el('turn-expense-item').hidden=hideExpense;
+        el('turn-earnings-grid').classList.toggle('two-columns',hideExpense);
         document.getElementById('ui-vuelta-income').innerText = `S/ ${currentVueltaIncome.toFixed(2)}`;
 
         document.getElementById('turn-ingresos').innerText = `S/ ${totals.inc.toFixed(2)}`;
@@ -1587,7 +1786,8 @@
         document.getElementById('turn-total').style.color = totals.net >= 0 ? 'var(--text-main)' : 'var(--red)';
 
         const liveVueltas = document.getElementById('shift-live-vueltas');
-        if (liveVueltas) liveVueltas.innerText = calculateVueltasFromLegsList(getActiveShiftLegs()).fullVueltas;
+        if (liveVueltas) liveVueltas.innerText = workMode==='linea'?calculateVueltasFromLegsList(getActiveShiftLegs()).fullVueltas:getActiveShiftTransactions().filter(isRideIncome).length;
+        renderRidePanel();
     }
 
     function isWithinLast7Days(dateKey) {
@@ -1606,7 +1806,7 @@
         const countLabel = document.getElementById('st-shift-total-count');
         if (!latestContainer || !olderContainer) return;
 
-        const weeklyShifts = shiftsHistory.filter(s => isWithinLast7Days(s.dateKey));
+        const weeklyShifts = statsShifts().filter(s => isWithinLast7Days(s.dateKey));
         if (countLabel) countLabel.innerText = `${weeklyShifts.length} turnos (semana)`;
 
         if (weeklyShifts.length === 0) {
@@ -1653,14 +1853,13 @@
             <div class="shift-history-card">
                 <div class="shift-history-header">
                     <div>
-                        <strong style="font-size:13px; font-family:var(--font-title);"><i class="fa-regular fa-calendar"></i> ${displayDate(s.dateKey)}</strong>
+                        <strong style="font-size:13px; font-family:var(--font-title);"><i class="fa-regular fa-calendar"></i> ${displayDate(s.dateKey)}</strong> ${modeTag(s.mode)}
                     </div>
                     <div class="shift-history-net ${netClass}">S/ ${parseFloat(s.net || 0).toFixed(2)}</div>
                 </div>
                 <div class="shift-history-meta">
                     <i class="fa-regular fa-clock"></i> ${s.startTime} - ${s.endTime} · <strong>${s.durationText || 'N/A'}</strong><br>
-                    <i class="fa-solid fa-arrows-rotate"></i> ${s.vueltas || 0} vueltas completas (${s.tramos || (s.legs ? s.legs.length : 0)} tramos)<br>
-                    <span style="font-size:10px; color:rgba(255,255,255,0.65);">${legsStr}</span><br>
+                    ${shiftDetails(s,legsStr)}<br>
                     Ingresos: S/ ${parseFloat(s.income||0).toFixed(2)} · Gastos: S/ ${parseFloat(s.expense||0).toFixed(2)}
                 </div>
                 <div class="shift-history-actions">
@@ -1698,14 +1897,14 @@
         if (!list) return;
 
         const monthsData = {};
-        masterHistory.forEach(t => {
+        statsRecords().forEach(t => {
             const parsed = parseRecordDate(t);
             const mKey = getMonthKey(parsed.dateKey);
             if (!monthsData[mKey]) {
                 monthsData[mKey] = { inc: 0, exp: 0, count: 0 };
             }
             if (t.tipo === 'Ingreso') monthsData[mKey].inc += parseFloat(t.monto || 0);
-            if (t.tipo === 'Gasto') monthsData[mKey].exp += parseFloat(t.monto || 0);
+            if (isOperatingExpense(t)) monthsData[mKey].exp += parseFloat(t.monto || 0);
             monthsData[mKey].count++;
         });
 
@@ -1847,7 +2046,8 @@
         const dayTotals = {};
         const monthTotals = {};
 
-        masterHistory.forEach(t => {
+        statsRecords().forEach(t => {
+            if(t.tipo!=='Ingreso'&&!isOperatingExpense(t))return;
             let tTime = getRecordTimestamp(t);
             let parsed = parseRecordDate(t);
             let dKey = parsed.dateKey;
@@ -1860,13 +2060,13 @@
                 const amt = parseFloat(t.monto || 0);
                 dayTotals[dKey].inc += amt;
                 monthTotals[mKey].inc += amt;
-                if (tTime >= startOfWeek) sem.inc += amt;
+                if (tTime >= startOfWeek && tTime <= now.getTime()) sem.inc += amt;
                 if (mKey === currentMonthKey) mes.inc += amt;
-            } else if (t.tipo === 'Gasto') {
+            } else if (isOperatingExpense(t)) {
                 const amt = parseFloat(t.monto || 0);
                 dayTotals[dKey].exp += amt;
                 monthTotals[mKey].exp += amt;
-                if (tTime >= startOfWeek) sem.exp += amt;
+                if (tTime >= startOfWeek && tTime <= now.getTime()) sem.exp += amt;
                 if (mKey === currentMonthKey) mes.exp += amt;
             }
         });
@@ -1883,9 +2083,9 @@
         renderFuelStats(currentMonthKey);
 
         // ====== 1. RÉCORD DE MEJOR JORNADA ======
-        let recordShift = { net: 0, sub: 'Sin turnos' };
+        let recordShift = { net: -Infinity, sub: 'Sin turnos' };
         // Considerar turnos guardados
-        shiftsHistory.forEach(s => {
+        statsShifts().forEach(s => {
             const netVal = parseFloat(s.net || 0);
             if (netVal > recordShift.net) {
                 recordShift.net = netVal;
@@ -1893,18 +2093,18 @@
             }
         });
         // Si hay una jornada en vivo que supera el record, se actualiza
-        if (activeShift) {
+        if (activeShift && (statsMode==='general' || activeShift.mode===statsMode)) {
             const liveTotals = getActiveShiftTotals();
             if (liveTotals.net > recordShift.net) {
                 recordShift.net = liveTotals.net;
                 recordShift.sub = `¡En curso hoy!`;
             }
         }
-        document.getElementById('rec-shift-amount').innerText = `S/ ${recordShift.net.toFixed(2)}`;
+        document.getElementById('rec-shift-amount').innerText = `S/ ${(Number.isFinite(recordShift.net)?recordShift.net:0).toFixed(2)}`;
         document.getElementById('rec-shift-sub').innerText = recordShift.sub;
 
         // ====== 2. RÉCORD DE MEJOR DÍA ======
-        let recordDay = { net: 0, sub: 'Sin registros' };
+        let recordDay = { net: -Infinity, sub: 'Sin registros' };
         Object.keys(dayTotals).forEach(dKey => {
             const dayNet = dayTotals[dKey].inc - dayTotals[dKey].exp;
             if (dayNet > recordDay.net) {
@@ -1912,11 +2112,11 @@
                 recordDay.sub = displayDate(dKey);
             }
         });
-        document.getElementById('rec-day-amount').innerText = `S/ ${recordDay.net.toFixed(2)}`;
+        document.getElementById('rec-day-amount').innerText = `S/ ${(Number.isFinite(recordDay.net)?recordDay.net:0).toFixed(2)}`;
         document.getElementById('rec-day-sub').innerText = recordDay.sub;
 
         // ====== 3. RÉCORD DE MEJOR MES ======
-        let recordMonth = { net: 0, sub: 'Sin registros' };
+        let recordMonth = { net: -Infinity, sub: 'Sin registros' };
         Object.keys(monthTotals).forEach(mKey => {
             const mNet = monthTotals[mKey].inc - monthTotals[mKey].exp;
             if (mNet > recordMonth.net) {
@@ -1925,10 +2125,11 @@
                 recordMonth.sub = mName.charAt(0).toUpperCase() + mName.slice(1);
             }
         });
-        document.getElementById('rec-month-amount').innerText = `S/ ${recordMonth.net.toFixed(2)}`;
+        document.getElementById('rec-month-amount').innerText = `S/ ${(Number.isFinite(recordMonth.net)?recordMonth.net:0).toFixed(2)}`;
         document.getElementById('rec-month-sub').innerText = recordMonth.sub;
 
         renderWeeklyShiftsList();
+        renderNewStats();
     }
 
     function renderChart() {
@@ -1939,15 +2140,25 @@
             let dateKey = toDateKey(d);
             daysMap[dateKey] = { label: d.toLocaleDateString('es-PE', {weekday: 'short', day: 'numeric'}), inc: 0, exp: 0 };
         }
-        masterHistory.forEach(t => {
+        statsRecords().forEach(t => {
             const parsed = parseRecordDate(t);
             if(daysMap[parsed.dateKey]) {
                 if(t.tipo === 'Ingreso') daysMap[parsed.dateKey].inc += parseFloat(t.monto || 0);
-                if(t.tipo === 'Gasto') daysMap[parsed.dateKey].exp += parseFloat(t.monto || 0);
+                if(isOperatingExpense(t)) daysMap[parsed.dateKey].exp += parseFloat(t.monto || 0);
             }
         });
         let labels = [], dataInc = [], dataExp = [];
         Object.values(daysMap).forEach(val => { labels.push(val.label); dataInc.push(val.inc); dataExp.push(val.exp); });
+        if(typeof Chart==='undefined') {
+            el('myChart').hidden=true;
+            const fallback=el('chart-fallback');
+            fallback.hidden=false;
+            const max=Math.max(1,...dataInc,...dataExp);
+            fallback.innerHTML=labels.map((label,i)=>`<div class="fallback-day"><div class="fallback-bars" title="Ingresos S/ ${dataInc[i].toFixed(2)} · Gastos S/ ${dataExp[i].toFixed(2)}"><span style="height:${dataInc[i]/max*100}%;background:var(--green)"></span><span style="height:${dataExp[i]/max*100}%;background:var(--red)"></span></div><small>${escapeHtml(label)}</small></div>`).join('');
+            return;
+        }
+        el('myChart').hidden=false;
+        el('chart-fallback').hidden=true;
         const ctx = document.getElementById('myChart').getContext('2d');
         if(myChartInstance) myChartInstance.destroy();
         Chart.defaults.color = '#8e8e93';
@@ -1969,6 +2180,8 @@
         document.getElementById('edit-shift-ingreso').value = parseFloat(s.income || 0).toFixed(2);
         document.getElementById('edit-shift-gasto').value = parseFloat(s.expense || 0).toFixed(2);
 
+        document.querySelector('.shift-legs-manager').hidden=s.mode!=='linea';
+        document.getElementById('edit-shift-vueltas').parentElement.hidden=s.mode!=='linea';
         tempEditingShiftLegs = s.legs ? JSON.parse(JSON.stringify(s.legs)) : [];
 
         const select = document.getElementById('edit-shift-add-select');
@@ -2074,6 +2287,7 @@
     function deleteShiftRecord(shiftId) {
         if (!confirm("¿Borrar este registro de jornada?")) return;
         shiftsHistory = shiftsHistory.filter(s => String(s.id) !== String(shiftId));
+        for(const r of [...masterHistory,...currentShift])if(String(r.shift_id)===String(shiftId))r.shift_id=null;
         saveAll();
         renderWeeklyShiftsList();
         renderShiftsCalendarView();
@@ -2124,7 +2338,7 @@
         for (let day = 1; day <= last.getDate(); day++) {
             const dateObj = new Date(year, month, day);
             const dateKey = toDateKey(dateObj);
-            const dayShifts = shiftsHistory.filter(s => s.dateKey === dateKey);
+            const dayShifts = statsShifts().filter(s => s.dateKey === dateKey);
             const hasData = dayShifts.length > 0;
             const isSelected = dateKey === shiftCalSelectedDateKey;
             const isToday = dateKey === toDateKey(new Date());
@@ -2143,7 +2357,7 @@
 
         const dayList = document.getElementById('shift-cal-day-list');
         const dayCount = document.getElementById('shift-cal-day-count');
-        const selectedShifts = shiftsHistory.filter(s => s.dateKey === shiftCalSelectedDateKey);
+        const selectedShifts = statsShifts().filter(s => s.dateKey === shiftCalSelectedDateKey);
 
         if (dayCount) dayCount.innerText = `${selectedShifts.length} jornada(s)`;
 
@@ -2164,8 +2378,7 @@
                         <span class="shift-history-net ${netClass}">S/ ${parseFloat(s.net || 0).toFixed(2)}</span>
                     </div>
                     <div class="shift-history-meta" style="font-size:10px;">
-                        <i class="fa-solid fa-arrows-rotate"></i> ${s.vueltas || 0} vueltas (${s.tramos || (s.legs?s.legs.length:0)} tramos)<br>
-                        <span style="color:var(--text-muted);">${legsStr}</span><br>
+                        ${modeTag(s.mode)} ${shiftDetails(s,legsStr)}<br>
                         Ingresos: S/ ${parseFloat(s.income||0).toFixed(2)} · Gastos: S/ ${parseFloat(s.expense||0).toFixed(2)}
                     </div>
                     <div class="shift-history-actions" style="margin-top:6px;">
@@ -2281,7 +2494,6 @@
                 </div>`;
         });
         container.innerHTML += `<button class="btn btn-income" style="background: #2c2c35; color: white; border: none;" onclick="manualIncome()">Otro <i class="fa-solid fa-plus" style="margin-left:5px; font-size:12px"></i></button>`;
-        container.innerHTML += `<button class="btn btn-income taxi-quick" onclick="manualIncome('Taxi')"><i class="fa-sharp-duotone fa-solid fa-taxi" aria-hidden="true"></i> Taxi</button>`;
         container.innerHTML += `<button class="btn btn-income" id="btn-add-new" style="display:none; background: var(--blue); color:white; border:none;" onclick="addNewAmount()"><i class="fa-solid fa-plus"></i></button>`;
     }
 
@@ -2335,10 +2547,10 @@
         }
     }
 
-    function addTransaction(type, category, amount, extraInfo = '') {
+    function addTransaction(type, category, amount, extraInfo = '', metadata = {}) {
         if (!amount && amount !== 0) return;
         let numAmount = parseFloat(String(amount).replace(',', '.'));
-        if (isNaN(numAmount)) return;
+        if (!Number.isFinite(numAmount)) return;
 
         let now = new Date();
         let dateKey = toDateKey(now);
@@ -2348,11 +2560,12 @@
         if (type === 'Gasto') {
             rutaNombre = extraInfo || category || 'Gasto';
         } else {
-            rutaNombre = isVueltaActive ? customRoutes[currentRutaIdx].name : (extraInfo || 'Libre');
+            rutaNombre = workMode==='linea' && isVueltaActive ? customRoutes[currentRutaIdx].name : (extraInfo || 'Libre');
         }
 
         const record = {
-            id: Date.now() + Math.floor(Math.random() * 1000),
+            id: newRecordId(),
+            mode: workMode,
             fecha: formatFecha(dateKey, timeKey),
             dateKey,
             timeKey,
@@ -2360,12 +2573,14 @@
             categoria: category,
             monto: numAmount,
             ruta: rutaNombre,
-            vuelta_id: (type === 'Ingreso' && isVueltaActive) ? currentVueltaId : '-',
-            shift_id: activeShift ? activeShift.id : null,
-            km: (type === 'Ingreso' && isVueltaActive && customRoutes[currentRutaIdx]) ? customRoutes[currentRutaIdx].km : 0
+            vuelta_id: (type === 'Ingreso' && workMode==='linea' && isVueltaActive) ? currentVueltaId : '-',
+            shift_id: activeShift && activeShift.mode===workMode ? activeShift.id : null,
+            km: (type === 'Ingreso' && workMode==='linea' && isVueltaActive && customRoutes[currentRutaIdx]) ? customRoutes[currentRutaIdx].km : 0,
+            ...metadata
         };
+        if(type==='Gasto')makeExpenseGeneral(record);
 
-        if (type === 'Ingreso' && isVueltaActive) currentVueltaIncome += numAmount;
+        if (type === 'Ingreso' && workMode==='linea' && isVueltaActive) currentVueltaIncome += numAmount;
 
         currentShift.push(record);
         masterHistory.push(record);
@@ -2375,7 +2590,8 @@
         if(type === 'Ingreso') showToast(`+ S/ ${numAmount.toFixed(2)} registrado`);
         if(type === 'Gasto') showToast(`- S/ ${numAmount.toFixed(2)} registrado (${rutaNombre})`);
         if(document.getElementById('view-calendar').classList.contains('active')) renderDiary();
-        if(document.getElementById('view-stats').classList.contains('active')) calculateStats();
+        if(document.getElementById('view-stats').classList.contains('active')) { calculateStats(); renderChart(); }
+        return record;
     }
 
     /* Modal de cobro con teclado numérico */
@@ -2402,7 +2618,7 @@
         const val = input.value;
         if (val && !isNaN(val.replace(',', '.')) && parseFloat(val.replace(',', '.')) > 0) {
             const category = document.getElementById('other-income-modal').dataset.category || 'Pasaje';
-            addTransaction('Ingreso', category, val, category === 'Taxi' ? category : '');
+            addTransaction('Ingreso', category, val, category === 'Taxi' ? category : '', category==='Taxi'&&workMode==='taxi'?{ride:true,grossAmount:money(val),commission:0,commissionRate:0}:{});
             closeOtherIncomeModal();
         } else {
             alert("Por favor ingresa un monto válido.");
@@ -2446,6 +2662,7 @@
 
     /* Otros gastos */
     function openExpenseModal() {
+        document.getElementById('expense-recharge').hidden=workMode!=='indrive';
         document.getElementById('expense-name').value = '';
         document.getElementById('expense-amount').value = '';
         document.querySelectorAll('.quick-chip-btn').forEach(b => b.classList.remove('active'));
@@ -2471,16 +2688,18 @@
         if (!amt || isNaN(amt.replace(',', '.')) || parseFloat(amt.replace(',', '.')) <= 0) {
             return alert('Por favor ingresa un monto válido.');
         }
-        addTransaction('Gasto', name, amt, name);
+        addTransaction('Gasto', name, amt, name, {walletTopup:workMode==='indrive' && name.trim().toLowerCase()==='recarga indrive'});
         closeExpenseModal();
     }
 
     function startVuelta(rutaIndex) {
+        if (workMode!=='linea' || activeRide || (activeShift && activeShift.mode!=='linea')) return alert('Finaliza la operación de la otra modalidad.');
+        if (isVueltaActive || !customRoutes[rutaIndex]) return;
         isVueltaActive = true;
         currentRutaIdx = rutaIndex;
         currentVueltaIncome = 0;
         let rutaObj = customRoutes[rutaIndex];
-        currentVueltaId = "V-" + Math.floor(Math.random() * 10000);
+        currentVueltaId = "V-" + Date.now() + "-" + Math.floor(Math.random()*10000);
         document.getElementById('route-selector').style.display = 'none';
         document.getElementById('btn-edit-routes').hidden = true;
         const activeRoute = document.getElementById('active-vuelta');
@@ -2490,11 +2709,13 @@
         activeRoute.classList.add('active');
         document.getElementById('ui-vuelta-name').innerHTML = label;
         document.getElementById('ui-vuelta-info').innerText = `${rutaObj.km} km · ${rutaObj.min} min`;
+        saveAll();
         updateShiftUI();
     }
 
     /* MEJORA 1: Finalizar Vuelta sin generar módulo extra de kilometraje */
     function endVuelta() {
+        if(!isVueltaActive || workMode!=='linea') return;
         let rutaObj = customRoutes[currentRutaIdx];
 
         if (activeShift) {
@@ -2511,18 +2732,23 @@
         document.getElementById('route-selector').style.display = 'grid';
         document.getElementById('btn-edit-routes').hidden = false;
         document.getElementById('active-vuelta').classList.remove('active');
+        saveAll();
         updateShiftUI();
     }
 
     function saveDashboardData() {
         let odo = document.getElementById('input-odo').value;
         let hrs = document.getElementById('input-hrs').value;
-        if(!odo && !hrs) return;
-        if(odo) addTransaction('Info', 'Odómetro', odo, 'Tablero');
-        if(hrs) addTransaction('Info', 'Horas', hrs, 'Tablero');
+        if(!odo && !hrs) return alert('Ingresa el odómetro o las horas.');
+        const validOdo=!odo||(Number.isFinite(Number(odo))&&Number(odo)>=0);
+        const validHrs=!hrs||(Number.isFinite(Number(hrs.replace(',','.')))&&Number(hrs.replace(',','.'))>=0);
+        if(!validOdo||!validHrs)return alert('Ingresa valores numéricos válidos.');
+        if(odo) addTransaction('Info', 'Odómetro', odo, 'Tablero',{ruta:'Tablero'});
+        if(hrs) addTransaction('Info', 'Horas', hrs, 'Tablero',{ruta:'Tablero'});
         showToast("Tablero guardado");
         document.getElementById('input-odo').value = "";
         document.getElementById('input-hrs').value = "";
+        if(el('dashboard-dialog').open)el('dashboard-dialog').close();
         if(document.getElementById('view-calendar').classList.contains('active')) renderDiary();
     }
 
@@ -2531,11 +2757,12 @@
         document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
         document.getElementById('view-' + tab).classList.add('active');
         btnElement.classList.add('active');
-        if(tab === 'stats') { 
+        if(tab === 'stats') {
+            renderModeSelectors();
             calculateStats(); 
             renderChart(); 
         }
-        if(tab === 'calendar') renderDiary();
+        if(tab === 'calendar') { renderModeSelectors(); renderDiary(); }
     }
 
     function changeCalendarMonth(delta) {
@@ -2553,7 +2780,7 @@
         const fuelTypes = new Set();
         records.forEach(t => {
             if (t.tipo === 'Ingreso') inc += parseFloat(t.monto || 0);
-            if (t.tipo === 'Gasto') {
+            if (isOperatingExpense(t)) {
                 exp += parseFloat(t.monto || 0);
                 const fuel = getFuelType(getRecordLabels(t));
                 if (fuel) fuelTypes.add(fuel);
@@ -2581,7 +2808,7 @@
         const monthKey = getMonthKey(toDateKey(first));
         const todayKey = toDateKey(new Date());
         const recordsByDay = new Map();
-        masterHistory.forEach(record => {
+        diaryRecords().forEach(record => {
             const { dateKey } = parseRecordDate(record);
             if (getMonthKey(dateKey) !== monthKey) return;
             if (!recordsByDay.has(dateKey)) recordsByDay.set(dateKey, []);
@@ -2616,6 +2843,7 @@
 
     function getDiaryIcon(record) {
         const labels = getRecordLabels(record);
+        if (record.tipo === 'Ingreso' && record.mode==='lineap') return '<i class="fa-solid fa-car-side" style="color:#FF79D1" aria-hidden="true"></i>';
         if (record.tipo === 'Ingreso' && labels[0] === 'taxi') {
             return '<i class="fa-sharp-duotone fa-solid fa-taxi" style="color:var(--yellow)" aria-hidden="true"></i>';
         }
@@ -2631,10 +2859,12 @@
 
     function renderSelectedDayRecords() {
         const list = document.getElementById('records-list');
-        const dayRecords = masterHistory
+        const dayRecords = diaryRecords()
             .filter(t => parseRecordDate(t).dateKey === selectedDateKey)
             .sort((a,b) => getRecordTimestamp(b) - getRecordTimestamp(a));
         const totals = getDayTotals(dayRecords);
+        const recharge=dayRecords.filter(isTopup).reduce((a,t)=>a+Number(t.monto||0),0);
+        document.getElementById('diary-selected-label').textContent='Día seleccionado: '+displayDate(selectedDateKey)+(recharge?' · Recargas S/ '+recharge.toFixed(2)+' (saldo, no costo)':'');
         document.getElementById('diary-inc').innerText = `S/ ${totals.inc.toFixed(2)}`;
         document.getElementById('diary-exp').innerText = `S/ ${totals.exp.toFixed(2)}`;
         document.getElementById('diary-net').innerText = `S/ ${totals.net.toFixed(2)}`;
@@ -2698,7 +2928,7 @@
                 <div class="record-card route-summary-card route-tint" data-from="${from}" data-to="${to}">
                     <div class="record-main">
                         <div>
-                            <div class="record-title"><i class="fa-solid fa-route" aria-hidden="true"></i> ${label}</div>
+                            <div class="record-title">${modeTag(first.mode)} <i class="fa-solid fa-route" aria-hidden="true"></i> ${label}</div>
                             <div class="record-meta">
                                 <i class="fa-regular fa-clock"></i> ${startTime} - ${endTime} · <i class="fa-regular fa-calendar"></i> ${displayDate(selectedDateKey)}<br>
                                 ${passengerCount} pasaje${passengerCount === 1 ? '' : 's'}${taxiCount ? ` · ${taxiCount} taxi${taxiCount === 1 ? '' : 's'}` : ''}${gastos > 0 ? ` · Gastos S/ ${gastos.toFixed(2)}` : ''}${kmDist ? `<br><span class="route-km-bold"><i class="fa-solid fa-road"></i> Trayecto: ${escapeHtml(kmDist)} km</span>` : ''}
@@ -2732,10 +2962,10 @@
                 <div class="record-card">
                     <div class="record-main">
                         <div>
-                            <div class="record-title">${iconHeader} ${escapeHtml(t.ruta || t.categoria || 'Registro')}</div>
+                            <div class="record-title">${modeTag(t.mode)} ${iconHeader} ${escapeHtml(t.ruta || t.categoria || 'Registro')}</div>
                             <div class="record-meta">
                                 <i class="fa-regular fa-clock"></i> ${parsed.timeKey} · <i class="fa-regular fa-calendar"></i> ${displayDate(parsed.dateKey)}<br>
-                                ${escapeHtml(t.tipo)} · ${escapeHtml(t.categoria || 'General')}
+                                ${escapeHtml(t.tipo)} · ${escapeHtml(t.categoria || 'General')}${rideRecordDetails(t)}
                             </div>
                         </div>
                         <div class="record-amount ${amountClass}">${escapeHtml(amountText)}</div>
@@ -2854,6 +3084,7 @@
             }
         };
 
+        const affectedShifts=new Set(masterHistory.filter(t=>String(t.vuelta_id)===String(vueltaId)).map(t=>t.shift_id).filter(Boolean));
         masterHistory.forEach(t => { if(String(t.vuelta_id) === String(vueltaId)) updateRecord(t); });
         currentShift.forEach(t => { if(String(t.vuelta_id) === String(vueltaId)) updateRecord(t); });
 
@@ -2866,6 +3097,8 @@
             if(shiftTarget) shiftTarget.monto = amount;
         });
 
+        affectedShifts.forEach(recalculateShiftHistoryTotals);
+        refreshVueltaIncome();
         saveAll();
         updateShiftUI();
         closeSummaryEditModal();
@@ -2888,6 +3121,7 @@
         currentShift = currentShift.filter(t => String(t.vuelta_id) !== String(vueltaId));
 
         shiftIds.forEach(sId => recalculateShiftHistoryTotals(sId));
+        refreshVueltaIncome();
 
         saveAll();
         updateShiftUI();
@@ -2918,6 +3152,17 @@
         document.getElementById('edit-monto').value = record.monto || 0;
         document.getElementById('edit-categoria').value = record.categoria || '';
 
+        const ride=isRideIncome(record);
+        document.getElementById('ride-edit-fields').hidden=!(ride&&record.mode==='indrive');
+        document.getElementById('edit-tipo').disabled=ride;
+        document.getElementById('edit-category-field').hidden=ride;
+        document.getElementById('edit-monto').previousElementSibling.textContent=ride&&record.mode==='indrive'?'Pago bruto (S/)':'Monto';
+        if(ride&&record.mode==='indrive'){
+            document.getElementById('edit-monto').value=record.grossAmount??record.monto;
+            document.getElementById('edit-km-pickup').value=record.kmPickup??'';
+            document.getElementById('edit-km-trip').value=record.kmTrip??'';
+            updateEditRidePreview();
+        }
         const titleLabel = document.getElementById('edit-title-label');
         if (titleLabel) {
             titleLabel.innerText = record.tipo === 'Gasto' ? 'Concepto / Nombre del Gasto' : 'Ruta / Detalle';
@@ -2937,6 +3182,15 @@
         const newDate = document.getElementById('edit-fecha').value;
         const newTime = document.getElementById('edit-hora').value || '00:00';
         const newAmount = parseFloat(document.getElementById('edit-monto').value || 0);
+        if (!newDate || !Number.isFinite(newAmount) || newAmount<0) return alert('Revisa la fecha y el monto.');
+        let ridePatch={};
+        if(isRideIncome(record) && record.mode==='indrive'){
+            if(newAmount<=0) return alert('Ingresa un pago mayor a cero.');
+            const kp=optionalKm('edit-km-pickup'), kt=optionalKm('edit-km-trip');
+            if(kp===false||kt===false) return alert('Los kilómetros deben ser números no negativos.');
+            const p=payment(newAmount,'indrive');
+            ridePatch={grossAmount:p.gross,commission:p.commission,commissionRate:0.0999,monto:p.net,kmPickup:kp,kmTrip:kt,km:kp===null&&kt===null?null:money((kp||0)+(kt||0))};
+        }
         const oldShiftId = record.shift_id;
         const newTipo = document.getElementById('edit-tipo').value;
         const inputNombre = document.getElementById('edit-ruta').value || (newTipo === 'Gasto' ? 'Gasto' : 'Libre');
@@ -2948,6 +3202,10 @@
         record.tipo = newTipo;
         record.monto = isNaN(newAmount) ? 0 : newAmount;
         record.categoria = document.getElementById('edit-categoria').value || (newTipo === 'Gasto' ? inputNombre : 'General');
+        Object.assign(record,ridePatch);
+        if(['taxi','lineap'].includes(record.mode)&&isRideIncome(record)) {record.monto=money(record.monto);record.grossAmount=record.monto;record.commission=0;record.commissionRate=0;}
+        record.walletTopup=record.tipo==='Gasto' && [record.categoria,record.ruta].some(x=>String(x).trim().toLowerCase()==='recarga indrive');
+        if(record.tipo==='Gasto')makeExpenseGeneral(record); else if(record.mode==='general')record.mode=record.originalMode||'linea';
 
         if (record.shift_id) {
             const shiftRef = (activeShift && String(activeShift.id) === String(record.shift_id))
@@ -2966,6 +3224,7 @@
         }
 
         currentShift = currentShift.map(t => String(t.id) === String(id) ? { ...record } : t);
+        refreshVueltaIncome();
 
         if (oldShiftId) recalculateShiftHistoryTotals(oldShiftId);
         if (record.shift_id && record.shift_id !== oldShiftId) recalculateShiftHistoryTotals(record.shift_id);
@@ -2986,6 +3245,7 @@
 
         masterHistory = masterHistory.filter(t => String(t.id) !== String(id));
         currentShift = currentShift.filter(t => String(t.id) !== String(id));
+        refreshVueltaIncome();
 
         if (oldShiftId) recalculateShiftHistoryTotals(oldShiftId);
 
@@ -3004,12 +3264,14 @@
             buttons: customAmounts, 
             routes: customRoutes,
             activeShift: activeShift,
-            shiftsHistory: shiftsHistory
+            shiftsHistory: shiftsHistory,
+            version:'3.9', workMode, activeRide, activeVuelta:isVueltaActive?{index:currentRutaIdx,id:currentVueltaId}:null,
+            exportedAt:new Date().toISOString()
         };
         let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObj));
         let downloadAnchorNode = document.createElement('a');
         downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", `TaxiTracker_v3.5_Respaldo.json`);
+        downloadAnchorNode.setAttribute("download", `TaxiTracker_v3.9_Respaldo.json`);
         document.body.appendChild(downloadAnchorNode);
         downloadAnchorNode.click();
         downloadAnchorNode.remove();
@@ -3024,6 +3286,10 @@
             try {
                 let importedData = JSON.parse(e.target.result);
                 
+                if(!Array.isArray(importedData) && (!importedData || !['history','masterHistory','taxiHistory','records','data'].some(k=>Array.isArray(importedData[k])))) throw new Error('Formato no reconocido');
+                if(!confirm('¿Restaurar este respaldo? Los datos locales serán reemplazados.')) {event.target.value='';return;}
+                activeRide=null; storedVuelta=null; activeShift=null; shiftsHistory=[]; currentShift=[];
+                isVueltaActive=false;currentRutaIdx=-1;currentVueltaId='';currentVueltaIncome=0;
                 if (Array.isArray(importedData)) {
                     masterHistory = importedData;
                 } else if (typeof importedData === 'object' && importedData !== null) {
@@ -3045,6 +3311,9 @@
                     if (Array.isArray(importedData.shiftsHistory)) shiftsHistory = importedData.shiftsHistory;
                     else if (Array.isArray(importedData.taxiShiftsHistory)) shiftsHistory = importedData.taxiShiftsHistory;
 
+                    if (MODE_KEYS.includes(importedData.workMode)) workMode=importedData.workMode;
+                    if (importedData.activeRide && MODE_KEYS.includes(importedData.activeRide.mode)) activeRide=importedData.activeRide;
+                    storedVuelta=importedData.activeVuelta||null;
                     if (Array.isArray(importedData.currentShift)) currentShift = importedData.currentShift;
                     else if (Array.isArray(importedData.taxiCurrentShift)) currentShift = importedData.taxiCurrentShift;
                 } else {
@@ -3052,10 +3321,12 @@
                 }
 
                 normalizeStoredRecords();
+                restoreVuelta();
                 saveAll();
 
                 renderButtons();
                 renderRoutes();
+                renderModeUI();
                 renderShiftUI();
                 updateShiftUI();
 
@@ -3072,6 +3343,7 @@
                 renderChart();
 
                 event.target.value = '';
+                if(el('backup-dialog').open)el('backup-dialog').close();
                 showToast("¡Datos restaurados con éxito!");
                 alert(`✅ ¡Datos restaurados con éxito!\n\nSe procesaron ${masterHistory.length} registros y ${shiftsHistory.length} jornadas.`);
             } catch(err) { 
@@ -3120,6 +3392,263 @@
     document.getElementById('other-income-input').addEventListener('keydown', function(e) {
         if(e.key === 'Enter') confirmOtherIncome();
     });
+
+    /* V3.6: lógica compartida, sin modificar el formato de los datos originales */
+    function el(id){return document.getElementById(id);}
+    function money(n){return Math.round((Number(n)+Number.EPSILON)*100)/100;}
+    function payment(amount,mode){
+        const gross=money(Math.max(0,Number(amount)||0));
+        const commission=mode==='indrive'?money(gross*0.0999):0;
+        return {gross,commission,net:money(gross-commission)};
+    }
+    function isTopup(t){return t.tipo==='Gasto' && (t.walletTopup===true || [t.categoria,t.ruta].some(x=>String(x).trim().toLowerCase()==='recarga indrive'));}
+    function isOperatingExpense(t){return t.tipo==='Gasto'&&!isTopup(t);}
+    function isFuelRecord(t){return t.tipo==='Gasto'&&!!getFuelType(getRecordLabels(t));}
+    function makeExpenseGeneral(t){
+        if(t.mode&&t.mode!=='general'&&!t.originalMode)t.originalMode=t.mode;
+        if(t.shift_id&&!t.originalShiftId)t.originalShiftId=t.shift_id;
+        t.mode='general';t.shift_id=null;t.vuelta_id='-';t.walletTopup=isTopup(t);
+    }
+    function isRideIncome(t){return t.tipo==='Ingreso' && (t.ride===true || (t.mode==='indrive'&&t.categoria==='Carrera InDrive') || (t.mode==='taxi'&&t.categoria==='Taxi') || (t.mode==='lineap'&&t.categoria==='Carrera Línea P'));}
+    function modeTag(mode){
+        const m=MODES[mode]||MODES.linea;
+        return `<span class="mode-tag" style="--mc:${m.color};--mi:${m.ink}">${m.name}</span>`;
+    }
+    function scoped(records,mode){return mode==='general'?records:records.filter(t=>(t.mode||'linea')===mode);}
+    function statsRecords(){return scoped(masterHistory,statsMode);}
+    function diaryRecords(){return masterHistory;}
+    function statsShifts(){return scoped(shiftsHistory,statsMode);}
+    function newShiftId(){
+        let id=Date.now();
+        while(shiftsHistory.some(r=>String(r.id)===String(id))||masterHistory.some(r=>String(r.shift_id)===String(id))) id++;
+        return id;
+    }
+    function newRecordId(){
+        let id=Date.now();
+        while(masterHistory.some(r=>String(r.id)===String(id))) id++;
+        return id;
+    }
+    function renderModeSelectors(){
+        for(const [id,kind,current,keys] of [
+            ['turn-mode-switch','work',workMode,MODE_KEYS],
+            ['stats-mode-switch','stats',statsMode,[...MODE_KEYS,'general']]
+        ]){
+            el(id).innerHTML=keys.map(k=>`<button type="button" class="mode-btn ${k===current?'selected':''}" style="--mc:${MODES[k].color};--mi:${MODES[k].ink}" aria-pressed="${k===current}" onclick="selectMode('${kind}','${k}')">${MODES[k].name}</button>`).join('');
+        }
+    }
+    function selectMode(kind,mode){
+        if(!MODES[mode])return;
+        if(kind==='work'&&MODE_KEYS.includes(mode)){
+            workMode=mode;localStorage.setItem('taxiWorkMode',mode);renderModeUI();
+        }else if(kind==='stats'){
+            statsMode=mode;renderModeSelectors();calculateStats();renderChart();
+        }
+    }
+    function bindModeSwipes(){
+        for(const [id,kind,keys] of [['turn-mode-switch','work',MODE_KEYS],['stats-mode-switch','stats',[...MODE_KEYS,'general']]]){
+            let start=null;
+            el(id).addEventListener('touchstart',e=>{start={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
+            el(id).addEventListener('touchend',e=>{
+                if(!start)return;const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;
+                if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy))return;
+                const current=kind==='work'?workMode:statsMode;
+                const next=keys[keys.indexOf(current)+(dx<0?1:-1)];if(next)selectMode(kind,next);
+            },{passive:true});
+        }
+    }
+    function renderModeUI(){
+        const m=MODES[workMode];
+        document.documentElement.style.setProperty('--mode-color',m.color);
+        document.documentElement.style.setProperty('--mode-ink',m.ink);
+        el('view-turno').dataset.mode=workMode;
+        el('line-route-panel').hidden=workMode!=='linea';
+        el('line-quick-panel').hidden=workMode!=='linea';
+        el('ride-panel').hidden=workMode==='linea';
+        renderModeSelectors();renderShiftUI();updateShiftUI();
+    }
+    function restoreVuelta(){
+        const r=storedVuelta;
+        isVueltaActive=!!(r&&customRoutes[r.index]&&r.id);
+        currentRutaIdx=isVueltaActive?r.index:-1;
+        currentVueltaId=isVueltaActive?r.id:'';
+        refreshVueltaIncome();
+        el('route-selector').style.display=isVueltaActive?'none':'grid';
+        el('btn-edit-routes').hidden=isVueltaActive;
+        const ar=el('active-vuelta');ar.classList.toggle('active',isVueltaActive);
+        if(isVueltaActive){
+            const route=customRoutes[currentRutaIdx], {from,to,label}=getRoutePresentation(route.name);
+            ar.dataset.from=from;ar.dataset.to=to;el('ui-vuelta-name').innerHTML=label;el('ui-vuelta-info').textContent=route.km+' km · '+route.min+' min';
+        }
+        storedVuelta=null;
+    }
+    function refreshVueltaIncome(){
+        currentVueltaIncome=isVueltaActive?masterHistory.filter(t=>String(t.vuelta_id)===String(currentVueltaId)&&t.tipo==='Ingreso').reduce((a,t)=>a+Number(t.monto||0),0):0;
+    }
+    function clockText(ms){
+        const sec=Math.max(0,Math.floor(ms/1000));
+        return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(n=>String(n).padStart(2,'0')).join(':');
+    }
+    function updateRideClock(){
+        if(activeRide&&activeRide.mode===workMode)el('ride-timer').textContent=clockText(Date.now()-activeRide.startTimestamp);
+    }
+    function renderRidePanel(){
+        if(workMode==='linea')return;
+        const own=activeRide&&activeRide.mode===workMode;
+        const blocked=!!(activeShift&&activeShift.mode!==workMode)||isVueltaActive||!!(activeRide&&!own);
+        el('ride-status').textContent=own?'En curso':blocked?'Otra modalidad activa':'En espera';
+        el('ride-timer').textContent=own?clockText(Date.now()-activeRide.startTimestamp):'00:00:00';
+        el('btn-start-ride').hidden=!!own;
+        el('btn-start-ride').disabled=blocked;
+        el('btn-ride-pay').disabled=!own;
+        el('btn-end-ride').disabled=!own;
+        el('btn-cancel-ride').hidden=!own;
+        el('btn-quick-taxi').hidden=workMode!=='taxi';
+        el('btn-quick-taxi').disabled=blocked;
+        el('ride-note').textContent=blocked?'Finaliza primero la operación de la otra modalidad.':workMode==='indrive'?'Comisión automática del 9.99%. Puedes trabajar sin iniciar una jornada.':'';
+        el('ride-note').hidden=!el('ride-note').textContent;
+        el('ride-preview').hidden=!(own&&activeRide.grossAmount!=null);
+        if(own&&activeRide.grossAmount!=null)el('ride-preview').innerHTML=paymentHtml(payment(activeRide.grossAmount,workMode),workMode);
+    }
+    function startRide(){
+        if(workMode==='linea'||activeRide||isVueltaActive||(activeShift&&activeShift.mode!==workMode))return;
+        activeRide={mode:workMode,startTimestamp:Date.now(),grossAmount:null,shift_id:activeShift?.id??null};
+        saveAll();renderShiftUI();updateShiftUI();showToast('Carrera iniciada');
+    }
+    function paymentHtml(p,mode){
+        if(mode!=='indrive')return `<div class="stat-row"><span>Ingreso neto</span><strong style="color:var(--mode-color)">S/ ${p.net.toFixed(2)}</strong></div>`;
+        return `<div class="stat-row"><span>Pago bruto</span><strong>S/ ${p.gross.toFixed(2)}</strong></div>${mode==='indrive'?'<div class="stat-row"><span>Comisión (9.99%)</span><strong style="color:var(--red)">− S/ '+p.commission.toFixed(2)+'</strong></div>':''}<div class="stat-row"><span>Ingreso neto</span><strong style="color:var(--green)">S/ ${p.net.toFixed(2)}</strong></div>`;
+    }
+    function openRidePayment(){
+        if(!activeRide||activeRide.mode!==workMode)return;
+        el('ride-pay-label').textContent=workMode==='indrive'?'Monto bruto (S/)':'Monto neto (S/)';
+        el('ride-pay-input').value=activeRide.grossAmount??'';
+        previewRidePayment();el('ride-pay-dialog').showModal();el('ride-pay-input').focus();
+    }
+    function previewRidePayment(){el('ride-pay-preview').innerHTML=paymentHtml(payment(el('ride-pay-input').value,workMode),workMode);}
+    function saveRidePayment(){
+        if(!activeRide||activeRide.mode!==workMode)return;
+        const num=Number(el('ride-pay-input').value);
+        if(!Number.isFinite(num)||money(num)<=0)return alert('Ingresa un monto mayor a cero.');
+        activeRide.grossAmount=money(num);saveAll();el('ride-pay-dialog').close();renderRidePanel();
+    }
+    function finishRide(){
+        if(!activeRide||activeRide.mode!==workMode)return;
+        if(!(activeRide.grossAmount>0)){alert('Registra el pago antes de terminar la carrera.');openRidePayment();return;}
+        const ride=activeRide, p=payment(ride.grossAmount,ride.mode), end=Date.now();
+        // Clear the active ride and persist the completed entry in the same saveAll call.
+        activeRide=null;
+        const name=ride.mode==='indrive'?'Carrera InDrive':ride.mode==='lineap'?'Carrera Línea P':'Carrera Taxi';
+        addTransaction('Ingreso',ride.mode==='taxi'?'Taxi':name,p.net,name,{
+            ride:true,shift_id:ride.shift_id,grossAmount:p.gross,commission:p.commission,commissionRate:ride.mode==='indrive'?0.0999:0,
+            startTimestamp:ride.startTimestamp,endTimestamp:end,durationMs:Math.max(0,end-ride.startTimestamp),km:null,kmPickup:null,kmTrip:null
+        });
+        renderShiftUI();updateShiftUI();showToast('Carrera guardada en Diario');
+    }
+    function cancelRide(){
+        if(!activeRide||activeRide.mode!==workMode||!confirm('¿Cancelar la carrera sin guardar el ingreso?'))return;
+        activeRide=null;saveAll();renderShiftUI();updateShiftUI();
+    }
+    function quickTaxi(){
+        if(workMode!=='taxi'||isVueltaActive||(activeShift&&activeShift.mode!==workMode)||(activeRide&&activeRide.mode!==workMode))return;
+        if(activeRide)return openRidePayment();
+        manualIncome('Taxi');
+    }
+    function optionalKm(id){
+        const v=el(id).value.trim();if(!v)return null;
+        const n=Number(v);return Number.isFinite(n)&&n>=0?money(n):false;
+    }
+    function updateEditRidePreview(){
+        const p=payment(el('edit-monto').value,'indrive'),a=optionalKm('edit-km-pickup'),b=optionalKm('edit-km-trip');
+        el('edit-ride-preview').innerHTML=paymentHtml(p,'indrive')+`<div class="stat-row"><span>KM total</span><strong>${a===null&&b===null?'Sin dato':money((a||0)+(b||0)).toFixed(2)+' km'}</strong></div>`;
+    }
+    ['edit-monto','edit-km-pickup','edit-km-trip'].forEach(id=>el(id).addEventListener('input',()=>{if(!el('ride-edit-fields').hidden)updateEditRidePreview();}));
+    el('ride-pay-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveRidePayment();}});
+    function rideRecordDetails(t){
+        if(isTopup(t))return '<br>Recarga de saldo · no se vuelve a restar de la ganancia';
+        if(!isRideIncome(t))return '';
+        let result=t.durationMs!=null?'<br>Duración: '+clockText(t.durationMs):'';
+        if(t.mode==='indrive'){
+            result+='<br>Bruto: S/ '+Number(t.grossAmount??t.monto).toFixed(2)+' · Comisión: S/ '+Number(t.commission||0).toFixed(2);
+            result+='<br>'+(t.km==null?'Kilometraje pendiente':'<strong>'+Number(t.km).toFixed(2)+' km</strong> · Recogida: '+(t.kmPickup??'—')+' · Viaje: '+(t.kmTrip??'—'));
+        }
+        return result;
+    }
+    function openExpensesMenu(){
+        el('expenses-dialog').showModal();
+    }
+    function expenseChoice(type){
+        el('expenses-dialog').close();if(type==='other')openExpenseModal();else openDirectFuel(type);
+    }
+    function openCloudMenu(){
+        el('cloud-mode-label').textContent='Datos pendientes de '+MODES[workMode].name+' y gastos generales';
+        el('cloud-dialog').showModal();
+    }
+    function shiftDetails(s,legsStr){
+        if((s.mode||'linea')==='linea')return `<i class="fa-solid fa-arrows-rotate"></i> ${s.vueltas||0} vueltas completas (${s.tramos||(s.legs?s.legs.length:0)} tramos)<br><span style="font-size:10px;color:var(--text-muted)">${escapeHtml(legsStr)}</span>`;
+        const rides=masterHistory.filter(t=>String(t.shift_id)===String(s.id)&&isRideIncome(t));
+        return `<i class="fa-solid fa-car-side"></i> ${rides.length} carreras`+(s.mode==='indrive'?' · '+money(rides.reduce((a,t)=>a+Number(t.km||0),0)).toFixed(2)+' km registrados':'');
+    }
+    function mondayKey(dateKey){
+        const d=new Date(dateKey+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return toDateKey(d);
+    }
+    function renderNewStats(){
+        const general=statsMode==='general';
+        const rideMode=['indrive','taxi','lineap'].includes(statsMode);
+        el('weekly-summary-card').hidden=rideMode;
+        el('period-income-card').hidden=!rideMode;
+        el('month-summary-card').hidden=rideMode;
+        if(rideMode){
+            const today=toDateKey(new Date()), month=today.slice(0,7), week=mondayKey(today);
+            const entries=statsRecords().filter(t=>t.tipo==='Ingreso');
+            const sum=fn=>entries.filter(t=>fn(parseRecordDate(t).dateKey)).reduce((a,t)=>a+Number(t.monto||0),0);
+            el('period-income-card').style.setProperty('--accent',MODES[statsMode].color);
+            el('period-income-card').innerHTML='<div class="section-title">Ingresos · '+MODES[statsMode].name+'</div><div class="period-grid">'+[['Hoy',sum(d=>d===today)],['Semana',sum(d=>d>=week&&d<=today&&d.startsWith(month))],['Mes',sum(d=>d.startsWith(month)&&d<=today)]].map(([label,value])=>`<div><span>${label}</span><strong>S/ ${value.toFixed(2)}</strong></div>`).join('')+'</div>';
+        }
+        el('view-stats').dataset.statsMode=statsMode;
+        const showShiftRecord=statsMode==='linea';
+        el('record-shift-box').hidden=!showShiftRecord;
+        el('stats-record-grid').classList.toggle('three-records',!showShiftRecord);
+        el('stats-fuel-panel').hidden=!general;
+        el('stats-shift-history').hidden=statsMode!=='linea';
+        el('month-summary-title').textContent=general?'Ingresos y gastos del mes':'Ganancias por Mes';
+        const records=statsRecords().filter(t=>t.tipo==='Ingreso'||isOperatingExpense(t));
+        const weeks={};
+        records.forEach(t=>{const k=mondayKey(parseRecordDate(t).dateKey);weeks[k]=(weeks[k]||0)+(t.tipo==='Ingreso'?1:-1)*Number(t.monto||0);});
+        const top=Object.entries(weeks).sort((a,b)=>b[1]-a[1])[0];
+        el('rec-week-amount').textContent='S/ '+(top?top[1]:0).toFixed(2);
+        el('rec-week-sub').textContent=top?'Desde '+displayDate(top[0]):'Sin registros';
+        const panel=el('mode-extra-stats');
+        panel.hidden=!['general','indrive'].includes(statsMode);
+        if(panel.hidden)panel.innerHTML='';
+        if(panel.hidden)return;
+        const today=toDateKey(new Date()),month=today.slice(0,7),startWeek=mondayKey(today);
+        const rides=statsRecords().filter(isRideIncome);
+        const monthly=rides.filter(t=>parseRecordDate(t).dateKey.startsWith(month));
+        const topups=masterHistory.filter(t=>isTopup(t)&&parseRecordDate(t).dateKey.startsWith(month)).reduce((a,t)=>a+Number(t.monto||0),0);
+        const kmFor=(rs)=>rs.reduce((a,t)=>a+Number(t.km||0),0);
+        const inRides=rides.filter(t=>t.mode==='indrive');
+        const inMonth=monthly.filter(t=>t.mode==='indrive');
+        const net=inMonth.reduce((a,t)=>a+Number(t.monto||0),0);
+        const kmNet=inMonth.filter(t=>t.km!=null&&Number(t.km)>0).reduce((a,t)=>a+Number(t.monto||0),0);
+        const km=kmFor(inMonth);
+        const comm=inMonth.reduce((a,t)=>a+Number(t.commission||0),0);
+        const stat=(label,value)=>`<div class="mode-stat"><span>${label}</span><strong>${value}</strong></div>`;
+        let html='';
+        if(statsMode==='general'){
+            html+='<div class="section-title"><span>Ganancias del mes por modalidad</span></div>';
+            for(const key of MODE_KEYS){
+                const totals=getDayTotals(scoped(masterHistory,key).filter(t=>parseRecordDate(t).dateKey.startsWith(month)));
+                html+=`<div class="stat-row"><span>${modeTag(key)}</span><strong style="color:${MODES[key].color}">S/ ${totals.net.toFixed(2)}</strong></div>`;
+            }
+        }
+        if(general){panel.innerHTML=html;return;}
+        html+='<div class="section-title" style="margin-top:7px"><span>Actividad · mes actual</span></div><div class="mode-stats-grid">'+stat('Carreras',monthly.length)+stat('Ingreso carreras','S/ '+monthly.reduce((a,t)=>a+Number(t.monto||0),0).toFixed(2));
+        if(statsMode==='indrive'){
+            html+=stat('Comisiones InDrive','S/ '+comm.toFixed(2))+stat('Recargas InDrive','S/ '+topups.toFixed(2))+stat('KM hoy',kmFor(inRides.filter(t=>parseRecordDate(t).dateKey===today)).toFixed(2)+' km')+stat('KM semana',kmFor(inRides.filter(t=>{let d=parseRecordDate(t).dateKey;return d>=startWeek&&d<=today;})).toFixed(2)+' km')+stat('KM mes',km.toFixed(2)+' km')+stat('KM histórico',kmFor(inRides).toFixed(2)+' km')+stat('Ingreso / km',km>0?'S/ '+(kmNet/km).toFixed(2):'—')+stat('Promedio por carrera',inMonth.length?'S/ '+(net/inMonth.length).toFixed(2):'—');
+        }
+        html+='</div>';
+        panel.innerHTML=html;
+    }
 
     init();
 </script>

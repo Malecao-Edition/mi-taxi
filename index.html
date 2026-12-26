@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="TaxiTracker">
-    <title>TaxiTracker v3.9</title>
+    <title>TaxiTracker V4</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -615,9 +615,9 @@
         @media(max-width:350px){ .mode-btn{padding:10px 8px;font-size:10px;} .app-title{font-size:13px;gap:3px;} }
     
         #view-stats[data-stats-mode="general"] #month-summary-card {background:linear-gradient(145deg,#16382f,#18242b 65%);border:1px solid #38c98b55;padding:20px;}
-        #view-stats[data-stats-mode="general"] #month-summary-card > div:last-child {grid-template-columns:1fr 1fr!important;gap:10px!important;}
-        #view-stats[data-stats-mode="general"] #month-summary-card > div:last-child > div {background:#0003;border-radius:12px;padding:13px 6px;}
-        #view-stats[data-stats-mode="general"] #month-summary-card > div:last-child > div:last-child {grid-column:1/-1;background:#35d39914;border:1px solid #35d39944;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > .month-financial-grid {grid-template-columns:1fr 1fr!important;gap:10px!important;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > .month-financial-grid > div {background:#0003;border-radius:12px;padding:13px 6px;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > .month-financial-grid > div:last-child {grid-column:1/-1;background:#35d39914;border:1px solid #35d39944;}
         #view-stats[data-stats-mode="general"] #st-mes-neta {font-size:29px!important;color:#72efb6!important;}
         #view-stats[data-stats-mode="general"] #st-mes-ingreso,#view-stats[data-stats-mode="general"] #st-mes-gasto {font-size:20px!important;}
         #period-income-card {border:1px solid var(--accent);background:linear-gradient(145deg,#242c29,#18191f);}
@@ -651,13 +651,250 @@
             .header-actions {gap:3px;}
             .header-icon {width:28px;}
         }
+        .route-start-caption{display:block;margin-top:8px;font-size:11px;font-weight:800;color:var(--text-main);background:#ffffff12;padding:6px;border-radius:7px;}
+        .line-route-live{margin:8px 0 10px;font-size:17px;}
+        /* V3.9.5 — registro retrospectivo, GPS y archivo anual */
+        .manual-ride-card {background:linear-gradient(135deg,#28351d,#1b2420 70%);border:1px solid #a7e92f55;border-radius:17px;padding:15px;}
+        .manual-ride-card .manual-add {background:#a7e92f;color:#121a08;border:0;border-radius:12px;padding:13px;width:100%;font-weight:800;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;}
+        .manual-ride-card .mode-note {margin:0 0 12px;color:#c5d7b1;}
+        .diary-add {border:1px solid #a7e92f66;background:#a7e92f16;color:#a7e92f;border-radius:10px;padding:9px 10px;font-weight:700;font-size:11px;cursor:pointer;}
+        .payment-choice {display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#111217;padding:4px;border-radius:12px;margin:8px 0 12px;}
+        .payment-choice label {position:relative;cursor:pointer;display:block;min-width:0;}
+        .payment-choice input {position:absolute;opacity:0;width:1px;height:1px;}
+        .payment-choice span {display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:7px 5px;border-radius:9px;color:#a6a6af;font-size:11px;font-weight:700;line-height:1.25;}
+        .payment-choice input:checked+span {color:#141b0a;background:#a7e92f;}
+        .payment-choice input:focus-visible+span {outline:2px solid white;outline-offset:2px;}
+        .form-grid>div {min-width:0;}
+        .manual-dialog .edit-input,.manual-dialog .edit-select {min-width:0;width:100%;}
+        .manual-dialog .modal-btn.save {background:#a7e92f;}
+        .manual-dialog .modal-actions {position:sticky;bottom:0;background:var(--card-bg);padding:8px 0 0;}
+        .km-breakdown {background:#ffffff06;border:1px solid #ffffff0e;border-radius:12px;padding:10px;margin-top:8px;}
+        .km-breakdown summary {color:#b9c3ce;font-size:12px;font-weight:700;cursor:pointer;}
+        .km-breakdown .form-grid {margin-top:10px!important;}
+        .form-hint {color:var(--text-muted);font-size:11px;line-height:1.5;margin:5px 0 10px;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        #month-summary-card .section-title {display:block;}
+        .finance-detail-btn {display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:13px;padding:12px 13px;background:#7ad1f51c;border:1px solid #7ad1f56b;color:#b1edff;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;text-align:left;}
+        .finance-detail-btn:hover,.finance-detail-btn:focus-visible {background:#7ad1f533;}
+        .finance-detail-btn i:last-child {margin-left:auto;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > .month-financial-grid {grid-template-columns:1fr 1fr!important;gap:10px!important;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > .month-financial-grid > div {background:#0003;border-radius:12px;padding:13px 6px;}
+        #view-stats[data-stats-mode="general"] #month-summary-card > .month-financial-grid > div:last-child {grid-column:1/-1;background:#35d39914;border:1px solid #35d39944;}
+        .finance-modal {padding:17px 15px 14px;max-height:90dvh;display:flex;flex-direction:column;overflow:hidden;}
+        .finance-modal-head {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+        .finance-modal-head .modal-title {margin:0;font-size:17px;}
+        .finance-close {border:1px solid #ffffff18;background:#ffffff0b;color:#fff;width:35px;height:35px;flex-shrink:0;border-radius:11px;font-size:18px;cursor:pointer;}
+        #monthly-breakdown-list {display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0;padding:2px 2px 8px;}
+        .year-card {border:1px solid #ffffff18;background:#242831;border-radius:15px;overflow:hidden;flex-shrink:0;}
+        .year-card[open] {border-color:#7ad1f559;}
+        .year-card summary {display:flex;justify-content:space-between;align-items:center;gap:8px;padding:15px 12px;cursor:pointer;list-style:none;}
+        .year-card summary::-webkit-details-marker {display:none;}
+        .year-card summary .year-chevron {transition:transform .2s;color:#aabcc8;font-size:12px;}
+        .year-card[open] summary .year-chevron {transform:rotate(180deg);}
+        .year-name {font:800 21px var(--font-title);color:#f3f9ff;}
+        .year-caption {font-size:11px;color:#a6b4c0;display:block;margin-top:4px;}
+        .year-net {text-align:right;margin-left:auto;min-width:0;overflow-wrap:anywhere;}
+        .year-net span {font-size:10px;color:#a6b4c0;display:block;margin-bottom:3px;}
+        .year-net strong {font-size:15px;}
+        .year-body {border-top:1px solid #ffffff10;padding:10px;display:grid;gap:8px;}
+        .year-totals,.finance-values {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+        .year-totals>div,.finance-values>div {background:#10141b88;border:1px solid #ffffff0a;border-radius:9px;padding:9px;min-width:0;}
+        .year-totals span,.finance-values span {display:block;color:#a9b6c2;font-size:10px;margin-bottom:4px;}
+        .year-totals strong,.finance-values strong {font-size:12px;overflow-wrap:anywhere;}
+        .finance-month {background:#191d25;border:1px solid #ffffff10;padding:12px;border-radius:12px;}
+        .finance-month-head {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;}
+        .finance-month-head strong {font-size:14px;text-transform:capitalize;}
+        .finance-month-head small {color:#a9b6c2;font-size:10px;display:block;margin-top:4px;}
+        .finance-month-head .year-net strong {font-size:13px;}
+        .finance-track {display:flex;height:5px;overflow:hidden;border-radius:10px;background:#ffffff0b;margin-top:10px;gap:2px;}
+        .finance-track i {display:block;border-radius:10px;}
+        .stat-positive {color:#72efb6!important;}
+        .stat-negative {color:#ff8279!important;}
+        @media(max-width:385px){.app-title{font-size:13px;gap:3px;} .app-header .badge-v2{font-size:8px;padding:3px 4px;} .header-icon{width:28px;} .gps-metrics strong{font-size:19px;} .gps-metrics>div:first-child strong{font-size:23px;}}
+        /* V4 · Línea N°1 y registro compacto */
+        #month-summary-card .section-title {display:flex;justify-content:space-between;align-items:center;gap:8px;}
+        .finance-detail-btn {display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;margin:0;padding:7px 10px;border-radius:10px;font-size:11px;white-space:nowrap;flex-shrink:0;}
+        .finance-detail-btn i:last-child{margin-left:0;}
+        #view-stats[data-stats-mode="general"] #month-summary-card .section-title > span{min-width:0;line-height:1.35;}
+        .nav-mode-icon:before {content:"\f5de";font-family:"Font Awesome 6 Free";font-weight:900;}
+        .nav-diary-icon:before {content:"\f133";font-family:"Font Awesome 6 Free";font-weight:400;}
+        .nav-stats-icon:before {content:"\e473";font-family:"Font Awesome 6 Free";font-weight:900;}
+        .nav-stats-icon {display:inline-block;font-style:normal;font-variant:normal;line-height:1;}
+        .app-header .badge-v2 {font-size:9px;letter-spacing:0;white-space:nowrap;}
+        #view-turno[data-mode="linea"] {gap:12px;}
+        #view-turno[data-mode="linea"] .shift-status-box {background:linear-gradient(150deg,#073c28,#14271f 75%);border:1px solid #15945c66;border-radius:17px;box-shadow:0 8px 22px #0003;}
+        #view-turno[data-mode="linea"] .shift-status-box.inactive{background:#14251e;border-color:#23744c70;}
+        #view-turno[data-mode="linea"] .shift-timer {color:#e4ffed;font-size:36px;}
+        #view-turno[data-mode="linea"] .shift-meta {gap:8px;flex-wrap:wrap;}
+        #view-turno[data-mode="linea"] .shift-meta .line-round {color:#a8ffcb;background:#ffffff0d;padding:6px 9px;border:1px solid #36c97c44;border-radius:9px;}
+        #view-turno[data-mode="linea"] .shift-meta .line-round strong{font-size:15px;}
+        #view-turno[data-mode="linea"] .shift-earnings-card{border:1px solid #1c644862;background:linear-gradient(135deg,#17372a,#1c2320);border-radius:16px;}
+        #view-turno[data-mode="linea"] .shift-earnings-title{color:#9debc0;}
+        #view-turno[data-mode="linea"] .route-panel{background:linear-gradient(145deg,#173027,#1a211e);border:1px solid #2b654c;border-radius:18px;padding:15px;}
+        #view-turno[data-mode="linea"] .route-panel .section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+        #view-turno[data-mode="linea"] .route-panel .section-title>span{min-width:0;line-height:1.35;}
+        #view-turno[data-mode="linea"] .route-panel .section-title>span i{color:#65e69c;}
+        #view-turno[data-mode="linea"] .route-panel .edit-mode-btn{background:#ffffff0c;color:#bdebd0;border:1px solid #ffffff12;}
+        .line-start-area{text-align:center;margin:4px 0 14px;}
+        .line-start-cta{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;padding:14px 12px;border:1px solid #3fe88d60;border-radius:10px;background:#00894a;color:white;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px #00894a26;}
+        .line-start-cta:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;}
+        .line-start-hint{font-size:11px;color:#9bb6a8;margin-top:7px;line-height:1.4;}
+        .line-tramo-heading{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#a1b8ac;margin-bottom:8px;gap:8px;}
+        #line-clear-route{border:0;background:transparent;color:#a9edc6;font-size:11px;font-weight:700;padding:4px;cursor:pointer;}
+        #view-turno[data-mode="linea"] .btn-route{border:1px solid #ffffff15;background:#24312c;border-radius:10px;min-height:67px;}
+        #view-turno[data-mode="linea"] .btn-route[aria-pressed="true"]{border-color:#58e994;background:#164b32;box-shadow:0 0 0 1px #58e96350;}
+        #view-turno[data-mode="linea"] .route-panel .active-vuelta-card{border-radius:14px;border:1px solid #429d6960;background:linear-gradient(140deg,#123e2a,#1b2b23);}
+        .line-route-live{font-size:22px;font-weight:800;color:#c7fbdc;margin:10px 0 0;font-variant-numeric:tabular-nums;}
+        .line-carrera-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+        .line-carrera-actions button{font-size:12px;font-weight:800;border-radius:10px;border:0;padding:11px 6px;margin:0;min-height:47px;cursor:pointer;}
+        .line-pay-btn{background:#43d57b;color:#0b2415;}
+        .line-carrera-actions .btn-end-vuelta{background:#b83039;color:#fff;}
+        #view-turno[data-mode="linea"] #line-quick-panel{border:1px solid #24523b;background:#1c2821;border-radius:16px;}
+        #view-turno[data-mode="linea"] #line-quick-panel .btn-income{background:#123a25;color:#82f6ad;border:1px solid #22855270;border-radius:10px;}
+        .manual-ride-card{padding:14px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(145deg,#26371d,#1b231f);border:1px solid #a7e92f55;border-radius:15px;}
+        .manual-widget-head{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b7ef57;font-size:15px;font-weight:800;}
+        .manual-widget-label{font-size:10px;color:#c1daa4;background:#a7e92f15;border-radius:6px;padding:5px 7px;font-weight:600;}
+        .manual-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+        .manual-date-field,.manual-full{grid-column:1/-1;}
+        .manual-widget-form .edit-input{width:100%;min-width:0;min-height:43px;padding:10px;border-radius:9px;background:#111c15;border:1px solid #ffffff1a;color:#f4fff1;font-size:14px;}
+        .manual-widget-form .field-label{font-size:11px;margin-bottom:5px;color:#b5c5aa;}
+        .manual-widget-form .payment-choice{margin:9px 0;}
+        .manual-widget-form .payment-choice label span{font-size:10px;padding:7px 4px;}
+        .manual-net-preview{margin:6px 0 10px;padding:9px;font-size:12px;}
+        .manual-widget-actions{display:flex;margin-top:11px;gap:8px;align-items:center;}
+        .manual-widget-actions .manual-add{width:100%;flex:1;min-height:45px;background:#a7e92f;color:#111c0b;font-size:13px;font-weight:800;border:0;border-radius:10px;cursor:pointer;}
+        .travel-time-card{border:1px solid #ffffff14;background:linear-gradient(150deg,#222b32,#1b2027);padding:15px;border-radius:15px;}
+        .travel-time-card .section-title{color:#b6e7fc;line-height:1.4;}
+        .travel-time-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+        .travel-time-grid>div{border-radius:10px;background:#ffffff08;border:1px solid #ffffff0d;padding:11px 5px;text-align:center;min-width:0;}
+        .travel-time-grid span{font-size:11px;color:#aabac7;display:block;margin-bottom:8px;}
+        .travel-time-grid strong{font-size:clamp(12px,3.8vw,17px);display:block;color:#f0f7fa;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-family:var(--font-text);}
+        .travel-time-note{font-size:10px;color:#9aabb9;margin:9px 0 0;line-height:1.4;}
+        #view-stats[data-stats-mode="general"] #travel-time-card{order:0;}
+        @media(max-width:355px){.app-header .badge-v2{font-size:8px;}.manual-widget-head{font-size:13px;}.finance-detail-btn{padding:7px 8px;font-size:10px;}}
+        /* V4 · Stats reorganizadas y acciones */
+        #view-stats[data-stats-mode="linea"]{gap:12px;--line-stat-green:#83efb2;--line-stat-border:#2b785345;}
+        #view-stats[data-stats-mode="linea"] #stats-mode-switch{order:-10;}
+        #view-stats[data-stats-mode="linea"] #period-income-card{order:-9;background:linear-gradient(150deg,#113c28,#192820 90%);border:1px solid #3eae6c67;box-shadow:0 8px 24px #0003;}
+        #view-stats[data-stats-mode="linea"] #stats-chart-card{order:-8;}
+        #view-stats[data-stats-mode="linea"] #stats-shift-history{order:-7;}
+        #view-stats[data-stats-mode="linea"] #stats-record-card{order:-6;}
+        #view-stats[data-stats-mode="linea"] #travel-time-card{order:-5;}
+        #view-stats[data-stats-mode="linea"] :is(#stats-chart-card,#stats-shift-history,#stats-record-card,#travel-time-card){background:linear-gradient(145deg,#1e3027,#19221e);border:1px solid var(--line-stat-border)!important;border-radius:17px;box-shadow:0 7px 20px #0002;}
+        #view-stats[data-stats-mode="linea"] :is(#stats-chart-card,#stats-shift-history,#travel-time-card) .section-title{color:var(--line-stat-green)!important;}
+        #view-stats[data-stats-mode="linea"] #stats-chart-card .section-title{justify-content:flex-start;gap:7px;}
+        #view-stats[data-stats-mode="linea"] #period-income-card .section-title{color:#b8fbd3;gap:8px;line-height:1.35;}
+        #view-stats[data-stats-mode="linea"] .period-grid>div{background:#0b2217a0;border:1px solid #4acb793a;}
+        #view-stats[data-stats-mode="linea"] .period-grid>div:first-child{background:#0d4b2f;border-left:4px solid #64dc96;}
+        #view-stats[data-stats-mode="linea"] .period-grid span{color:#afd8be;}
+        .line-month-detail{flex-shrink:0;font-size:10px;color:#b7f5cd;background:#2a7f4040;border:1px solid #6be59745;padding:7px 9px;}
+        #view-stats[data-stats-mode="linea"] .shift-history-card{background:#11251b;border-color:#478e6145;border-radius:11px;}
+        #view-stats[data-stats-mode="linea"] .shift-history-net{color:#8feaab;}
+        #view-stats[data-stats-mode="linea"] .shift-history-net.neg{color:#ff8279;}
+        #view-stats[data-stats-mode="linea"] #stats-record-card .record-box{background:#11251b;border:1px solid #3c79504b;border-radius:11px;}
+        #view-stats[data-stats-mode="linea"] #travel-time-card .travel-time-grid>div{background:#11251b;border-color:#4b9a6240;padding:10px 5px;}
+        #view-stats[data-stats-mode="linea"] .travel-time-grid strong{color:#e7f9ed;}
+        .travel-distance{margin:8px 0 0;padding-top:8px;border-top:1px solid #68a77835;color:#89eeb1;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+        #view-stats[data-stats-mode="general"] #general-profit-card{order:-1;}
+        #view-stats[data-stats-mode="general"] #mode-extra-stats{order:0;}
+        #view-stats[data-stats-mode="general"] #month-summary-card .finance-detail-btn{background:#7ad1f51c;border:1px solid #8debd264;border-radius:9px;color:#d3ffef;padding:9px 11px;box-shadow:0 2px 10px #0003;min-height:34px;font-size:11px;letter-spacing:0;}
+        #view-stats[data-stats-mode="general"] #month-summary-card .finance-detail-btn:hover{background:#8debd238;}
+        #general-profit-card{background:linear-gradient(150deg,#202b32,#191d24);border:1px solid #ffffff17;border-radius:18px;padding:15px;}
+        .general-profit-heading{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:13px;}
+        .general-profit-heading .section-title{margin:0;color:#f1f5fb;}
+        .general-profit-period{font-size:10px;color:#9dabba;white-space:nowrap;}
+        .general-profit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+        .profit-period{background:#141d22;border:1px solid #ffffff0d;border-radius:13px;padding:11px 9px;min-width:0;display:flex;flex-direction:column;gap:10px;}
+        .profit-period:first-child{grid-column:1/-1;background:linear-gradient(135deg,#173a30,#1b2b32);border-color:#4fb99142;padding:15px;}
+        .profit-card-head{display:flex;justify-content:space-between;align-items:center;gap:5px;}
+        .profit-period-name{color:#cad8de;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;}
+        .profit-period-name i{color:#84d4bd;font-size:13px;}
+        .profit-margin{color:#86efb7;border-radius:8px;text-align:right;background:#29b56816;padding:5px 6px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.2;}
+        .profit-margin small{display:block;font-size:9px;font-weight:500;color:#acbfba;}
+        .profit-negative .profit-margin{color:#ff9c91;background:#f75d501b;}
+        .profit-neutral .profit-margin{color:#c3cbd0;background:#ffffff0d;}
+        .profit-net{color:#7ff1b3;font-size:clamp(17px,5.0vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.5px;overflow-wrap:anywhere;}
+        .profit-period:first-child .profit-net{font-size:32px;}
+        .profit-negative .profit-net{color:#ff9086;}
+        .profit-neutral .profit-net{color:#e5ecf0;}
+        .profit-bar{display:flex;align-items:stretch;overflow:hidden;background:#ffffff10;border-radius:99px;height:7px;}
+        .profit-bar-exp{background:#ff8278;display:block;}
+        .profit-bar-net{background:#62dfa0;display:block;}
+        .profit-values{display:grid;grid-template-columns:1fr;gap:7px;}
+        .profit-period:first-child .profit-values{grid-template-columns:1fr 1fr;}
+        .profit-values>div{min-width:0;padding:7px;border-radius:8px;background:#ffffff08;}
+        .profit-values>div span{display:block;font-size:10px;color:#a9b9c3;margin-bottom:4px;}
+        .profit-values strong{font-size:13px;color:#c6f0d5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+        .profit-values>div:last-child strong{color:#ffa297;}
+        .profit-ratio{font-size:10px;display:flex;justify-content:space-between;align-items:center;gap:5px;color:#aab8c0;line-height:1.4;}
+        .profit-ratio strong{font-size:10px;color:#f0d0cc;white-space:nowrap;}
+        .line-quick-header-actions{display:flex;gap:6px;align-items:center;}
+        #view-turno[data-mode="linea"] .line-edit-btn,#view-turno[data-mode="linea"] #btn-edit-routes{background:#2d59403d;color:#cff4db;border:1px solid #559d694b;padding:8px 10px;border-radius:9px;font-weight:750;font-size:11px;min-height:32px;}
+        .line-other-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#00894a;color:#fff;border:1px solid #46db8b60;font-size:11px;font-weight:800;padding:8px 10px;border-radius:9px;min-height:32px;cursor:pointer;}
+        .line-other-btn:disabled{opacity:.4;cursor:not-allowed;}
+        #view-turno[data-mode="taxi"] #btn-quick-taxi{background:#ffd60a;color:#171308;border:1px solid #ffe57d;box-shadow:0 3px 14px #ffd60a20;min-height:45px;font-weight:800;}
+        #view-turno[data-mode="taxi"] #btn-quick-taxi:disabled{opacity:.45;}
+        #other-income-modal[data-mode="taxi"] .modal-btn.save{background:#ffd60a!important;color:#171308!important;}
+        #other-income-modal[data-mode="taxi"] #other-income-title i{color:#ffd60a!important;}
+        .manual-launch-card{padding:0;border-radius:15px;overflow:hidden;}
+        .manual-launch-btn{width:100%;display:flex;align-items:center;text-align:left;gap:11px;padding:15px 13px;color:#d9fac0;background:transparent;border:0;cursor:pointer;}
+        .manual-launch-icon{display:grid;place-items:center;width:43px;height:43px;flex-shrink:0;border-radius:12px;background:#a7e92f;color:#172209;font-size:19px;}
+        .manual-launch-text{min-width:0;flex:1;}
+        .manual-launch-text strong{display:block;font-size:14px;color:#d8f5c5;font-weight:800;line-height:1.4;}
+        .manual-launch-text small{display:block;font-size:11px;color:#b0c39e;margin-top:4px;}
+        .manual-launch-arrow{color:#a7e92f;font-size:13px;}
+        #manual-ride-dialog .manual-widget-form{margin-top:10px;}
+        #manual-ride-dialog .manual-add{background:#a7e92f;border:0;color:#10190a;}
+        .expense-menu-dialog{padding:17px;background:linear-gradient(145deg,#29262b,#1c1d24 80%);border:1px solid #ff7e7930;border-radius:20px;}
+        .expense-menu-head{display:flex;align-items:center;gap:10px;margin-bottom:15px;}
+        .expense-menu-badge{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;color:#ff9991;background:#ff6d651c;border:1px solid #ff6d6530;font-size:20px;flex-shrink:0;}
+        .expense-menu-head h2{font-size:18px;margin:0;color:#f8eff0;}
+        .expense-menu-head div>span{font-size:11px;color:#c3aeb1;}
+        .expense-menu-close{margin-left:auto;border:1px solid #ffffff15;background:#ffffff09;color:#f1e5e6;border-radius:10px;width:36px;height:36px;cursor:pointer;}
+        .expense-today{display:flex;justify-content:space-between;align-items:center;background:#391f24;border:1px solid #fa77733b;padding:13px 14px;border-radius:13px;margin-bottom:13px;}
+        .expense-today span{display:block;font-size:11px;color:#ecbcb9;margin-bottom:6px;}
+        .expense-today strong{font-size:24px;color:#ff9d95;font-variant-numeric:tabular-nums;}
+        .expense-today>i{font-size:26px;color:#f48c8555;}
+        .expense-option-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+        .expense-option{min-width:0;position:relative;text-align:left;border-radius:13px;border:1px solid #ffffff13;background:#ffffff08;padding:12px;color:#f1f0f3;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:flex-start;}
+        .expense-option-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#b4becb1b;color:#d6dfe8;font-size:18px;margin-bottom:4px;}
+        .expense-option strong{font-size:15px;font-weight:800;}
+        .expense-option small{display:block;color:#bdbcc5;font-size:10px;line-height:1.4;}
+        .expense-option-add{position:absolute;top:13px;right:12px;font-size:13px;color:#c8ced9;}
+        .expense-option-gas{background:#ff70690c;border-color:#ff706925;}
+        .expense-option-gas .expense-option-icon{color:#ff9e94;background:#ff706920;}
+        .expense-option-other{grid-column:1/-1;flex-direction:row;align-items:center;gap:10px;min-height:68px;padding-right:33px;}
+        .expense-option-other .expense-option-icon{background:#ffbd721b;color:#f0c28c;margin:0;flex-shrink:0;}
+        .expense-option-other .expense-option-add{top:50%;transform:translateY(-50%);}
+        .expense-option:active{transform:scale(.98);}
+        #fuel-modal .modal-card,#expense-modal .modal-card{background:linear-gradient(145deg,#2a272d,#1c1d24);border:1px solid #ff81712b;border-radius:19px;}
+        #fuel-modal .modal-btn.save,#expense-modal .modal-btn.save{background:#ff8b80;color:#231312;}
+        #fuel-modal .quick-chip-btn,#expense-modal .quick-chip-btn{background:#ffffff08;border:1px solid #ffffff15;border-radius:9px;}
+        #fuel-modal .quick-chip-btn.active,#expense-modal .quick-chip-btn.active{background:#ff81712a;border-color:#ff817166;color:#ffd6d2;}
+        @media(max-width:350px){.general-profit-grid{gap:6px;}.profit-period{padding:9px 7px;}.profit-margin{font-size:10px;}.line-quick-header-actions{gap:4px;}.line-quick-header-actions button{padding:7px 8px;}.expense-menu-head h2{font-size:16px;}}
     </style>
 </head>
 <body>
 
 <div class="app-container">
     <div class="app-header">
-        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">v3.9</span></div>
+        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">V4</span></div>
         <div class="header-actions">
             <button type="button" class="header-icon expense" title="Gastos" aria-label="Gastos" onclick="openExpensesMenu()"><i class="fa-duotone fa-solid fa-utility-can" aria-hidden="true"></i></button>
             <button type="button" class="header-icon cloud" title="Nube" aria-label="Nube" onclick="openCloudMenu()"><i class="fa-solid fa-cloud" aria-hidden="true"></i></button>
@@ -697,17 +934,26 @@
         <!-- Control de Ruta -->
         <div class="card-panel route-panel" id="line-route-panel">
             <div class="section-title">
-                <span><i class="fa-solid fa-route" aria-hidden="true"></i> Control de Ruta</span>
-                <button class="edit-mode-btn" id="btn-edit-routes" onclick="toggleEditRoutes()"><i class="fa-solid fa-gear"></i> Editar</button>
+                <span><i class="fa-solid fa-route" aria-hidden="true"></i> Carreras de Línea N°1</span>
+                <button class="edit-mode-btn line-edit-btn" id="btn-edit-routes" onclick="toggleEditRoutes()"><i class="fa-solid fa-gear"></i> Editar</button>
             </div>
 
+            <div class="line-start-area" id="line-start-area">
+                <button class="line-start-cta" id="btn-line-start" type="button" onclick="startVuelta(selectedLineRoute)"><i class="fa-solid fa-play"></i> Iniciar carrera</button>
+                <p class="line-start-hint" id="line-start-hint">Inicia tu jornada para registrar carreras.</p>
+            </div>
+            <div id="line-tramo-heading" class="line-tramo-heading"><span>Tramos opcionales</span><button type="button" id="line-clear-route" onclick="clearLineRouteSelection()" hidden>Sin tramo</button></div>
             <div id="route-selector" class="route-selector"></div>
             <div id="active-vuelta" class="active-vuelta-card route-tint">
                 <div class="vuelta-name" id="ui-vuelta-name">Ruta activa</div>
                 <div class="route-metrics" id="ui-vuelta-info"></div>
-                <div class="vuelta-label">Recaudado en esta vuelta</div>
+                <div class="line-route-live" id="line-route-live" hidden>00:00:00</div>
+                <div class="vuelta-label">Recaudado en esta carrera</div>
                 <div class="vuelta-income" id="ui-vuelta-income">S/ 0.00</div>
-                <button class="btn-end-vuelta" onclick="endVuelta()"><i class="fa-solid fa-flag-checkered"></i> Terminar Vuelta</button>
+                <div class="line-carrera-actions">
+                    <button class="line-pay-btn" type="button" onclick="manualIncome('Carrera')"><i class="fa-solid fa-wallet"></i> Registrar monto</button>
+                    <button class="btn-end-vuelta" type="button" onclick="endVuelta()"><i class="fa-solid fa-flag-checkered"></i> Finalizar carrera</button>
+                </div>
             </div>
         </div>
 
@@ -715,7 +961,10 @@
         <div class="card-panel" id="line-quick-panel">
             <div class="section-title">
                 <span>Cobro Rápido</span>
-                <button class="edit-mode-btn" id="btn-edit-mode" onclick="toggleEditMode()"><i class="fa-solid fa-pen"></i> Editar</button>
+                <div class="line-quick-header-actions">
+                    <button type="button" class="edit-mode-btn line-edit-btn" id="btn-edit-mode" onclick="toggleEditMode()"><i class="fa-solid fa-pen"></i> Editar</button>
+                    <button type="button" class="line-other-btn" id="btn-other-amount" onclick="manualIncome()">Otro <i class="fa-solid fa-plus"></i></button>
+                </div>
             </div>
             <div class="quick-grid" id="buttons-container"></div>
         </div>
@@ -732,6 +981,13 @@
             <p class="mode-note" id="ride-note"></p>
             <button class="btn-backup" id="btn-cancel-ride" onclick="cancelRide()" hidden><i class="fa-solid fa-ban"></i> Cancelar carrera</button>
             <button class="btn-backup" id="btn-quick-taxi" onclick="quickTaxi()"><i class="fa-solid fa-taxi"></i> Cobro rápido Taxi</button>
+        </section>
+        <section class="manual-ride-card manual-launch-card" id="manual-ride-card" hidden>
+            <button type="button" class="manual-launch-btn" id="manual-open-button" onclick="openManualRide()" aria-haspopup="dialog">
+                <span class="manual-launch-icon"><i class="fa-solid fa-clipboard-list"></i></span>
+                <span class="manual-launch-text"><strong>Registro de InDrive</strong><small>Registrar una carrera terminada</small></span>
+                <i class="fa-solid fa-chevron-right manual-launch-arrow"></i>
+            </button>
         </section>
     </div>
 
@@ -750,7 +1006,7 @@
             </div>
             <div class="month-grid" id="month-grid"></div>
             <div class="fuel-legend">
-                <span><i class="fa-solid fa-gas-pump-right fuel-icon-glp" aria-hidden="true"></i> Gas GLP</span>
+                <span><i class="fa-solid fa-gas-pump-right fuel-icon-glp" aria-hidden="true"></i> GLP</span>
                 <span><i class="fa-solid fa-gas-pump fuel-icon-gasolina" aria-hidden="true"></i> Gasolina</span>
             </div>
             <div class="diary-summary-grid">
@@ -761,7 +1017,7 @@
         </section>
 
         <section class="records-panel">
-            <div class="section-title"><span><i class="fa-solid fa-list-check"></i> Registros</span><span id="records-count">0</span></div>
+            <div class="section-title"><span><i class="fa-solid fa-list-check"></i> Registros <span id="records-count">0</span></span><button class="diary-add" type="button" onclick="openManualRide(selectedDateKey)"><i class="fa-solid fa-plus"></i> InDrive</button></div>
             <div id="records-list"></div>
         </section>
 
@@ -769,9 +1025,22 @@
     </div>
 
     <!-- VISTA STATS -->
-    <div id="view-stats" class="view" data-stats-mode="linea">
+    <div id="view-stats" class="view" data-stats-mode="general">
         <div class="mode-switch" id="stats-mode-switch" aria-label="Filtro de estadísticas"></div>
+        <section class="card-panel" id="general-profit-card" hidden aria-labelledby="general-profit-title">
+            <div class="general-profit-heading"><div class="section-title" id="general-profit-title"><span><i class="fa-solid fa-chart-line"></i> Ganancia neta</span></div><span class="general-profit-period">Períodos actuales</span></div>
+            <div id="general-profit-grid" class="general-profit-grid"></div>
+        </section>
         <section class="card-panel" id="mode-extra-stats" hidden></section>
+        <section class="card-panel travel-time-card" id="travel-time-card" aria-labelledby="travel-time-title">
+            <div class="section-title" id="travel-time-title"><span><i class="fa-regular fa-clock"></i> <span id="travel-title-text">Tiempo de recorrido</span></span></div>
+            <div class="travel-time-grid">
+                <div><span>Día</span><strong id="travel-time-day">00:00:00</strong><div class="travel-distance" id="travel-km-day" hidden>— km</div></div>
+                <div><span>Semana</span><strong id="travel-time-week">00:00:00</strong><div class="travel-distance" id="travel-km-week" hidden>— km</div></div>
+                <div><span>Mes</span><strong id="travel-time-month">00:00:00</strong><div class="travel-distance" id="travel-km-month" hidden>— km</div></div>
+            </div>
+            <p class="travel-time-note" id="travel-time-note">Carreras finalizadas · no suma la jornada completa.</p>
+        </section>
         
         <!-- Rendimiento Semanal (Gráfico) -->
         <div class="card-panel" id="stats-chart-card">
@@ -827,7 +1096,7 @@
         <!-- Ganancias por Turno (Semanal) -->
         <div class="card-panel" id="stats-shift-history" style="border-left: 4px solid var(--green);">
             <div class="section-title" style="color: var(--green);">
-                <span><i class="fa-solid fa-clock-rotate-left"></i> Ganancias por Turno (Semanal)</span>
+                <span><i class="fa-solid fa-clock-rotate-left"></i> Ganancias por Turno</span>
                 <span id="st-shift-total-count" style="font-size:11px; color:var(--text-muted); text-transform:none;">0 turnos</span>
             </div>
             
@@ -848,12 +1117,10 @@
         <div class="month-minimal-card" id="month-summary-card" onclick="openMonthlyModal()">
             <div class="section-title" style="color: var(--pastel-blue); margin-bottom: 8px;">
                 <span><i class="fa-solid fa-calendar-days"></i> <span id="month-summary-title">Ganancias por Mes</span></span>
-                <button type="button" class="btn-detail-pill" onclick="event.stopPropagation(); openMonthlyModal();">
-                    Ver detalle <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </button>
+                <button type="button" class="btn-detail-pill finance-detail-btn" onclick="event.stopPropagation();openMonthlyModal()" aria-haspopup="dialog">Ver detalle <i class="fa-solid fa-arrow-up-right-from-square"></i></button>
             </div>
             <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 10px;" id="st-mes-nombre">Mes actual</div>
-            <div style="display:grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px;">
+            <div class="month-financial-grid" style="display:grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px;">
                 <div>
                     <span style="display:block; font-size:10px; color:var(--text-muted); text-transform:uppercase;">Ingresos</span>
                     <strong style="color:var(--green); font-size:14px;" id="st-mes-ingreso">S/ 0.00</strong>
@@ -895,9 +1162,9 @@
 </div>
 
 <div class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('turno', this)"><i class="fa-duotone fa-solid fa-car nav-icon"></i><span>Turno</span></button>
-    <button class="nav-btn" onclick="switchTab('calendar', this)"><i class="fa-regular fa-calendar nav-icon"></i><span>Diario</span></button>
-    <button class="nav-btn" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-bar nav-icon"></i><span>Stats</span></button>
+    <button class="nav-btn active" onclick="switchTab('turno', this)"><i class="fa-duotone fa-solid fa-car-rear nav-icon nav-mode-icon"></i><span>Modos</span></button>
+    <button class="nav-btn" onclick="switchTab('calendar', this)"><i class="fa-jelly fa-regular fa-calendar nav-icon nav-diary-icon"></i><span>Diario</span></button>
+    <button class="nav-btn" onclick="switchTab('stats', this)"><i class="fa-utility-fill fa-semibold fa-chart-simple nav-icon nav-stats-icon"></i><span>Stats</span></button>
 </div>
 
 <dialog class="modal-card" id="dashboard-dialog" aria-labelledby="dashboard-dialog-title">
@@ -920,22 +1187,71 @@
     </div>
 </dialog>
 
-<dialog id="expenses-dialog" class="modal-card" aria-labelledby="expenses-dialog-title">
-    <div class="modal-title" id="expenses-dialog-title"><i class="fa-solid fa-oil-can" style="color:var(--red)"></i> Gastos</div>
-    
-    <div class="expenses-menu">
-        <button class="btn-fuel btn-fuel-glp" onclick="expenseChoice('GLP')"><i class="fa-solid fa-gas-pump-right"></i> GLP</button>
-        <button class="btn-fuel btn-fuel-gasolina" onclick="expenseChoice('Gasolina')"><i class="fa-solid fa-gas-pump"></i> Gasolina</button>
-        <button class="btn btn-expense btn-expense-alt" onclick="expenseChoice('other')"><i class="fa-solid fa-receipt"></i> Otros gastos</button>
-        <form method="dialog"><button class="modal-btn cancel" style="width:100%;">Cerrar</button></form>
+<dialog id="expenses-dialog" class="modal-card expense-menu-dialog" aria-labelledby="expenses-dialog-title">
+    <div class="expense-menu-head">
+        <span class="expense-menu-badge"><i class="fa-solid fa-oil-can"></i></span>
+        <div><h2 id="expenses-dialog-title">Registrar gasto</h2><span>Todos los modos</span></div>
+        <button type="button" class="expense-menu-close" aria-label="Cerrar gastos" onclick="el('expenses-dialog').close()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="expense-today"><div><span>Gastos de hoy</span><strong id="expenses-today-total">S/ 0.00</strong></div><i class="fa-solid fa-receipt" aria-hidden="true"></i></div>
+    <div class="expense-option-grid">
+        <button type="button" class="expense-option expense-option-glp" onclick="expenseChoice('GLP')">
+            <span class="expense-option-icon"><i class="fa-solid fa-gas-pump-right"></i></span>
+            <strong>GLP</strong><small>Combustible</small>
+            <i class="fa-solid fa-plus expense-option-add"></i>
+        </button>
+        <button type="button" class="expense-option expense-option-gas" onclick="expenseChoice('Gasolina')">
+            <span class="expense-option-icon"><i class="fa-solid fa-gas-pump"></i></span>
+            <strong>Gasolina</strong><small>Combustible</small>
+            <i class="fa-solid fa-plus expense-option-add"></i>
+        </button>
+        <button type="button" class="expense-option expense-option-other" onclick="expenseChoice('other')">
+            <span class="expense-option-icon"><i class="fa-solid fa-receipt"></i></span>
+            <span><strong>Otros gastos</strong><small>Aceite, peajes, mantenimiento</small></span>
+            <i class="fa-solid fa-chevron-right expense-option-add"></i>
+        </button>
     </div>
 </dialog>
 <dialog id="ride-pay-dialog" class="modal-card" aria-labelledby="ride-pay-title">
     <div class="modal-title" id="ride-pay-title"><i class="fa-solid fa-wallet"></i> Pago de carrera</div>
+    <div class="payment-choice" id="ride-pay-choice" role="group" aria-label="Tipo de monto">
+            <label><input type="radio" name="ride-payment" value="gross" checked onchange="previewRidePayment()"><span>Bruto · antes de comisión</span></label>
+            <label><input type="radio" name="ride-payment" value="net" onchange="previewRidePayment()"><span>Neto · ya descontada</span></label>
+        </div>
     <label class="field-label" id="ride-pay-label" for="ride-pay-input">Monto (S/)</label>
     <input class="edit-input" id="ride-pay-input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" oninput="previewRidePayment()">
     <div class="ride-preview" id="ride-pay-preview"></div>
     <div class="modal-actions"><button class="modal-btn cancel" onclick="document.getElementById('ride-pay-dialog').close()">Cancelar</button><button class="modal-btn save" onclick="saveRidePayment()">Guardar pago</button></div>
+</dialog>
+<dialog id="manual-ride-dialog" class="modal-card manual-dialog" aria-labelledby="manual-ride-title">
+    <div class="modal-title" id="manual-ride-title"><i class="fa-solid fa-clipboard-list" style="color:#a7e92f"></i> Registrar carrera InDrive</div>
+    <div id="manual-dialog-body">
+        <div id="manual-ride-form" class="manual-widget-form">
+            <div class="manual-fields">
+                <div class="manual-date-field"><label class="field-label" for="manual-date">Fecha de fin</label><input class="edit-input" id="manual-date" type="date" required onchange="updateManualDuration()"></div>
+                <div><label class="field-label" for="manual-start">Inicio</label><input class="edit-input" id="manual-start" type="time" onchange="updateManualDuration()"></div>
+                <div><label class="field-label" for="manual-time">Fin</label><input class="edit-input" id="manual-time" type="time" required onchange="updateManualDuration()"></div>
+                <div class="manual-full"><label class="field-label" for="manual-amount" id="manual-amount-label">Monto bruto (S/)</label><input class="edit-input" id="manual-amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00" oninput="previewManualRide()"></div>
+            </div>
+            <div class="payment-choice" id="manual-pay-choice" role="group" aria-label="Tipo de monto">
+                <label><input type="radio" name="manual-payment" value="gross" checked onchange="previewManualRide()"><span>Bruto · antes de comisión</span></label>
+                <label><input type="radio" name="manual-payment" value="net" onchange="previewManualRide()"><span>Neto · ya descontada</span></label>
+            </div>
+            <div class="ride-preview manual-net-preview" id="manual-payment-preview" hidden></div>
+            <div class="manual-fields">
+                <div><label class="field-label" for="manual-duration">Tiempo</label><input class="edit-input" id="manual-duration" type="text" placeholder="Min o HH:MM:SS"></div>
+                <div><label class="field-label" for="manual-km">Distancia (KM)</label><input class="edit-input" id="manual-km" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00"></div>
+            </div>
+            <details class="km-breakdown" id="manual-km-breakdown"><summary>Desglosar kilómetros (opcional)</summary>
+                <div class="form-grid">
+                    <div><label class="field-label" for="manual-km-pickup">Hasta pasajero</label><input class="edit-input" id="manual-km-pickup" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sin dato"></div>
+                    <div><label class="field-label" for="manual-km-trip">Del viaje</label><input class="edit-input" id="manual-km-trip" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Sin dato"></div>
+                </div>
+                <p class="form-hint">Sin KM total, se suman los kilómetros del desglose.</p>
+            </details>
+            <div class="manual-widget-actions"><button class="modal-btn cancel" id="manual-cancel" type="button" onclick="el('manual-ride-dialog').close()" hidden>Cancelar</button><button class="manual-add" type="button" onclick="saveManualRide()"><i class="fa-solid fa-check"></i> Guardar carrera</button></div>
+        </div>
+    </div>
 </dialog>
 <dialog id="cloud-dialog" class="modal-card" aria-labelledby="cloud-dialog-title">
     <div class="modal-title" id="cloud-dialog-title"><i class="fa-solid fa-cloud" style="color:var(--pastel-blue)" aria-hidden="true"></i> Nube</div>
@@ -986,12 +1302,12 @@
 </div>
 
 <!-- MODAL GANANCIAS POR MES -->
-<div id="monthly-modal" class="modal-overlay">
-    <div class="modal-card">
-        <div class="modal-title"><i class="fa-solid fa-calendar-days" style="color:var(--pastel-blue)"></i> Detalle de Ganancias por Mes</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Histórico mensual consolidado de todas tus jornadas y operaciones:</div>
-        <div id="monthly-breakdown-list" style="display:flex; flex-direction:column; gap:10px; max-height:350px; overflow-y:auto; padding-right:2px;"></div>
-        <button class="modal-btn cancel" style="width:100%; margin-top:14px;" onclick="closeMonthlyModal()">Cerrar</button>
+<div id="monthly-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="monthly-title">
+    <div class="modal-card finance-modal">
+        <div class="finance-modal-head"><div class="modal-title" id="monthly-title"><i class="fa-solid fa-calendar-days" style="color:var(--pastel-blue)"></i> Historial financiero</div><button type="button" class="finance-close" aria-label="Cerrar historial" onclick="closeMonthlyModal()">×</button></div>
+        <p class="form-hint" id="monthly-scope" style="margin:0 0 12px">Ingresos, gastos y saldo por año</p>
+        <div id="monthly-breakdown-list"></div>
+        <button class="modal-btn cancel" style="width:100%; margin-top:10px;" onclick="closeMonthlyModal()">Cerrar</button>
     </div>
 </div>
 
@@ -1021,8 +1337,8 @@
                     <option value="Info">Info</option>
                 </select>
             </div>
-            <div>
-                <label class="field-label">Monto</label>
+            <div id="edit-amount-field">
+                <label class="field-label" for="edit-monto">Monto</label>
                 <input type="number" step="0.01" inputmode="decimal" id="edit-monto" class="edit-input" placeholder="0.00">
             </div>
             <div class="full" id="edit-category-field">
@@ -1031,11 +1347,22 @@
             </div>
         </div>
         <div id="ride-edit-fields" hidden>
+            <div class="payment-choice" id="edit-pay-choice" role="group" aria-label="Tipo de monto">
+            <label><input type="radio" name="edit-payment" value="gross" checked onchange="updateEditRidePreview()"><span>Bruto · antes de comisión</span></label>
+            <label><input type="radio" name="edit-payment" value="net" onchange="updateEditRidePreview()"><span>Neto · ya descontada</span></label>
+        </div>
             <div class="form-grid">
-                <div><label class="field-label">KM hasta pasajero</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km-pickup" class="edit-input" placeholder="Sin dato"></div>
-                <div><label class="field-label">KM del viaje</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km-trip" class="edit-input" placeholder="Sin dato"></div>
+                <div><label class="field-label" for="edit-duration">Duración (min o HH:MM:SS)</label><input type="text" id="edit-duration" class="edit-input" placeholder="Sin dato"></div>
+                <div><label class="field-label" for="edit-km">KM total</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km" class="edit-input" placeholder="Sin dato"></div>
             </div>
+            <details class="km-breakdown" id="edit-km-breakdown"><summary>Desglosar kilómetros (opcional)</summary>
+                <div class="form-grid">
+                    <div><label class="field-label" for="edit-km-pickup">KM hasta pasajero</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km-pickup" class="edit-input" placeholder="Sin dato"></div>
+                    <div><label class="field-label" for="edit-km-trip">KM del viaje</label><input type="number" min="0" step="0.01" inputmode="decimal" id="edit-km-trip" class="edit-input" placeholder="Sin dato"></div>
+                </div>
+            </details>
             <div class="ride-preview" id="edit-ride-preview"></div>
+            <p class="form-hint">Deja vacíos los campos para borrar sus datos. Si cambias el desglose, puedes borrar KM total para recalcularlo.</p>
         </div>
         <div class="modal-actions">
             <button class="modal-btn cancel" onclick="closeEditModal()">Cancelar</button>
@@ -1165,8 +1492,8 @@
                 <input type="date" id="edit-shift-fecha" class="edit-input">
             </div>
             <div>
-                <label class="field-label">Vueltas Completas</label>
-                <input type="number" id="edit-shift-vueltas" class="edit-input" placeholder="0" readonly style="opacity:0.8; background:#1c1c21;">
+                <label class="field-label">Vueltas</label>
+                <input type="number" id="edit-shift-vueltas" step="0.5" class="edit-input" placeholder="0" readonly style="opacity:0.8; background:#1c1c21;">
             </div>
             <div>
                 <label class="field-label">Hora Inicio</label>
@@ -1257,14 +1584,20 @@
     };
     const MODE_KEYS = ['linea','indrive','taxi','lineap'];
     let workMode = MODE_KEYS.includes(localStorage.getItem('taxiWorkMode')) ? localStorage.getItem('taxiWorkMode') : 'linea';
-    let statsMode = 'linea';
+    let statsMode = 'general';
+    const STATS_KEYS=['general',...MODE_KEYS];
+    let gpsSession = readGpsSession(localStorage.getItem('taxiGpsSession'));
+    let autoGps = true;
+    let gpsWatcher=null, gpsAnchor={}, gpsEpoch=0, gpsMessage='';
     let activeRide = JSON.parse(localStorage.getItem('taxiActiveRide') || 'null');
     let storedVuelta = JSON.parse(localStorage.getItem('taxiActiveVuelta') || 'null');
     let isEditMode = false;
     let isEditRoutes = false;
     let isVueltaActive = false;
     let currentRutaIdx = -1;
+    let selectedLineRoute = -1;
     let currentVueltaId = "";
+    let currentRouteStart = null;
     let currentVueltaIncome = 0;
     let myChartInstance = null;
     let calendarCursor = new Date();
@@ -1287,6 +1620,10 @@
         renderModeUI();
         startShiftTimer();
         bindModeSwipes();
+        mountManualForm();
+        resetManualForm();
+        reconcileGpsSession();
+        renderGpsPanel();
     }
 
     function isNextDay(dateKey1, dateKey2) {
@@ -1453,7 +1790,8 @@
         localStorage.setItem('taxiShiftsHistory', JSON.stringify(shiftsHistory));
         localStorage.setItem('taxiWorkMode', workMode);
         localStorage.setItem('taxiActiveRide', JSON.stringify(activeRide));
-        localStorage.setItem('taxiActiveVuelta', JSON.stringify(isVueltaActive ? {index:currentRutaIdx,id:currentVueltaId} : null));
+        persistGps();
+        localStorage.setItem('taxiActiveVuelta', JSON.stringify(isVueltaActive ? {index:currentRutaIdx,id:currentVueltaId,startTimestamp:currentRouteStart} : null));
     }
 
     function getActiveShiftTransactions() {
@@ -1533,6 +1871,7 @@
         const unmatched = parsedLegs.filter(l => !l.matched);
         return {
             fullVueltas,
+            equivalentVueltas:fullVueltas+unmatched.length*0.5,
             halfLegs: unmatched.length,
             totalLegs: parsedLegs.length,
             pairs,
@@ -1559,7 +1898,7 @@
             container.innerHTML = `
                 <div class="shift-status-box inactive card-panel">
                     <div style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">
-                        <i class="fa-solid fa-moon"></i> ${activeShift ? 'Jornada activa en '+MODES[activeShift.mode].name : (workMode==='indrive' ? 'Jornada opcional · puedes iniciar una carrera directamente' : 'No hay jornada activa en este momento')}
+                        <i class="fa-solid fa-moon"></i> ${activeShift ? 'Jornada activa en '+MODES[activeShift.mode].name : (workMode==='indrive' ? 'Jornada opcional · puedes iniciar una carrera directamente' : 'Jornada OFF')}
                     </div>
                     <button class="btn-shift-start" onclick="startShift()" ${blocked?'disabled':''}>
                         <i class="fa-solid fa-play"></i> Iniciar Jornada Laboral
@@ -1578,7 +1917,8 @@
                     <div class="shift-timer" id="live-shift-timer">${liveDuration}</div>
                     <div class="shift-meta">
                         <span><i class="fa-solid fa-calendar-day"></i> ${displayDate(activeShift.dateKey)}</span>
-                        <span><i class="fa-solid fa-arrows-rotate"></i> <strong id="shift-live-vueltas">0</strong> ${workMode==='linea'?'Vueltas':'Carreras'}</span>
+                        <span class="line-round"><i class="fa-solid fa-arrows-rotate"></i> <strong id="shift-live-vueltas">0</strong> ${workMode==='linea'?'Rondas':'Carreras'}</span>
+                        ${workMode==='linea'?'<span class="line-round"><strong id="shift-live-equivalent">0</strong> Vueltas</span>':''}
                     </div>
                     <div class="shift-actions">
                         <button class="btn-shift-end" onclick="finishShift()">
@@ -1599,6 +1939,7 @@
                 if (el) el.innerText = clockText(Date.now() - activeShift.startTimestamp);
             }
             updateRideClock();
+            renderGpsPanel();
             const day=toDateKey(new Date()); if(window.lastStatsDay!==day){window.lastStatsDay=day;updateShiftUI();if(el('view-stats').classList.contains('active')){calculateStats();renderChart();}}
         }, 1000);
     }
@@ -1617,9 +1958,10 @@
             startTimestamp: now.getTime(),
             legs: []
         };
+        beginGps('shift',activeShift.id,activeShift.mode,activeShift.startTimestamp);
         saveAll();
         renderShiftUI();
-        updateShiftUI();
+        updateShiftUI();renderGpsPanel();
         showToast("🚀 ¡Jornada de trabajo iniciada!");
     }
 
@@ -1644,6 +1986,7 @@
         if (confirm("¿Descartar la jornada en curso? El marcador volverá a 0.")) {
             const id=activeShift.id;
             for (const record of [...masterHistory,...currentShift]) if(String(record.shift_id)===String(id)) record.shift_id=null;
+            stopGpsTarget('shift');
             activeShift = null;
             saveAll();
             renderShiftUI();
@@ -1671,7 +2014,7 @@
 
         const summaryText = `🏁 FINALIZAR JORNADA\n\n` +
             `⏱️ Duración: ${formatDuration(durationMs)} (${activeShift.startTime} - ${endTimeStr})\n` +
-            (workMode==='linea' ? `🔄 Vueltas completas: ${vueltasData.fullVueltas} (${vueltasData.totalLegs} tramos)\n` : `Carreras: ${getActiveShiftTransactions().filter(isRideIncome).length}\n`) +
+            (workMode==='linea' ? `🔄 Rondas: ${vueltasData.totalLegs} · Vueltas: ${vueltasData.equivalentVueltas}\n` : `Carreras: ${getActiveShiftTransactions().filter(isRideIncome).length}\n`) +
             `💵 Ingresos: S/ ${inc.toFixed(2)}\n` +
             `⛽ Gastos: S/ ${exp.toFixed(2)}\n` +
             `💰 Ganancia Neta: S/ ${(inc - exp).toFixed(2)}\n\n` +
@@ -1692,11 +2035,14 @@
             expense: exp,
             net: inc - exp,
             vueltas: vueltasData.fullVueltas,
+            vueltasEquiv:vueltasData.equivalentVueltas,
             tramos: vueltasData.totalLegs,
             legs: currentLegs.map(l => ({ name: l.name || l.ruta || '', time: l.time || '' }))
         };
 
         shiftsHistory.unshift(shiftEntry);
+        // La medición es un registro Info editable, no un gasto ni ingreso adicional.
+        saveGpsMeasurement('shift','GPS de jornada · '+MODES[workMode].name,shiftEntry.id);
         activeShift = null;
         saveAll();
         renderShiftUI();
@@ -1786,8 +2132,11 @@
         document.getElementById('turn-total').style.color = totals.net >= 0 ? 'var(--text-main)' : 'var(--red)';
 
         const liveVueltas = document.getElementById('shift-live-vueltas');
-        if (liveVueltas) liveVueltas.innerText = workMode==='linea'?calculateVueltasFromLegsList(getActiveShiftLegs()).fullVueltas:getActiveShiftTransactions().filter(isRideIncome).length;
+        if (liveVueltas) liveVueltas.innerText = workMode==='linea'?getActiveShiftLegs().length:getActiveShiftTransactions().filter(isRideIncome).length;
+        const equivalent=el('shift-live-equivalent');if(equivalent)equivalent.innerText=calculateVueltasFromLegsList(getActiveShiftLegs()).equivalentVueltas;
+        renderLineControls();
         renderRidePanel();
+        renderGpsPanel();
     }
 
     function isWithinLast7Days(dateKey) {
@@ -1892,64 +2241,46 @@
         return dateObj.toLocaleDateString('es-PE', { month: 'long', year: 'numeric' });
     }
 
+    function financeMoney(value){return 'S/ '+money(value).toFixed(2);}
+    function financeClass(value){return value<0?'stat-negative':'stat-positive';}
     function openMonthlyModal() {
-        const list = document.getElementById('monthly-breakdown-list');
-        if (!list) return;
-
-        const monthsData = {};
-        statsRecords().forEach(t => {
-            const parsed = parseRecordDate(t);
-            const mKey = getMonthKey(parsed.dateKey);
-            if (!monthsData[mKey]) {
-                monthsData[mKey] = { inc: 0, exp: 0, count: 0 };
-            }
-            if (t.tipo === 'Ingreso') monthsData[mKey].inc += parseFloat(t.monto || 0);
-            if (isOperatingExpense(t)) monthsData[mKey].exp += parseFloat(t.monto || 0);
-            monthsData[mKey].count++;
-        });
-
-        const sortedKeys = Object.keys(monthsData).sort().reverse();
-
-        if (sortedKeys.length === 0) {
-            list.innerHTML = `<div class="empty-note">No hay registros mensuales aún.</div>`;
-        } else {
-            list.innerHTML = sortedKeys.map(key => {
-                const data = monthsData[key];
-                const net = data.inc - data.exp;
-                const mName = getMonthName(key);
-                return `
-                    <div style="background:#24242c; border:1px solid rgba(255,255,255,0.06); border-radius:14px; padding:12px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <strong style="text-transform:capitalize; font-size:14px; color:var(--text-main); font-family:var(--font-title);">${mName}</strong>
-                            <span style="font-family:var(--font-title); font-weight:800; font-size:14px; color:${net >= 0 ? 'var(--green)' : 'var(--red)'};">
-                                Net: S/ ${net.toFixed(2)}
-                            </span>
-                        </div>
-                        <div style="display:grid; grid-template-columns: repeat(3, 1fr); text-align:center; font-size:11px;">
-                            <div>
-                                <span style="color:var(--text-muted); display:block;">Ingresos</span>
-                                <strong style="color:var(--green);">S/ ${data.inc.toFixed(2)}</strong>
-                            </div>
-                            <div>
-                                <span style="color:var(--text-muted); display:block;">Gastos</span>
-                                <strong style="color:var(--red);">S/ ${data.exp.toFixed(2)}</strong>
-                            </div>
-                            <div>
-                                <span style="color:var(--text-muted); display:block;">Movimientos</span>
-                                <strong style="color:var(--text-main);">${data.count}</strong>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        const list=el('monthly-breakdown-list');
+        const months=new Map(), years=new Map();
+        for(const t of statsRecords()){
+            if(t.tipo!=='Ingreso'&&!isOperatingExpense(t))continue;
+            const key=getMonthKey(parseRecordDate(t).dateKey);
+            if(!/^\d{4}-\d{2}$/.test(key))continue;
+            const m=months.get(key)||{inc:0,exp:0,count:0};
+            const value=Number(t.monto)||0;
+            if(t.tipo==='Ingreso')m.inc+=value;else m.exp+=value;
+            m.count++;months.set(key,m);
         }
-
-        document.getElementById('monthly-modal').classList.add('show');
+        for(const [key,m] of [...months].sort((a,b)=>b[0].localeCompare(a[0]))){
+            const year=key.slice(0,4), y=years.get(year)||{inc:0,exp:0,count:0,months:[]};
+            y.inc+=m.inc;y.exp+=m.exp;y.count+=m.count;y.months.push([key,m]);years.set(year,y);
+        }
+        el('monthly-scope').textContent=MODES[statsMode].name+' · Ingresos, gastos y saldo por año';
+        const values=(inc,exp)=>'<div class="finance-values"><div><span>Ingresos</span><strong class="stat-positive">'+financeMoney(inc)+'</strong></div><div><span>Gastos</span><strong class="stat-negative">'+financeMoney(exp)+'</strong></div></div>';
+        list.innerHTML=years.size?[...years].map(([year,y],i)=>{
+            const net=y.inc-y.exp;
+            const rows=y.months.map(([key,m])=>{
+                const mn=m.inc-m.exp, total=Math.max(0,m.inc)+Math.max(0,m.exp);
+                const percent=total>0?100*Math.max(0,m.inc)/total:0;
+                const monthName=new Date(Number(key.slice(0,4)),Number(key.slice(5))-1,1).toLocaleDateString('es-PE',{month:'long'});
+                return '<article class="finance-month"><div class="finance-month-head"><div><strong>'+escapeHtml(monthName)+'</strong><small>'+m.count+' movimiento'+(m.count===1?'':'s')+'</small></div><div class="year-net"><span>Saldo</span><strong class="'+financeClass(mn)+'">'+financeMoney(mn)+'</strong></div></div>'+values(m.inc,m.exp)+(total>0?'<div class="finance-track" aria-hidden="true"><i style="width:'+percent+'%;background:#72efb6"></i><i style="width:'+(100-percent)+'%;background:#ff8279"></i></div>':'')+'</article>';
+            }).join('');
+            return '<details class="year-card" '+(i===0?'open':'')+'><summary><div><div class="year-name">'+year+'</div><small class="year-caption">'+y.months.length+' '+(y.months.length===1?'mes':'meses')+' con movimientos</small></div><div class="year-net"><span>Saldo anual</span><strong class="'+financeClass(net)+'">'+financeMoney(net)+'</strong></div><i class="fa-solid fa-chevron-down year-chevron" aria-hidden="true"></i></summary><div class="year-body">'+values(y.inc,y.exp)+rows+'</div></details>';
+        }).join(''):'<div class="empty-note">Todavía no hay ingresos o gastos registrados.</div>';
+        el('monthly-modal').classList.add('show');
+        list.scrollTop=0;
+        el('monthly-modal').querySelector('.finance-close').focus();
     }
-
     function closeMonthlyModal() {
-        document.getElementById('monthly-modal').classList.remove('show');
+        el('monthly-modal').classList.remove('show');
+        const trigger=statsMode==='linea'?el('period-income-card').querySelector('.line-month-detail'):el('month-summary-card').querySelector('.finance-detail-btn');
+        if(trigger)trigger.focus();
     }
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('monthly-modal').classList.contains('show'))closeMonthlyModal();});
 
     function getRecordLabels(record) {
         return [record.categoria, record.ruta].map(value => String(value ?? '').trim().toLowerCase());
@@ -2133,6 +2464,7 @@
     }
 
     function renderChart() {
+        if(statsMode==='general'){if(myChartInstance){myChartInstance.destroy();myChartInstance=null;}return;}
         let daysMap = {};
         for(let i = 6; i >= 0; i--) {
             let d = new Date();
@@ -2198,7 +2530,7 @@
 
         const vueltasData = calculateVueltasFromLegsList(tempEditingShiftLegs);
         if (countLabel) countLabel.innerText = `${tempEditingShiftLegs.length} tramos`;
-        if (vueltasInput) vueltasInput.value = vueltasData.fullVueltas;
+        if (vueltasInput) vueltasInput.value = vueltasData.equivalentVueltas;
 
         if (tempEditingShiftLegs.length === 0) {
             container.innerHTML = `<div style="text-align:center; color:var(--text-muted); font-size:11px; padding:6px;">No hay rutas en este turno</div>`;
@@ -2268,6 +2600,7 @@
         s.net = income - expense;
         s.legs = tempEditingShiftLegs;
         s.vueltas = vueltasData.fullVueltas;
+        s.vueltasEquiv=vueltasData.equivalentVueltas;
         s.tramos = tempEditingShiftLegs.length;
 
         const [h1, m1] = startTime.split(':').map(Number);
@@ -2422,7 +2755,7 @@
             const { from, to, label } = getRoutePresentation(ruta.name);
             return `
                 <div class="route-card-wrap">
-                    <button class="btn-route route-tint" data-from="${from}" data-to="${to}" onclick="handleRouteClick(${index})">
+                    <button class="btn-route route-tint" data-from="${from}" data-to="${to}" aria-pressed="${selectedLineRoute===index}" onclick="handleRouteClick(${index})">
                         ${label}
                         <span class="route-metrics"><i class="fa-solid fa-road" aria-hidden="true"></i> ${escapeHtml(ruta.km)} km · ${escapeHtml(ruta.min)} min</span>
                     </button>
@@ -2439,22 +2772,24 @@
     function moveRoute(index, direction) {
         const newIndex = index + direction;
         if(newIndex < 0 || newIndex >= customRoutes.length) return;
+        selectedLineRoute=-1;
         const [route] = customRoutes.splice(index, 1);
         customRoutes.splice(newIndex, 0, route);
-        renderRoutes();
+        renderRoutes();renderLineControls();
         saveAll();
     }
 
     function deleteRoute(index) {
         if(confirm(`¿Borrar "${customRoutes[index].name}"?`)) {
-            customRoutes.splice(index, 1);
-            renderRoutes();
+            selectedLineRoute=-1;customRoutes.splice(index, 1);
+            renderRoutes();renderLineControls();
             saveAll();
         }
     }
 
     function toggleEditRoutes() {
         isEditRoutes = !isEditRoutes;
+        if(isEditRoutes){selectedLineRoute=-1;renderRoutes();}
         const container = document.getElementById('route-selector');
         if (isEditRoutes) {
             container.classList.add('editing');
@@ -2464,13 +2799,14 @@
             container.classList.remove('editing');
             document.getElementById('btn-edit-routes').innerHTML = "<i class='fa-solid fa-gear'></i> Editar";
             document.getElementById('btn-add-route').hidden = true;
-            saveAll();
+            renderRoutes();saveAll();
         }
+        renderLineControls();
     }
 
     function handleRouteClick(index) {
-        if (isEditRoutes) return;
-        startVuelta(index);
+        if (isEditRoutes || isVueltaActive || !customRoutes[index]) return;
+        selectedLineRoute=selectedLineRoute===index?-1:index;renderRoutes();renderLineControls();
     }
 
     function addNewRoute() {
@@ -2493,8 +2829,8 @@
                     </div>
                 </div>`;
         });
-        container.innerHTML += `<button class="btn btn-income" style="background: #2c2c35; color: white; border: none;" onclick="manualIncome()">Otro <i class="fa-solid fa-plus" style="margin-left:5px; font-size:12px"></i></button>`;
-        container.innerHTML += `<button class="btn btn-income" id="btn-add-new" style="display:none; background: var(--blue); color:white; border:none;" onclick="addNewAmount()"><i class="fa-solid fa-plus"></i></button>`;
+        container.innerHTML += `<button class="btn btn-income" id="btn-add-new" style="display:${isEditMode?'flex':'none'}; background: var(--blue); color:white; border:none;" onclick="addNewAmount()" aria-label="Agregar monto frecuente"><i class="fa-solid fa-plus"></i></button>`;
+        el('btn-other-amount').disabled=isEditMode;
     }
 
     function moveQuickAmount(index, direction) {
@@ -2521,6 +2857,7 @@
 
     function toggleEditMode() {
         isEditMode = !isEditMode;
+        el('btn-other-amount').disabled=isEditMode;
         const container = document.getElementById('buttons-container');
         if (isEditMode) {
             container.classList.add('editing');
@@ -2556,16 +2893,18 @@
         let dateKey = toDateKey(now);
         let timeKey = toTimeKey(now);
         
+        const recordMode=metadata.mode||workMode;
+        const routeTransaction=type==='Ingreso'&&recordMode==='linea'&&workMode==='linea'&&isVueltaActive&&!metadata.gpsMeasurement;
         let rutaNombre = '';
         if (type === 'Gasto') {
             rutaNombre = extraInfo || category || 'Gasto';
         } else {
-            rutaNombre = workMode==='linea' && isVueltaActive ? customRoutes[currentRutaIdx].name : (extraInfo || 'Libre');
+            rutaNombre = routeTransaction ? getLineRoute().name : (extraInfo || 'Libre');
         }
 
         const record = {
             id: newRecordId(),
-            mode: workMode,
+            mode: recordMode,
             fecha: formatFecha(dateKey, timeKey),
             dateKey,
             timeKey,
@@ -2573,14 +2912,14 @@
             categoria: category,
             monto: numAmount,
             ruta: rutaNombre,
-            vuelta_id: (type === 'Ingreso' && workMode==='linea' && isVueltaActive) ? currentVueltaId : '-',
-            shift_id: activeShift && activeShift.mode===workMode ? activeShift.id : null,
-            km: (type === 'Ingreso' && workMode==='linea' && isVueltaActive && customRoutes[currentRutaIdx]) ? customRoutes[currentRutaIdx].km : 0,
+            vuelta_id: routeTransaction ? currentVueltaId : '-',
+            shift_id: activeShift && activeShift.mode===recordMode ? activeShift.id : null,
+            km: (routeTransaction && customRoutes[currentRutaIdx]) ? customRoutes[currentRutaIdx].km : 0,
             ...metadata
         };
         if(type==='Gasto')makeExpenseGeneral(record);
 
-        if (type === 'Ingreso' && workMode==='linea' && isVueltaActive) currentVueltaIncome += numAmount;
+        if (routeTransaction) currentVueltaIncome += numAmount;
 
         currentShift.push(record);
         masterHistory.push(record);
@@ -2601,7 +2940,8 @@
         const input = document.getElementById('other-income-input');
         input.value = '';
         modal.dataset.category = category;
-        document.querySelector('#other-income-title span').textContent = category === 'Taxi' ? 'Cobro de Taxi' : 'Cobro de Pasaje / Otro';
+        modal.dataset.mode=workMode;
+        document.querySelector('#other-income-title span').textContent = category === 'Taxi' ? 'Cobro de Taxi' : category==='Carrera'?'Monto de carrera':'Cobro de Pasaje / Otro';
         modal.classList.add('show');
         setTimeout(() => {
             input.focus();
@@ -2618,7 +2958,7 @@
         const val = input.value;
         if (val && !isNaN(val.replace(',', '.')) && parseFloat(val.replace(',', '.')) > 0) {
             const category = document.getElementById('other-income-modal').dataset.category || 'Pasaje';
-            addTransaction('Ingreso', category, val, category === 'Taxi' ? category : '', category==='Taxi'&&workMode==='taxi'?{ride:true,grossAmount:money(val),commission:0,commissionRate:0}:{});
+            addTransaction('Ingreso', category, val, category === 'Taxi' ? category : '', category==='Taxi'&&workMode==='taxi'?{ride:true,grossAmount:money(val),commission:0,commissionRate:0,km:null}:{});
             closeOtherIncomeModal();
         } else {
             alert("Por favor ingresa un monto válido.");
@@ -2692,48 +3032,60 @@
         closeExpenseModal();
     }
 
-    function startVuelta(rutaIndex) {
-        if (workMode!=='linea' || activeRide || (activeShift && activeShift.mode!=='linea')) return alert('Finaliza la operación de la otra modalidad.');
-        if (isVueltaActive || !customRoutes[rutaIndex]) return;
-        isVueltaActive = true;
-        currentRutaIdx = rutaIndex;
-        currentVueltaIncome = 0;
-        let rutaObj = customRoutes[rutaIndex];
-        currentVueltaId = "V-" + Date.now() + "-" + Math.floor(Math.random()*10000);
-        document.getElementById('route-selector').style.display = 'none';
-        document.getElementById('btn-edit-routes').hidden = true;
-        const activeRoute = document.getElementById('active-vuelta');
-        const { from, to, label } = getRoutePresentation(rutaObj.name);
-        activeRoute.dataset.from = from;
-        activeRoute.dataset.to = to;
-        activeRoute.classList.add('active');
-        document.getElementById('ui-vuelta-name').innerHTML = label;
-        document.getElementById('ui-vuelta-info').innerText = `${rutaObj.km} km · ${rutaObj.min} min`;
-        saveAll();
-        updateShiftUI();
+    function getLineRoute(index=currentRutaIdx){
+        return customRoutes[index]||{name:'Carrera Línea N°1',km:null,min:null};
     }
-
-    /* MEJORA 1: Finalizar Vuelta sin generar módulo extra de kilometraje */
-    function endVuelta() {
-        if(!isVueltaActive || workMode!=='linea') return;
-        let rutaObj = customRoutes[currentRutaIdx];
-
-        if (activeShift) {
-            if (!activeShift.legs) activeShift.legs = [];
-            activeShift.legs.push({ name: rutaObj.name, time: toTimeKey(new Date()) });
-            saveAll();
+    function clearLineRouteSelection(){if(isVueltaActive)return;selectedLineRoute=-1;renderRoutes();renderLineControls();}
+    function renderLineControls(){
+        const busy=isVueltaActive;
+        const ready=workMode==='linea'&&activeShift?.mode==='linea'&&!activeRide&&!isEditRoutes&&!busy;
+        el('btn-line-start').disabled=!ready;
+        el('line-start-area').hidden=busy;
+        el('line-tramo-heading').hidden=busy;
+        el('line-clear-route').hidden=selectedLineRoute<0;
+        el('line-start-hint').textContent=selectedLineRoute>=0?'Tramo: '+getLineRoute(selectedLineRoute).name:ready?'Puedes iniciar sin elegir tramo.':'Inicia tu jornada para registrar carreras.';
+        el('route-selector').style.display=busy?'none':'grid';
+        el('btn-edit-routes').hidden=busy;
+    }
+    function renderActiveLineRoute(){
+        const activeRoute=el('active-vuelta');
+        activeRoute.classList.toggle('active',isVueltaActive);
+        if(isVueltaActive){
+            const ruta=getLineRoute(), {from,to,label}=getRoutePresentation(ruta.name);
+            activeRoute.dataset.from=from;activeRoute.dataset.to=to;
+            el('ui-vuelta-name').innerHTML=label;
+            el('ui-vuelta-info').textContent=currentRutaIdx>=0&&ruta.km!=null?'Tramo programado: '+ruta.km+' km · '+ruta.min+' min':'Carrera en curso';
         }
-
-        alert(`🏁 Vuelta terminada.\nTrayecto: ${rutaObj.name}\nTotal recaudado: S/ ${currentVueltaIncome.toFixed(2)}`);
-        isVueltaActive = false;
-        currentRutaIdx = -1;
-        currentVueltaId = "";
-        currentVueltaIncome = 0;
-        document.getElementById('route-selector').style.display = 'grid';
-        document.getElementById('btn-edit-routes').hidden = false;
-        document.getElementById('active-vuelta').classList.remove('active');
-        saveAll();
-        updateShiftUI();
+        renderLineControls();
+    }
+    function startVuelta(rutaIndex=-1) {
+        if (workMode!=='linea' || activeRide || (activeShift && activeShift.mode!=='linea')) return alert('Finaliza la operación de la otra modalidad.');
+        if (!activeShift||activeShift.mode!=='linea')return alert('Inicia tu jornada laboral primero.');
+        if(isVueltaActive||isEditRoutes)return;
+        isVueltaActive=true;
+        currentRutaIdx=Number.isInteger(rutaIndex)&&customRoutes[rutaIndex]?rutaIndex:-1;
+        currentVueltaIncome=0;
+        currentVueltaId="V-"+Date.now()+"-"+Math.floor(Math.random()*10000);
+        currentRouteStart=Date.now();
+        beginGps('route',currentVueltaId,'linea',currentRouteStart);
+        renderActiveLineRoute();saveAll();updateShiftUI();
+    }
+    function endVuelta() {
+        if(!isVueltaActive||workMode!=='linea')return;
+        const ruta=getLineRoute(),routeId=currentVueltaId,start=currentRouteStart,income=currentVueltaIncome,end=Date.now();
+        if(income<=0&&!confirm('¿Finalizar esta carrera sin ingresos?'))return;
+        if(activeShift&&activeShift.mode==='linea'){
+            if(!activeShift.legs)activeShift.legs=[];
+            activeShift.legs.push({name:ruta.name,time:toTimeKey(new Date())});
+        }
+        isVueltaActive=false;currentRouteStart=null;currentRutaIdx=-1;selectedLineRoute=-1;currentVueltaId='';currentVueltaIncome=0;
+        renderActiveLineRoute();renderRoutes();
+        if(gpsSession.route)saveGpsMeasurement('route','GPS carrera · '+ruta.name,routeId);
+        else if(start!=null){
+            addTransaction('Info','Medición GPS',0,'Carrera · '+ruta.name,{mode:'linea',ruta:'Carrera · '+ruta.name,vuelta_id:'-',shift_id:null,gpsMeasurement:true,gpsKind:'route',gpsRef:routeId,km:null,kmSource:null,gpsPartial:true,startTimestamp:start,endTimestamp:end,durationMs:Math.max(0,end-start)});
+        }
+        saveAll();updateShiftUI();
+        showToast('Carrera finalizada · S/ '+income.toFixed(2));
     }
 
     function saveDashboardData() {
@@ -2829,7 +3181,7 @@
             const netText = hasData ? `S/ ${Math.abs(totals.net).toFixed(0)}` : '';
             const fuels = Object.keys(FUEL_TYPES).filter(type => totals.fuelTypes.has(type));
             const fuelIcons = fuels.length
-                ? `<span class="day-fuel-icons" role="img" aria-label="${fuels.map(type => FUEL_TYPES[type].label).join(', ')}">${fuels.map(getFuelIcon).join('')}</span>`
+                ? `<span class="day-fuel-icons" role="img" aria-label="${fuels.map(type => type==='glp'?'GLP':FUEL_TYPES[type].label).join(', ')}">${fuels.map(getFuelIcon).join('')}</span>`
                 : '';
             cells.push(`
                 <button class="day-cell ${hasData ? 'has-data' : ''} ${tone} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}" aria-pressed="${isSelected}" onclick="selectDiaryDate('${dateKey}')">
@@ -2841,8 +3193,13 @@
         grid.innerHTML = cells.join('');
     }
 
+    function diaryDisplayLabel(value){
+        const label=String(value??'');
+        return getFuelType([label.trim().toLowerCase()])==='glp'?'GLP':label;
+    }
     function getDiaryIcon(record) {
         const labels = getRecordLabels(record);
+        if (record.gpsMeasurement) return '<i class="fa-solid fa-location-crosshairs" style="color:#7ad1f5"></i>';
         if (record.tipo === 'Ingreso' && record.mode==='lineap') return '<i class="fa-solid fa-car-side" style="color:#FF79D1" aria-hidden="true"></i>';
         if (record.tipo === 'Ingreso' && labels[0] === 'taxi') {
             return '<i class="fa-sharp-duotone fa-solid fa-taxi" style="color:var(--yellow)" aria-hidden="true"></i>';
@@ -2911,7 +3268,8 @@
             const detailId = `detail-${String(vueltaId).replace(/[^a-zA-Z0-9]/g, '')}`;
             const cobros = items.filter(x => x.tipo === 'Ingreso');
             const taxiCount = cobros.filter(x => x.categoria === 'Taxi').length;
-            const passengerCount = cobros.length - taxiCount;
+            const careerCount=cobros.filter(x=>x.categoria==='Carrera').length;
+            const passengerCount = cobros.length - taxiCount - careerCount;
             const detailItems = items.filter(x => !(x.tipo === 'Info' && x.categoria === 'RutaKM'));
             let detailHtml = '';
             detailItems.slice().sort((a,b) => getRecordTimestamp(a) - getRecordTimestamp(b)).forEach(item => {
@@ -2919,7 +3277,7 @@
                 const detailAmount = item.tipo === 'Info'
                     ? `${item.monto}`
                     : `${item.tipo === 'Ingreso' ? '+' : '-'} S/ ${parseFloat(item.monto || 0).toFixed(2)}`;
-                detailHtml += `<div class="detail-row"><span>${getDiaryIcon(item)}${p.timeKey} · ${escapeHtml(item.tipo)} · ${escapeHtml(item.categoria)}</span><strong>${escapeHtml(detailAmount)}</strong></div>`;
+                detailHtml += `<div class="detail-row"><span>${getDiaryIcon(item)}${p.timeKey} · ${escapeHtml(item.tipo)} · ${escapeHtml(diaryDisplayLabel(item.categoria))}</span><strong>${escapeHtml(detailAmount)}</strong></div>`;
             });
             if(detailItems.length === 0) detailHtml = `<div class="empty-note" style="padding:8px;">Sin pasajes registrados en esta ruta</div>`;
             cards.push({
@@ -2931,7 +3289,7 @@
                             <div class="record-title">${modeTag(first.mode)} <i class="fa-solid fa-route" aria-hidden="true"></i> ${label}</div>
                             <div class="record-meta">
                                 <i class="fa-regular fa-clock"></i> ${startTime} - ${endTime} · <i class="fa-regular fa-calendar"></i> ${displayDate(selectedDateKey)}<br>
-                                ${passengerCount} pasaje${passengerCount === 1 ? '' : 's'}${taxiCount ? ` · ${taxiCount} taxi${taxiCount === 1 ? '' : 's'}` : ''}${gastos > 0 ? ` · Gastos S/ ${gastos.toFixed(2)}` : ''}${kmDist ? `<br><span class="route-km-bold"><i class="fa-solid fa-road"></i> Trayecto: ${escapeHtml(kmDist)} km</span>` : ''}
+                                ${passengerCount?passengerCount+' pasaje'+(passengerCount===1?'':'s'):''}${careerCount?(passengerCount?' · ':'')+careerCount+' cobro'+(careerCount===1?'':'s'):''}${taxiCount ? ` · ${taxiCount} taxi${taxiCount === 1 ? '' : 's'}` : ''}${gastos > 0 ? ` · Gastos S/ ${gastos.toFixed(2)}` : ''}${kmDist ? `<br><span class="route-km-bold"><i class="fa-solid fa-road"></i> Estimado: ${escapeHtml(kmDist)} km</span>` : ''}
                             </div>
                         </div>
                         <div class="route-total-pill">S/ ${ingresos.toFixed(2)}</div>
@@ -2950,7 +3308,7 @@
             const parsed = parseRecordDate(t);
             const amountClass = t.tipo === 'Ingreso' ? 'inc' : (t.tipo === 'Gasto' ? 'exp' : 'info');
             const prefix = t.tipo === 'Ingreso' ? '+' : (t.tipo === 'Gasto' ? '-' : '');
-            const amountText = t.tipo === 'Info' ? `${t.monto}${t.categoria === 'RutaKM' ? ' km' : ''}` : `${prefix} S/ ${parseFloat(t.monto || 0).toFixed(2)}`;
+            const amountText = t.gpsMeasurement ? (t.km==null?'— km':Number(t.km).toFixed(2)+' km') : t.tipo === 'Info' ? `${t.monto}${t.categoria === 'RutaKM' ? ' km' : ''}` : `${prefix} S/ ${parseFloat(t.monto || 0).toFixed(2)}`;
             
             const iconHeader = getDiaryIcon(t) || (t.tipo === 'Ingreso'
                 ? '<i class="fa-solid fa-money-bill-wave" style="color:var(--green)" aria-hidden="true"></i>'
@@ -2962,10 +3320,10 @@
                 <div class="record-card">
                     <div class="record-main">
                         <div>
-                            <div class="record-title">${modeTag(t.mode)} ${iconHeader} ${escapeHtml(t.ruta || t.categoria || 'Registro')}</div>
+                            <div class="record-title">${modeTag(t.mode)} ${iconHeader} ${escapeHtml(diaryDisplayLabel(t.ruta || t.categoria || 'Registro'))}</div>
                             <div class="record-meta">
                                 <i class="fa-regular fa-clock"></i> ${parsed.timeKey} · <i class="fa-regular fa-calendar"></i> ${displayDate(parsed.dateKey)}<br>
-                                ${escapeHtml(t.tipo)} · ${escapeHtml(t.categoria || 'General')}${rideRecordDetails(t)}
+                                ${escapeHtml(t.tipo)} · ${escapeHtml(diaryDisplayLabel(t.categoria || 'General'))}${rideRecordDetails(t)}
                             </div>
                         </div>
                         <div class="record-amount ${amountClass}">${escapeHtml(amountText)}</div>
@@ -3152,16 +3510,25 @@
         document.getElementById('edit-monto').value = record.monto || 0;
         document.getElementById('edit-categoria').value = record.categoria || '';
 
-        const ride=isRideIncome(record);
-        document.getElementById('ride-edit-fields').hidden=!(ride&&record.mode==='indrive');
-        document.getElementById('edit-tipo').disabled=ride;
-        document.getElementById('edit-category-field').hidden=ride;
-        document.getElementById('edit-monto').previousElementSibling.textContent=ride&&record.mode==='indrive'?'Pago bruto (S/)':'Monto';
-        if(ride&&record.mode==='indrive'){
-            document.getElementById('edit-monto').value=record.grossAmount??record.monto;
-            document.getElementById('edit-km-pickup').value=record.kmPickup??'';
-            document.getElementById('edit-km-trip').value=record.kmTrip??'';
-            updateEditRidePreview();
+        const ride=isRideIncome(record), gps=record.gpsMeasurement===true, indrive=ride&&record.mode==='indrive';
+        el('ride-edit-fields').hidden=!(ride||gps);
+        el('edit-tipo').disabled=ride||gps;
+        el('edit-category-field').hidden=ride||gps;
+        el('edit-amount-field').hidden=gps;
+        el('edit-pay-choice').hidden=!indrive;
+        el('edit-km-breakdown').hidden=!indrive;
+        el('edit-ride-preview').hidden=!indrive;
+        el('edit-monto').previousElementSibling.textContent=indrive?'Monto bruto (S/)':'Monto';
+        if(ride||gps){
+            const inputType=indrive?recordPaymentType(record):'gross';
+            setPayType('edit',inputType);
+            el('edit-monto').value=indrive?(inputType==='net'?record.monto:record.grossAmount??record.monto):record.monto;
+            el('edit-duration').value=record.durationMs==null?'':clockText(record.durationMs);
+            el('edit-km').value=record.km==null?'':record.km;
+            el('edit-km-pickup').value=record.kmPickup??'';
+            el('edit-km-trip').value=record.kmTrip??'';
+            el('edit-km-breakdown').open=record.kmPickup!=null||record.kmTrip!=null;
+            if(indrive)updateEditRidePreview();
         }
         const titleLabel = document.getElementById('edit-title-label');
         if (titleLabel) {
@@ -3184,12 +3551,25 @@
         const newAmount = parseFloat(document.getElementById('edit-monto').value || 0);
         if (!newDate || !Number.isFinite(newAmount) || newAmount<0) return alert('Revisa la fecha y el monto.');
         let ridePatch={};
-        if(isRideIncome(record) && record.mode==='indrive'){
-            if(newAmount<=0) return alert('Ingresa un pago mayor a cero.');
-            const kp=optionalKm('edit-km-pickup'), kt=optionalKm('edit-km-trip');
-            if(kp===false||kt===false) return alert('Los kilómetros deben ser números no negativos.');
-            const p=payment(newAmount,'indrive');
-            ridePatch={grossAmount:p.gross,commission:p.commission,commissionRate:0.0999,monto:p.net,kmPickup:kp,kmTrip:kt,km:kp===null&&kt===null?null:money((kp||0)+(kt||0))};
+        const ride=isRideIncome(record), gps=record.gpsMeasurement===true, indrive=ride&&record.mode==='indrive';
+        if(ride||gps){
+            const duration=parseDurationInput(el('edit-duration').value);
+            const kms=readKilometers('edit',indrive);
+            if(duration===false||kms===false)return alert('Revisa la duración y los kilómetros: deben ser datos válidos y no negativos.');
+            if(ride&&money(newAmount)<=0)return alert('Ingresa un pago mayor a cero.');
+            const dateChanged=newDate!==parseRecordDate(record).dateKey||newTime!==parseRecordDate(record).timeKey;
+            const timingChanged=duration!==record.durationMs||dateChanged;
+            const end=timingChanged?new Date(newDate+'T'+newTime+':00').getTime():record.endTimestamp;
+            if(timingChanged&&!Number.isFinite(end))return alert('Fecha u hora inválida.');
+            const kmChanged=kms.km!==(record.km??null)||kms.kmPickup!==(record.kmPickup??null)||kms.kmTrip!==(record.kmTrip??null);
+            ridePatch={...kms,durationMs:duration};
+            if(timingChanged){ridePatch.endTimestamp=end;ridePatch.startTimestamp=duration==null?null:end-duration;}
+            if(kmChanged){ridePatch.kmSource=kms.km==null?null:'manual';ridePatch.gpsPartial=false;}
+            if(indrive){
+                const p=payment(newAmount,'indrive',getPayType('edit'));
+                Object.assign(ridePatch,paymentFields(p));
+            }else if(ride){Object.assign(ridePatch,paymentFields(payment(newAmount,record.mode)));}
+            if(gps)ridePatch.monto=0;
         }
         const oldShiftId = record.shift_id;
         const newTipo = document.getElementById('edit-tipo').value;
@@ -3265,13 +3645,13 @@
             routes: customRoutes,
             activeShift: activeShift,
             shiftsHistory: shiftsHistory,
-            version:'3.9', workMode, activeRide, activeVuelta:isVueltaActive?{index:currentRutaIdx,id:currentVueltaId}:null,
+            version:'4.0', workMode, activeRide, gpsSession, autoGps, activeVuelta:isVueltaActive?{index:currentRutaIdx,id:currentVueltaId,startTimestamp:currentRouteStart}:null,
             exportedAt:new Date().toISOString()
         };
         let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObj));
         let downloadAnchorNode = document.createElement('a');
         downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", `TaxiTracker_v3.9_Respaldo.json`);
+        downloadAnchorNode.setAttribute("download", `TaxiTracker_V4_Respaldo.json`);
         document.body.appendChild(downloadAnchorNode);
         downloadAnchorNode.click();
         downloadAnchorNode.remove();
@@ -3288,8 +3668,9 @@
                 
                 if(!Array.isArray(importedData) && (!importedData || !['history','masterHistory','taxiHistory','records','data'].some(k=>Array.isArray(importedData[k])))) throw new Error('Formato no reconocido');
                 if(!confirm('¿Restaurar este respaldo? Los datos locales serán reemplazados.')) {event.target.value='';return;}
+                clearGpsWatch();gpsSession={};gpsMessage='';
                 activeRide=null; storedVuelta=null; activeShift=null; shiftsHistory=[]; currentShift=[];
-                isVueltaActive=false;currentRutaIdx=-1;currentVueltaId='';currentVueltaIncome=0;
+                isVueltaActive=false;currentRutaIdx=-1;currentVueltaId='';currentVueltaIncome=0;currentRouteStart=null;
                 if (Array.isArray(importedData)) {
                     masterHistory = importedData;
                 } else if (typeof importedData === 'object' && importedData !== null) {
@@ -3314,6 +3695,8 @@
                     if (MODE_KEYS.includes(importedData.workMode)) workMode=importedData.workMode;
                     if (importedData.activeRide && MODE_KEYS.includes(importedData.activeRide.mode)) activeRide=importedData.activeRide;
                     storedVuelta=importedData.activeVuelta||null;
+                    gpsSession=readGpsSession(importedData.gpsSession);
+                    autoGps=true;
                     if (Array.isArray(importedData.currentShift)) currentShift = importedData.currentShift;
                     else if (Array.isArray(importedData.taxiCurrentShift)) currentShift = importedData.taxiCurrentShift;
                 } else {
@@ -3322,6 +3705,7 @@
 
                 normalizeStoredRecords();
                 restoreVuelta();
+                reconcileGpsSession();
                 saveAll();
 
                 renderButtons();
@@ -3396,11 +3780,21 @@
     /* V3.6: lógica compartida, sin modificar el formato de los datos originales */
     function el(id){return document.getElementById(id);}
     function money(n){return Math.round((Number(n)+Number.EPSILON)*100)/100;}
-    function payment(amount,mode){
-        const gross=money(Math.max(0,Number(amount)||0));
-        const commission=mode==='indrive'?money(gross*0.0999):0;
-        return {gross,commission,net:money(gross-commission)};
+    function payment(amount,mode,inputType='gross'){
+        const entered=money(Math.max(0,Number(amount)||0));
+        if(mode==='indrive'&&inputType==='net'){
+            // El neto escrito es definitivo. Bruto y comisión son estimaciones redondeadas.
+            const gross=money(entered/(1-0.0999));
+            return {gross,commission:money(gross-entered),net:entered,inputType:'net',estimated:true,rate:0.0999};
+        }
+        const commission=mode==='indrive'?money(entered*0.0999):0;
+        return {gross:entered,commission,net:money(entered-commission),inputType:'gross',estimated:false,rate:mode==='indrive'?0.0999:0};
     }
+    function paymentFields(p){return {grossAmount:p.gross,commission:p.commission,commissionRate:p.rate,monto:p.net,paymentInputType:p.inputType,commissionEstimated:p.estimated};}
+    function getPayType(prefix){return document.querySelector('input[name="'+prefix+'-payment"]:checked')?.value==='net'?'net':'gross';}
+    function setPayType(prefix,value){document.querySelectorAll('input[name="'+prefix+'-payment"]').forEach(r=>r.checked=r.value===value);}
+    function recordPaymentType(record){return record.paymentInputType==='net'||record.grossAmount==null?'net':'gross';}
+    function activeRidePayment(ride){return payment(ride.paymentInputType==='net'?(ride.netAmount??ride.grossAmount):ride.grossAmount,ride.mode,ride.paymentInputType);}
     function isTopup(t){return t.tipo==='Gasto' && (t.walletTopup===true || [t.categoria,t.ruta].some(x=>String(x).trim().toLowerCase()==='recarga indrive'));}
     function isOperatingExpense(t){return t.tipo==='Gasto'&&!isTopup(t);}
     function isFuelRecord(t){return t.tipo==='Gasto'&&!!getFuelType(getRecordLabels(t));}
@@ -3431,7 +3825,7 @@
     function renderModeSelectors(){
         for(const [id,kind,current,keys] of [
             ['turn-mode-switch','work',workMode,MODE_KEYS],
-            ['stats-mode-switch','stats',statsMode,[...MODE_KEYS,'general']]
+            ['stats-mode-switch','stats',statsMode,STATS_KEYS]
         ]){
             el(id).innerHTML=keys.map(k=>`<button type="button" class="mode-btn ${k===current?'selected':''}" style="--mc:${MODES[k].color};--mi:${MODES[k].ink}" aria-pressed="${k===current}" onclick="selectMode('${kind}','${k}')">${MODES[k].name}</button>`).join('');
         }
@@ -3445,7 +3839,7 @@
         }
     }
     function bindModeSwipes(){
-        for(const [id,kind,keys] of [['turn-mode-switch','work',MODE_KEYS],['stats-mode-switch','stats',[...MODE_KEYS,'general']]]){
+        for(const [id,kind,keys] of [['turn-mode-switch','work',MODE_KEYS],['stats-mode-switch','stats',STATS_KEYS]]){
             let start=null;
             el(id).addEventListener('touchstart',e=>{start={x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
             el(id).addEventListener('touchend',e=>{
@@ -3464,22 +3858,18 @@
         el('line-route-panel').hidden=workMode!=='linea';
         el('line-quick-panel').hidden=workMode!=='linea';
         el('ride-panel').hidden=workMode==='linea';
+        el('manual-ride-card').hidden=workMode!=='indrive';
+        renderGpsPanel();
         renderModeSelectors();renderShiftUI();updateShiftUI();
     }
     function restoreVuelta(){
         const r=storedVuelta;
-        isVueltaActive=!!(r&&customRoutes[r.index]&&r.id);
-        currentRutaIdx=isVueltaActive?r.index:-1;
+        isVueltaActive=!!(r&&r.id&&(Number(r.index)===-1||customRoutes[r.index]));
+        currentRutaIdx=isVueltaActive?Number(r.index):-1;
+        selectedLineRoute=currentRutaIdx;
         currentVueltaId=isVueltaActive?r.id:'';
-        refreshVueltaIncome();
-        el('route-selector').style.display=isVueltaActive?'none':'grid';
-        el('btn-edit-routes').hidden=isVueltaActive;
-        const ar=el('active-vuelta');ar.classList.toggle('active',isVueltaActive);
-        if(isVueltaActive){
-            const route=customRoutes[currentRutaIdx], {from,to,label}=getRoutePresentation(route.name);
-            ar.dataset.from=from;ar.dataset.to=to;el('ui-vuelta-name').innerHTML=label;el('ui-vuelta-info').textContent=route.km+' km · '+route.min+' min';
-        }
-        storedVuelta=null;
+        currentRouteStart=isVueltaActive?(Number(r.startTimestamp)||null):null;
+        refreshVueltaIncome();renderActiveLineRoute();storedVuelta=null;
     }
     function refreshVueltaIncome(){
         currentVueltaIncome=isVueltaActive?masterHistory.filter(t=>String(t.vuelta_id)===String(currentVueltaId)&&t.tipo==='Ingreso').reduce((a,t)=>a+Number(t.monto||0),0):0;
@@ -3504,49 +3894,62 @@
         el('btn-cancel-ride').hidden=!own;
         el('btn-quick-taxi').hidden=workMode!=='taxi';
         el('btn-quick-taxi').disabled=blocked;
-        el('ride-note').textContent=blocked?'Finaliza primero la operación de la otra modalidad.':workMode==='indrive'?'Comisión automática del 9.99%. Puedes trabajar sin iniciar una jornada.':'';
+        el('ride-note').textContent=blocked?'Finaliza primero la operación de la otra modalidad.':workMode==='indrive'?'Pago bruto o neto. Puedes trabajar sin iniciar una jornada.':'';
         el('ride-note').hidden=!el('ride-note').textContent;
         el('ride-preview').hidden=!(own&&activeRide.grossAmount!=null);
-        if(own&&activeRide.grossAmount!=null)el('ride-preview').innerHTML=paymentHtml(payment(activeRide.grossAmount,workMode),workMode);
+        if(own&&activeRide.grossAmount!=null)el('ride-preview').innerHTML=paymentHtml(activeRidePayment(activeRide),workMode);
+        renderGpsPanel();
     }
     function startRide(){
         if(workMode==='linea'||activeRide||isVueltaActive||(activeShift&&activeShift.mode!==workMode))return;
         activeRide={mode:workMode,startTimestamp:Date.now(),grossAmount:null,shift_id:activeShift?.id??null};
+        beginGps('ride');
         saveAll();renderShiftUI();updateShiftUI();showToast('Carrera iniciada');
     }
     function paymentHtml(p,mode){
-        if(mode!=='indrive')return `<div class="stat-row"><span>Ingreso neto</span><strong style="color:var(--mode-color)">S/ ${p.net.toFixed(2)}</strong></div>`;
-        return `<div class="stat-row"><span>Pago bruto</span><strong>S/ ${p.gross.toFixed(2)}</strong></div>${mode==='indrive'?'<div class="stat-row"><span>Comisión (9.99%)</span><strong style="color:var(--red)">− S/ '+p.commission.toFixed(2)+'</strong></div>':''}<div class="stat-row"><span>Ingreso neto</span><strong style="color:var(--green)">S/ ${p.net.toFixed(2)}</strong></div>`;
+        const net='<div class="stat-row"><span>Ingreso neto</span><strong style="color:var(--green)">S/ '+p.net.toFixed(2)+'</strong></div>';
+        if(mode!=='indrive')return net;
+        return '<div class="stat-row"><span>Pago bruto'+(p.estimated?' (estimado)':'')+'</span><strong>S/ '+p.gross.toFixed(2)+'</strong></div><div class="stat-row"><span>Comisión (9.99%)'+(p.estimated?' estimada':'')+'</span><strong style="color:var(--red)">− S/ '+p.commission.toFixed(2)+'</strong></div>'+net+(p.estimated?'<p class="form-hint" style="margin:8px 0 0">El neto ingresado se guarda sin otro descuento.</p>':'');
     }
     function openRidePayment(){
         if(!activeRide||activeRide.mode!==workMode)return;
-        el('ride-pay-label').textContent=workMode==='indrive'?'Monto bruto (S/)':'Monto neto (S/)';
-        el('ride-pay-input').value=activeRide.grossAmount??'';
+        el('ride-pay-choice').hidden=workMode!=='indrive';
+        const type=activeRide.paymentInputType==='net'&&workMode==='indrive'?'net':'gross';
+        setPayType('ride',type);
+        el('ride-pay-input').value=(type==='net'?(activeRide.netAmount??activeRide.grossAmount):activeRide.grossAmount)??'';
         previewRidePayment();el('ride-pay-dialog').showModal();el('ride-pay-input').focus();
     }
-    function previewRidePayment(){el('ride-pay-preview').innerHTML=paymentHtml(payment(el('ride-pay-input').value,workMode),workMode);}
+    function previewRidePayment(){
+        const type=workMode==='indrive'?getPayType('ride'):'gross';
+        el('ride-pay-label').textContent=workMode==='indrive'&&type==='gross'?'Monto bruto (S/)':'Monto neto (S/)';
+        el('ride-pay-preview').innerHTML=paymentHtml(payment(el('ride-pay-input').value,workMode,type),workMode);
+    }
     function saveRidePayment(){
         if(!activeRide||activeRide.mode!==workMode)return;
         const num=Number(el('ride-pay-input').value);
         if(!Number.isFinite(num)||money(num)<=0)return alert('Ingresa un monto mayor a cero.');
-        activeRide.grossAmount=money(num);saveAll();el('ride-pay-dialog').close();renderRidePanel();
+        const p=payment(num,workMode,workMode==='indrive'?getPayType('ride'):'gross');
+        activeRide.grossAmount=p.gross;activeRide.netAmount=p.net;activeRide.paymentInputType=p.inputType;
+        saveAll();el('ride-pay-dialog').close();renderRidePanel();
     }
     function finishRide(){
         if(!activeRide||activeRide.mode!==workMode)return;
         if(!(activeRide.grossAmount>0)){alert('Registra el pago antes de terminar la carrera.');openRidePayment();return;}
-        const ride=activeRide, p=payment(ride.grossAmount,ride.mode), end=Date.now();
-        // Clear the active ride and persist the completed entry in the same saveAll call.
+        const ride=activeRide, p=activeRidePayment(ride), end=Date.now();
+        if(isGpsForRide(ride))finalizeRideGps();
         activeRide=null;
         const name=ride.mode==='indrive'?'Carrera InDrive':ride.mode==='lineap'?'Carrera Línea P':'Carrera Taxi';
         addTransaction('Ingreso',ride.mode==='taxi'?'Taxi':name,p.net,name,{
-            ride:true,shift_id:ride.shift_id,grossAmount:p.gross,commission:p.commission,commissionRate:ride.mode==='indrive'?0.0999:0,
-            startTimestamp:ride.startTimestamp,endTimestamp:end,durationMs:Math.max(0,end-ride.startTimestamp),km:null,kmPickup:null,kmTrip:null
+            ride:true,shift_id:ride.shift_id,...paymentFields(p),
+            startTimestamp:ride.startTimestamp,endTimestamp:end,durationMs:Math.max(0,end-ride.startTimestamp),
+            km:ride.gpsKm??null,kmPickup:null,kmTrip:null,kmSource:ride.gpsKm!=null?'gps':null,gpsPartial:!!ride.gpsPartial
         });
         renderShiftUI();updateShiftUI();showToast('Carrera guardada en Diario');
     }
     function cancelRide(){
         if(!activeRide||activeRide.mode!==workMode||!confirm('¿Cancelar la carrera sin guardar el ingreso?'))return;
-        activeRide=null;saveAll();renderShiftUI();updateShiftUI();
+        if(isGpsForRide(activeRide))stopGpsTarget('ride');
+        activeRide=null;saveAll();renderShiftUI();updateShiftUI();renderGpsPanel();
     }
     function quickTaxi(){
         if(workMode!=='taxi'||isVueltaActive||(activeShift&&activeShift.mode!==workMode)||(activeRide&&activeRide.mode!==workMode))return;
@@ -3554,26 +3957,235 @@
         manualIncome('Taxi');
     }
     function optionalKm(id){
-        const v=el(id).value.trim();if(!v)return null;
+        const v=el(id).value.trim();if(!v)return el(id).validity?.badInput?false:null;
         const n=Number(v);return Number.isFinite(n)&&n>=0?money(n):false;
     }
-    function updateEditRidePreview(){
-        const p=payment(el('edit-monto').value,'indrive'),a=optionalKm('edit-km-pickup'),b=optionalKm('edit-km-trip');
-        el('edit-ride-preview').innerHTML=paymentHtml(p,'indrive')+`<div class="stat-row"><span>KM total</span><strong>${a===null&&b===null?'Sin dato':money((a||0)+(b||0)).toFixed(2)+' km'}</strong></div>`;
+    function parseDurationInput(input){
+        let v=String(input||'').trim().replace(',','.');if(!v)return null;
+        if(/^\d+(\.\d+)?$/.test(v)){const n=Number(v)*60000;return Number.isFinite(n)&&n<=31536000000?Math.round(n/1000)*1000:false;}
+        const m=v.match(/^(\d{1,4}):([0-5]?\d)(?::([0-5]?\d))?$/);
+        if(!m)return false;
+        const ms=(Number(m[1])*3600+Number(m[2])*60+Number(m[3]||0))*1000;
+        return ms<=31536000000?ms:false;
     }
-    ['edit-monto','edit-km-pickup','edit-km-trip'].forEach(id=>el(id).addEventListener('input',()=>{if(!el('ride-edit-fields').hidden)updateEditRidePreview();}));
+    function readKilometers(prefix,split){
+        const total=optionalKm(prefix+'-km'), kp=split?optionalKm(prefix+'-km-pickup'):null, kt=split?optionalKm(prefix+'-km-trip'):null;
+        if([total,kp,kt].includes(false))return false;
+        const sum=money((kp||0)+(kt||0));
+        if(total!==null&&sum>total+0.001)return false;
+        return {km:total!==null?total:kp!==null||kt!==null?sum:null,kmPickup:kp,kmTrip:kt};
+    }
+    function mountManualForm(){
+        const home=el('manual-dialog-body'),form=el('manual-ride-form');
+        if(home&&form&&form.parentElement!==home)home.appendChild(form);
+        el('manual-cancel').hidden=false;
+    }
+    function resetManualForm(dateKey=toDateKey(new Date())){
+        el('manual-date').value=dateKey;el('manual-start').value='';el('manual-time').value=toTimeKey(new Date());
+        for(const id of ['manual-amount','manual-duration','manual-km','manual-km-pickup','manual-km-trip'])el(id).value='';
+        el('manual-km-breakdown').open=false;
+        setPayType('manual',localStorage.getItem('taxiManualPaymentKind')==='net'?'net':'gross');previewManualRide();
+    }
+    function openManualRide(dateKey=toDateKey(new Date())){
+        el('manual-dialog-body').appendChild(el('manual-ride-form'));
+        resetManualForm(dateKey);el('manual-cancel').hidden=false;
+        el('manual-ride-dialog').showModal();
+    }
+    el('manual-ride-dialog').addEventListener('close',()=>{if(!el('manual-ride-dialog').open)mountManualForm();});
+    function manualTimes(){
+        const dateKey=el('manual-date').value,endTime=el('manual-time').value,startTime=el('manual-start').value;
+        if(!dateKey||!endTime)return {end:NaN,start:null};
+        const end=new Date(dateKey+'T'+endTime+':00').getTime();
+        let start=startTime?new Date(dateKey+'T'+startTime+':00').getTime():null;
+        if(start!=null&&start>end){const d=new Date(start);d.setDate(d.getDate()-1);start=d.getTime();}
+        return {end,start};
+    }
+    function updateManualDuration(){
+        const {start,end}=manualTimes();
+        if(start!=null&&Number.isFinite(start)&&Number.isFinite(end))el('manual-duration').value=clockText(end-start);
+    }
+    function previewManualRide(){
+        const type=getPayType('manual'),amount=Number(el('manual-amount').value);
+        el('manual-amount-label').textContent=type==='net'?'Monto neto (S/)':'Monto bruto (S/)';
+        const preview=el('manual-payment-preview');preview.hidden=!(amount>0&&Number.isFinite(amount));
+        preview.innerHTML=paymentHtml(payment(amount,'indrive',type),'indrive');
+    }
+    function saveManualRide(){
+        const dateKey=el('manual-date').value,timeKey=el('manual-time').value;
+        const {start,end}=manualTimes(),amount=Number(el('manual-amount').value);
+        let duration=parseDurationInput(el('manual-duration').value);
+        const kms=readKilometers('manual',true);
+        if(!dateKey||!timeKey||!Number.isFinite(end)||end>Date.now()+60000||start!==null&&!Number.isFinite(start))return alert('Ingresa una fecha y hora de finalización válida, no futura.');
+        if(!Number.isFinite(amount)||money(amount)<=0)return alert('Ingresa un monto mayor a cero.');
+        if(duration===false||kms===false)return alert('Revisa la duración y los kilómetros. El desglose no debe superar el total.');
+        if(duration==null&&start!=null)duration=end-start;
+        const type=getPayType('manual'),p=payment(amount,'indrive',type);
+        const sid=activeShift?.mode==='indrive'&&end>=activeShift.startTimestamp&&(dateKey===activeShift.dateKey||isNextDay(activeShift.dateKey,dateKey))?activeShift.id:null;
+        localStorage.setItem('taxiManualPaymentKind',type);
+        addTransaction('Ingreso','Carrera InDrive',p.net,'Carrera InDrive',{
+            mode:'indrive',ruta:'Carrera InDrive',ride:true,manualRide:true,vuelta_id:'-',shift_id:sid,
+            dateKey,timeKey,fecha:formatFecha(dateKey,timeKey),...paymentFields(p),...kms,
+            durationMs:duration,startTimestamp:start??(duration==null?null:end-duration),endTimestamp:end,kmSource:kms.km!=null?'manual':null
+        });
+        if(el('manual-ride-dialog').open){el('manual-ride-dialog').close();mountManualForm();}
+        resetManualForm(dateKey);
+        if(el('view-calendar').classList.contains('active')){selectedDateKey=dateKey;calendarCursor=new Date(dateKey+'T12:00:00');renderDiary();}
+        showToast('Carrera InDrive registrada');
+    }
+    function updateEditRidePreview(){
+        if(el('edit-pay-choice').hidden)return;
+        const type=getPayType('edit'),p=payment(el('edit-monto').value,'indrive',type),kms=readKilometers('edit',true);
+        el('edit-monto').previousElementSibling.textContent=type==='net'?'Monto neto (S/)':'Monto bruto (S/)';
+        el('edit-ride-preview').innerHTML=paymentHtml(p,'indrive')+'<div class="stat-row"><span>KM total</span><strong>'+(kms===false?'Revisa el desglose':kms.km==null?'Sin dato':kms.km.toFixed(2)+' km')+'</strong></div>';
+    }
+    ['edit-monto','edit-km','edit-km-pickup','edit-km-trip'].forEach(id=>el(id).addEventListener('input',()=>{if(!el('ride-edit-fields').hidden)updateEditRidePreview();}));
     el('ride-pay-input').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveRidePayment();}});
     function rideRecordDetails(t){
         if(isTopup(t))return '<br>Recarga de saldo · no se vuelve a restar de la ganancia';
-        if(!isRideIncome(t))return '';
+        if(!isRideIncome(t)&&!t.gpsMeasurement)return '';
         let result=t.durationMs!=null?'<br>Duración: '+clockText(t.durationMs):'';
-        if(t.mode==='indrive'){
-            result+='<br>Bruto: S/ '+Number(t.grossAmount??t.monto).toFixed(2)+' · Comisión: S/ '+Number(t.commission||0).toFixed(2);
-            result+='<br>'+(t.km==null?'Kilometraje pendiente':'<strong>'+Number(t.km).toFixed(2)+' km</strong> · Recogida: '+(t.kmPickup??'—')+' · Viaje: '+(t.kmTrip??'—'));
+        if(t.startTimestamp!=null&&t.endTimestamp!=null&&Number.isFinite(Number(t.startTimestamp))&&Number.isFinite(Number(t.endTimestamp)))result+='<br>Inicio: '+toTimeKey(new Date(Number(t.startTimestamp)))+' · Fin: '+toTimeKey(new Date(Number(t.endTimestamp)));
+        if(t.mode==='indrive'&&!t.gpsMeasurement){
+            if(t.grossAmount!=null)result+='<br>Bruto'+(t.commissionEstimated?' estimado':'')+': S/ '+Number(t.grossAmount).toFixed(2)+' · Comisión'+(t.commissionEstimated?' estimada':'')+': S/ '+Number(t.commission||0).toFixed(2);
+            if(t.manualRide)result+='<br>Registro manual';
         }
+        if(!t.gpsMeasurement)result+='<br>'+(t.km==null?'Kilometraje pendiente':'<strong>'+Number(t.km).toFixed(2)+' km</strong>');
+        else if(t.km==null)result+='<br>Kilometraje pendiente';
+        if(t.kmPickup!=null||t.kmTrip!=null)result+=' · Recogida: '+(t.kmPickup??'—')+' · Viaje: '+(t.kmTrip??'—');
+        if(t.kmSource==='gps'||t.gpsMeasurement)result+='<br>'+ (t.kmSource==='manual'?'KM editado':t.gpsPartial?'GPS parcial · revisa el dato':t.kmSource==='gps'?'GPS medido':'GPS sin distancia válida');
         return result;
     }
+
+    /* GPS: un observador, acumuladores independientes. Nunca se guardan coordenadas. */
+    function readGpsSession(raw){
+        let entries={};
+        try {if(typeof raw==='string')raw=JSON.parse(raw||'null');}catch(_){return entries;}
+        if(!raw||typeof raw!=='object')return entries;
+        for(const kind of ['shift','route','ride','standalone']){
+            const t=raw[kind];if(!t||!MODE_KEYS.includes(t.mode)||!Number.isFinite(Number(t.startTimestamp))||Number(t.startTimestamp)<=0)continue;
+            entries[kind]={kind,mode:t.mode,ref:String(t.ref??''),startTimestamp:Number(t.startTimestamp),
+                distanceMeters:Math.max(0,Number(t.distanceMeters)||0),validFixes:Math.max(0,Number(t.validFixes)||0),
+                lastFixTime:Number(t.lastFixTime)||0,partial:!!t.partial};
+        }
+        return entries;
+    }
+    function persistGps(){
+        localStorage.setItem('taxiGpsSession',JSON.stringify(gpsSession));
+        localStorage.setItem('taxiAutoGps',String(autoGps));
+    }
+    function reconcileGpsSession(){
+        if(gpsSession.shift&&(!activeShift||gpsSession.shift.ref!==String(activeShift.id)))delete gpsSession.shift;
+        if(gpsSession.ride&&(!activeRide||gpsSession.ride.ref!==String(activeRide.startTimestamp)))delete gpsSession.ride;
+        if(gpsSession.route&&(!isVueltaActive||gpsSession.route.ref!==String(currentVueltaId)))delete gpsSession.route;
+        // Finalizar el medidor independiente de versiones anteriores, si estaba pendiente.
+        if(gpsSession.standalone){
+            const legacy=gpsSession.standalone;legacy.partial=true;
+            saveGpsMeasurement('standalone','Recorrido GPS',legacy.ref,Math.max(legacy.startTimestamp,legacy.lastFixTime||legacy.startTimestamp));
+        }
+        const recover=(kind,ref,mode,start)=>{
+            if(!gpsSession[kind])gpsSession[kind]={kind,ref:String(ref),mode,startTimestamp:Number(start)||Date.now(),distanceMeters:0,validFixes:0,lastFixTime:0,partial:true};
+        };
+        if(activeShift)recover('shift',activeShift.id,activeShift.mode,activeShift.startTimestamp);
+        if(activeRide)recover('ride',activeRide.startTimestamp,activeRide.mode,activeRide.startTimestamp);
+        if(isVueltaActive)recover('route',currentVueltaId,'linea',currentRouteStart);
+        for(const t of Object.values(gpsSession))t.partial=true;
+        gpsAnchor={};persistGps();startGpsWatch();
+    }
+    function gpsDistance(a,b){
+        const rad=Math.PI/180, p1=a.lat*rad,p2=b.lat*rad,dlat=(b.lat-a.lat)*rad,dlon=(b.lon-a.lon)*rad;
+        const h=Math.sin(dlat/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dlon/2)**2;
+        return 6371000*2*Math.asin(Math.sqrt(Math.max(0,Math.min(1,h))));
+    }
+    function gpsKm(t){return t&&t.validFixes>=2?money(t.distanceMeters/1000):null;}
+    function clearGpsWatch(){
+        gpsEpoch++;
+        if(gpsWatcher!==null&&navigator.geolocation){try{navigator.geolocation.clearWatch(gpsWatcher);}catch(_){}}
+        gpsWatcher=null;gpsAnchor={};
+    }
+    function gpsFix(pos){
+        const c=pos.coords, ts=Number(pos.timestamp)||Date.now();
+        if(!c||!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||!Number.isFinite(c.accuracy)||c.accuracy<0||c.accuracy>40){
+            // No sumar puntos imprecisos ni unirlos a un segmento futuro.
+            for(const t of Object.values(gpsSession))t.partial=true;
+            gpsAnchor={};gpsMessage='Precisión insuficiente';persistGps();renderGpsPanel();return;
+        }
+        if(Date.now()-ts>30000)return;
+        const point={lat:c.latitude,lon:c.longitude,accuracy:c.accuracy,time:ts};
+        for(const [kind,t] of Object.entries(gpsSession)){
+            if(ts<t.startTimestamp-1000||ts<=t.lastFixTime)continue;
+            if((t.lastFixTime&&ts-t.lastFixTime>45000)||(!t.lastFixTime&&ts-t.startTimestamp>45000)){t.partial=true;delete gpsAnchor[kind];}
+            const a=gpsAnchor[kind];
+            t.validFixes++;t.lastFixTime=ts;
+            if(!a){gpsAnchor[kind]=point;continue;}
+            const meters=gpsDistance(a,point), seconds=(ts-a.time)/1000;
+            if(seconds<=0)continue;
+            if(meters/seconds>50){t.partial=true;gpsAnchor[kind]=point;continue;}
+            const noise=Math.max(5,(a.accuracy+point.accuracy)*0.35);
+            if(meters>=noise){t.distanceMeters+=meters;gpsAnchor[kind]=point;}
+        }
+        gpsMessage='';persistGps();renderGpsPanel();
+    }
+    function startGpsWatch(){
+        if(gpsWatcher!==null||!Object.keys(gpsSession).length)return;
+        if(!navigator.geolocation||!window.isSecureContext){gpsMessage='GPS requiere HTTPS y permiso de ubicación';for(const t of Object.values(gpsSession))t.partial=true;persistGps();renderGpsPanel();return;}
+        gpsAnchor={};gpsMessage='Buscando señal GPS…';
+        const epoch=++gpsEpoch;
+        try{
+            gpsWatcher=navigator.geolocation.watchPosition(pos=>{if(epoch===gpsEpoch)gpsFix(pos);},error=>{
+                if(epoch!==gpsEpoch)return;
+                for(const t of Object.values(gpsSession))t.partial=true;
+                gpsAnchor={};
+                gpsMessage=error.code===1?'Permiso de ubicación denegado':error.code===2?'Ubicación no disponible':'Sin señal GPS · esperando';
+                if(error.code===1)clearGpsWatch();
+                persistGps();renderGpsPanel();
+            },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+        }catch(err){gpsMessage='No se pudo acceder al GPS';gpsWatcher=null;for(const t of Object.values(gpsSession))t.partial=true;}
+        persistGps();renderGpsPanel();
+    }
+    function beginGps(kind,ref,mode,start){
+        if(gpsSession[kind]){startGpsWatch();return;}
+        // V4: GPS automático al iniciar jornada o carrera.
+        const now=Date.now();
+        if(kind==='ride'){ref=activeRide.startTimestamp;mode=activeRide.mode;start=activeRide.startTimestamp;}
+        gpsSession[kind]={kind,mode:mode||workMode,ref:String(ref??now),startTimestamp:start??now,distanceMeters:0,validFixes:0,lastFixTime:0,partial:false};
+        if(!gpsAnchor)gpsAnchor={};delete gpsAnchor[kind];persistGps();startGpsWatch();renderGpsPanel();
+    }
+    function stopGpsTarget(kind){
+        const t=gpsSession[kind];if(!t)return null;
+        if(gpsWatcher===null||!t.lastFixTime||Date.now()-t.lastFixTime>45000)t.partial=true;
+        delete gpsSession[kind];if(gpsAnchor)delete gpsAnchor[kind];
+        if(!Object.keys(gpsSession).length){clearGpsWatch();gpsMessage='';}
+        persistGps();renderGpsPanel();return t;
+    }
+    function saveGpsMeasurement(kind,label,ref,endOverride=null){
+        const t=stopGpsTarget(kind);if(!t)return;
+        const end=endOverride??Date.now(),km=gpsKm(t);
+        const name=label||'Recorrido GPS';
+        addTransaction('Info','Medición GPS',0,name,{mode:t.mode,ruta:name,vuelta_id:'-',shift_id:null,gpsMeasurement:true,gpsKind:kind,gpsRef:ref??t.ref,dateKey:toDateKey(new Date(end)),timeKey:toTimeKey(new Date(end)),fecha:formatFecha(toDateKey(new Date(end)),toTimeKey(new Date(end))),km,kmPickup:null,kmTrip:null,kmSource:km!=null?'gps':null,gpsPartial:t.partial||km==null,startTimestamp:t.startTimestamp,endTimestamp:end,durationMs:Math.max(0,end-t.startTimestamp)});
+    }
+    function isGpsForRide(ride){return !!ride&&gpsSession.ride?.ref===String(ride.startTimestamp);}
+    function finalizeRideGps(){
+        const t=stopGpsTarget('ride');if(!t||!activeRide)return;
+        activeRide.gpsKm=gpsKm(t);activeRide.gpsPartial=t.partial||activeRide.gpsKm==null;
+    }
+    function renderGpsPanel(){
+        // No hay medidor ni kilómetros visibles en Turno. Solo cronómetro de la carrera.
+        const routeLive=el('line-route-live');
+        if(routeLive){routeLive.hidden=!isVueltaActive;if(isVueltaActive)routeLive.textContent=clockText(Date.now()-(currentRouteStart??gpsSession.route?.startTimestamp??Date.now()));}
+    }
+    document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState==='visible'){
+            for(const [kind,t] of Object.entries(gpsSession))if(t.lastFixTime&&Date.now()-t.lastFixTime>45000){t.partial=true;if(gpsAnchor)delete gpsAnchor[kind];}
+            persistGps();
+            if(gpsWatcher===null&&Object.keys(gpsSession).length&&gpsMessage!=='Permiso de ubicación denegado')startGpsWatch();
+            renderGpsPanel();
+        }
+    });
+
     function openExpensesMenu(){
+        const today=toDateKey(new Date());
+        const totals=getDayTotals(masterHistory.filter(t=>parseRecordDate(t).dateKey===today));
+        el('expenses-today-total').textContent=financeMoney(totals.exp);
         el('expenses-dialog').showModal();
     }
     function expenseChoice(type){
@@ -3584,25 +4196,101 @@
         el('cloud-dialog').showModal();
     }
     function shiftDetails(s,legsStr){
-        if((s.mode||'linea')==='linea')return `<i class="fa-solid fa-arrows-rotate"></i> ${s.vueltas||0} vueltas completas (${s.tramos||(s.legs?s.legs.length:0)} tramos)<br><span style="font-size:10px;color:var(--text-muted)">${escapeHtml(legsStr)}</span>`;
+        if((s.mode||'linea')==='linea')return `<i class="fa-solid fa-arrows-rotate"></i>  ${s.tramos??(s.legs?s.legs.length:0)} rondas · ${s.vueltasEquiv??(s.legs?.length?calculateVueltasFromLegsList(s.legs).equivalentVueltas:s.vueltas||0)} vueltas<br><span style="font-size:10px;color:var(--text-muted)">${escapeHtml(legsStr)}</span>`;
         const rides=masterHistory.filter(t=>String(t.shift_id)===String(s.id)&&isRideIncome(t));
         return `<i class="fa-solid fa-car-side"></i> ${rides.length} carreras`+(s.mode==='indrive'?' · '+money(rides.reduce((a,t)=>a+Number(t.km||0),0)).toFixed(2)+' km registrados':'');
     }
     function mondayKey(dateKey){
         const d=new Date(dateKey+'T12:00:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return toDateKey(d);
     }
+    function travelIntervals(records){
+        const out=[];
+        for(const t of records){
+            if(!(isRideIncome(t)||(t.gpsMeasurement&&t.gpsKind==='route')))continue;
+            const duration=Number(t.durationMs);
+            if(!Number.isFinite(duration)||duration<=0)continue;
+            const storedEnd=Number(t.endTimestamp);
+            const end=storedEnd>0&&Number.isFinite(storedEnd)?storedEnd:getRecordTimestamp(t);
+            if(!Number.isFinite(end))continue;
+            out.push([end-duration,end]);
+        }
+        return out;
+    }
+    function elapsedInRange(intervals,from,to){
+        const pieces=intervals.map(([a,b])=>[Math.max(a,from),Math.min(b,to)]).filter(([a,b])=>b>a).sort((a,b)=>a[0]-b[0]);
+        let total=0,start=null,end=null;
+        for(const [a,b] of pieces){
+            if(start===null){start=a;end=b;}
+            else if(a<=end){end=Math.max(end,b);}
+            else{total+=end-start;start=a;end=b;}
+        }
+        return start===null?0:total+end-start;
+    }
+    function currentStatsPeriods(now=new Date()){
+        const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),week=new Date(today),month=new Date(now.getFullYear(),now.getMonth(),1);
+        week.setDate(week.getDate()-(week.getDay()+6)%7);
+        return {today,week,month,now};
+    }
+    function lineDistanceInRange(records,from,to){
+        const eligible=records.filter(t=>t.mode==='linea'&&((t.gpsMeasurement&&t.gpsKind==='route')||isRideIncome(t))&&t.km!=null&&Number.isFinite(Number(t.km))&&Number(t.km)>=0);
+        const seen=new Set();let sum=0,count=0;
+        for(const t of eligible){
+            const end=Number(t.endTimestamp)>0?Number(t.endTimestamp):getRecordTimestamp(t);
+            if(!Number.isFinite(end)||end<from||end>to)continue;
+            const ref=String(t.gpsRef??t.id);
+            if(seen.has(ref))continue;
+            seen.add(ref);sum+=Number(t.km);count++;
+        }
+        return count?money(sum):null;
+    }
+    function renderTravelTime(){
+        const {today,week,month,now}=currentStatsPeriods(),records=statsRecords(),intervals=travelIntervals(records),line=statsMode==='linea';
+        el('travel-title-text').textContent=line?'Tiempo & KM':'Tiempo de recorrido';
+        el('travel-time-note').textContent=line?'Tiempo y KM de carreras finalizadas. No suma el GPS de la jornada.':'Carreras finalizadas · no suma la jornada completa.';
+        for(const [period,d] of [['day',today],['week',week],['month',month]]){
+            el('travel-time-'+period).textContent=clockText(elapsedInRange(intervals,d.getTime(),now.getTime()));
+            const cell=el('travel-km-'+period);cell.hidden=!line;
+            if(line){const km=lineDistanceInRange(records,d.getTime(),now.getTime());cell.textContent=km==null?'— km':km.toFixed(2)+' km';}
+        }
+    }
+    function generalPeriodTotals(records,from,today){
+        return getDayTotals(records.filter(t=>{const d=parseRecordDate(t).dateKey;return d>=from&&d<=today;}));
+    }
+    function renderGeneralProfit(){
+        const {today,week,month}=currentStatsPeriods(),todayKey=toDateKey(today);
+        const periods=[['Día','fa-calendar-day',today],['Semana','fa-calendar-week',week],['Mes','fa-calendar-days',month]];
+        el('general-profit-grid').innerHTML=periods.map(([label,icon,start])=>{
+            const {inc,exp,net}=generalPeriodTotals(masterHistory,toDateKey(start),todayKey);
+            const margin=inc>0?net/inc*100:null,expenseRatio=inc>0?exp/inc*100:null;
+            const expenseBar=expenseRatio==null?(exp>0?100:0):Math.max(0,Math.min(100,expenseRatio));
+            const netBar=inc>0?Math.max(0,100-expenseBar):0;
+            const tone=net<0?'negative':net>0?'positive':'neutral';
+            const pct=margin==null?'—':margin.toFixed(1)+'%';
+            const expensePct=expenseRatio==null?'—':expenseRatio.toFixed(1)+'%';
+            return `<article class="profit-period profit-${tone}"><div class="profit-card-head"><span class="profit-period-name"><i class="fa-solid ${icon}"></i> ${label}</span><span class="profit-margin" title="Ganancia neta sobre ingresos">${pct}<small>margen</small></span></div>
+                <strong class="profit-net">${financeMoney(net)}</strong>
+                <div class="profit-bar" role="img" aria-label="Gastos: ${expensePct} de los ingresos; margen neto: ${pct}"><span class="profit-bar-exp" style="width:${expenseBar}%"></span><span class="profit-bar-net" style="width:${netBar}%"></span></div>
+                <div class="profit-values"><div><span><i class="fa-solid fa-arrow-trend-up"></i> Ingresos</span><strong>${financeMoney(inc)}</strong></div><div><span><i class="fa-solid fa-arrow-trend-down"></i> Gastos</span><strong>${financeMoney(exp)}</strong></div></div>
+                <div class="profit-ratio">Gastos / ingresos <strong>${expensePct}</strong></div></article>`;
+        }).join('');
+    }
     function renderNewStats(){
-        const general=statsMode==='general';
+        renderTravelTime();
+        const general=statsMode==='general',line=statsMode==='linea';
         const rideMode=['indrive','taxi','lineap'].includes(statsMode);
-        el('weekly-summary-card').hidden=rideMode;
-        el('period-income-card').hidden=!rideMode;
-        el('month-summary-card').hidden=rideMode;
-        if(rideMode){
+        el('weekly-summary-card').hidden=true;
+        el('stats-chart-card').hidden=general;
+        el('general-profit-card').hidden=!general;
+        el('period-income-card').hidden=general;
+        el('month-summary-card').hidden=!general;
+        if(general)renderGeneralProfit();
+        else{
             const today=toDateKey(new Date()), month=today.slice(0,7), week=mondayKey(today);
             const entries=statsRecords().filter(t=>t.tipo==='Ingreso');
             const sum=fn=>entries.filter(t=>fn(parseRecordDate(t).dateKey)).reduce((a,t)=>a+Number(t.monto||0),0);
-            el('period-income-card').style.setProperty('--accent',MODES[statsMode].color);
-            el('period-income-card').innerHTML='<div class="section-title">Ingresos · '+MODES[statsMode].name+'</div><div class="period-grid">'+[['Hoy',sum(d=>d===today)],['Semana',sum(d=>d>=week&&d<=today&&d.startsWith(month))],['Mes',sum(d=>d.startsWith(month)&&d<=today)]].map(([label,value])=>`<div><span>${label}</span><strong>S/ ${value.toFixed(2)}</strong></div>`).join('')+'</div>';
+            el('period-income-card').style.setProperty('--accent',line?'#77ebac':MODES[statsMode].color);
+            const historyButton=line?'<button type="button" class="btn-detail-pill line-month-detail" onclick="openMonthlyModal()" aria-haspopup="dialog">Ver detalle <i class="fa-solid fa-arrow-up-right-from-square"></i></button>':'';
+            el('period-income-card').innerHTML='<div class="section-title"><span><i class="fa-solid fa-wallet"></i> Ingresos · '+MODES[statsMode].name+'</span>'+historyButton+'</div><div class="period-grid">'+[['Hoy',sum(d=>d===today)],['Semana',sum(d=>d>=week&&d<=today&&(line||d.startsWith(month)))],['Mes',sum(d=>d.startsWith(month)&&d<=today)]].map(([label,value])=>`<div><span>${label}</span><strong>S/ ${value.toFixed(2)}</strong></div>`).join('')+'</div>';
         }
         el('view-stats').dataset.statsMode=statsMode;
         const showShiftRecord=statsMode==='linea';
@@ -3611,6 +4299,8 @@
         el('stats-fuel-panel').hidden=!general;
         el('stats-shift-history').hidden=statsMode!=='linea';
         el('month-summary-title').textContent=general?'Ingresos y gastos del mes':'Ganancias por Mes';
+        const netValue=Number(el('st-mes-neta').innerText.replace('S/','').trim());
+        el('st-mes-neta').classList.toggle('stat-negative',netValue<0);
         const records=statsRecords().filter(t=>t.tipo==='Ingreso'||isOperatingExpense(t));
         const weeks={};
         records.forEach(t=>{const k=mondayKey(parseRecordDate(t).dateKey);weeks[k]=(weeks[k]||0)+(t.tipo==='Ingreso'?1:-1)*Number(t.monto||0);});

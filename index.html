@@ -6,7 +6,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="TaxiTracker">
-    <title>TaxiTracker V4</title>
+    <title>TaxiTracker V4.1</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -894,12 +894,12 @@
 
 <div class="app-container">
     <div class="app-header">
-        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">V4</span></div>
+        <div class="app-title"><i class="fa-duotone fa-solid fa-car" style="color:var(--yellow)"></i> TaxiTracker <span class="badge-v2">V4.1</span></div>
         <div class="header-actions">
             <button type="button" class="header-icon expense" title="Gastos" aria-label="Gastos" onclick="openExpensesMenu()"><i class="fa-duotone fa-solid fa-utility-can" aria-hidden="true"></i></button>
             <button type="button" class="header-icon cloud" title="Nube" aria-label="Nube" onclick="openCloudMenu()"><i class="fa-solid fa-cloud" aria-hidden="true"></i></button>
             <button type="button" class="header-icon notebook" title="Anotar Tablero" aria-label="Anotar Tablero" onclick="el('dashboard-dialog').showModal()"><i class="fa-solid fa-notebook" aria-hidden="true"></i></button>
-            <button type="button" class="header-icon backup" title="Respaldo de datos" aria-label="Respaldo de datos" onclick="el('backup-dialog').showModal()"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></button>
+            <button type="button" class="header-icon backup" title="Respaldo de datos" aria-label="Respaldo de datos" onclick="openBackup41()"><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></button>
         </div>
     </div>
 
@@ -1178,13 +1178,45 @@
 </dialog>
 
 <dialog class="modal-card" id="backup-dialog" aria-labelledby="backup-dialog-title">
-    <div class="modal-title" id="backup-dialog-title"><i class="fa-solid fa-file-arrow-down" style="color:var(--yellow)"></i> Respaldo de Datos</div>
-    <div class="backup-panel">
-        <button type="button" class="btn-backup" style="background:var(--blue)" onclick="exportData()"><i class="fa-solid fa-download"></i> Descargar Datos</button>
-        <button type="button" class="btn-backup" onclick="el('file-input').click()"><i class="fa-solid fa-file-import"></i> Importar Datos</button>
-        <input type="file" id="file-input" accept=".json,application/json" onchange="importData(event)">
-        <form method="dialog"><button class="modal-btn cancel" style="width:100%;margin-top:10px">Cerrar</button></form>
-    </div>
+<style>
+#backup-dialog{max-width:465px;max-height:90dvh;background:#191b21;color:#f5f6fa;padding:19px;text-align:left;overscroll-behavior:contain}
+#backup-dialog *{box-sizing:border-box}
+#backup-dialog [hidden]{display:none!important}
+#backup-dialog button{margin:0;padding:11px 12px;min-height:44px;border:1px solid #414652;border-radius:12px;background:#282b34;color:#f5f6fa;font:600 14px/1.3 system-ui;cursor:pointer}
+#backup-dialog button:focus-visible,#backup-dialog textarea:focus{outline:2px solid #ffd60a;outline-offset:2px}
+#backup-dialog .bk-main{background:#ffd60a;color:#201e16;border:none;width:100%;margin-top:10px}
+#backup-dialog .bk-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#backup-dialog .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+#backup-dialog h2{margin:4px 0;font:700 21px/1.2 system-ui;letter-spacing:-.5px}
+#backup-dialog small{color:#ffd60a;font:bold 11px system-ui;letter-spacing:1.5px}
+#backup-dialog p,#bk-status,#bk-details{font:14px/1.45 system-ui;color:#c3c8d3;margin:9px 0}
+#bk-counts{padding:12px;background:#242731;border-radius:13px;margin:14px 0;font:14px system-ui}
+#bk-counts b{display:block;font:700 23px system-ui;color:#fff}
+#bk-counts>div{flex:1;color:#c3c8d3}
+#bk-counts>div+div{border-left:1px solid #444854;padding-left:14px}
+#backup-dialog textarea{display:block;width:100%;background:#101116;color:#eef2fe;border:1px solid #474c59;font:16px/1.35 monospace;border-radius:12px;height:106px;padding:11px;resize:vertical;margin:9px 0;overflow-wrap:anywhere}
+#backup-dialog label{font:600 16px system-ui}
+#backup-dialog #bk-close{font-size:21px;min-width:44px;padding:4px}
+#backup-dialog #bk-status:not(:empty){color:#95efd1;background:#112e29;padding:12px;border-radius:10px;white-space:pre-line}
+#backup-dialog #bk-status[data-error="true"]{background:#402329;color:#ffc8c6}
+#bk-details{max-height:100px;overflow:auto;white-space:pre-line}
+#backup-dialog footer{margin-top:16px;border-top:1px solid #393d47;padding-top:8px}
+#backup-dialog button:disabled{opacity:.5}
+</style>
+<div class="bk-row"><div><small>TAXITRACKER / V4.1</small><h2 id="backup-dialog-title">Respaldo de datos</h2></div><button id="bk-close" aria-label="Cerrar" onclick="this.closest('dialog').close()">×</button></div>
+<div class="bk-row" id="bk-counts"><div><b id="bk-history"></b>Registros locales</div><div><b id="bk-shifts"></b>Turnos cerrados</div></div>
+<div class="bk-grid"><button onclick="exportData()">↓ Descargar copia</button><button onclick="el('file-input').click()">Abrir archivo</button></div>
+<input type="file" id="file-input" accept=".json,application/json">
+<label for="bk-json">Pegar respaldo JSON</label>
+<p>Usa solo tus copias de confianza. Si esperabas ver datos y aparecen ceros, comprueba que abriste la versión y el navegador correctos.</p>
+<textarea id="bk-json" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Mantén pulsado aquí y elige Pegar"></textarea>
+<div class="bk-row"><span id="bk-size">0 caracteres</span><button id="bk-clear">Limpiar texto</button></div>
+<button class="bk-main" id="bk-review">Revisar antes de importar</button>
+<div id="bk-status" role="status" aria-live="polite"></div>
+<details id="bk-conflicts" hidden><summary>Ver diferencias por ID</summary><div id="bk-details"></div></details>
+<button class="bk-main" id="bk-apply" hidden>Confirmar importación</button>
+<footer><p>Se agregan movimientos y turnos cerrados por ID. Se conservan los ajustes y el turno en curso de este navegador. La copia anterior se guarda en este dispositivo.</p>
+<div class="bk-grid" id="bk-recovery" hidden><button id="bk-old">↓ Copia anterior</button><button id="bk-undo">Deshacer importación</button></div></footer>
 </dialog>
 
 <dialog id="expenses-dialog" class="modal-card expense-menu-dialog" aria-labelledby="expenses-dialog-title">
@@ -3637,7 +3669,7 @@
         showToast('Registro borrado');
     }
 
-    function exportData() {
+    function backupObject41() {
         let exportObj = { 
             history: masterHistory, 
             currentShift: currentShift,
@@ -3645,101 +3677,120 @@
             routes: customRoutes,
             activeShift: activeShift,
             shiftsHistory: shiftsHistory,
-            version:'4.0', workMode, activeRide, gpsSession, autoGps, activeVuelta:isVueltaActive?{index:currentRutaIdx,id:currentVueltaId,startTimestamp:currentRouteStart}:null,
+            version:'4.1', workMode, activeRide, gpsSession, autoGps, activeVuelta:isVueltaActive?{index:currentRutaIdx,id:currentVueltaId,startTimestamp:currentRouteStart}:null,
             exportedAt:new Date().toISOString()
         };
-        let dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportObj));
-        let downloadAnchorNode = document.createElement('a');
-        downloadAnchorNode.setAttribute("href", dataStr);
-        downloadAnchorNode.setAttribute("download", `TaxiTracker_V4_Respaldo.json`);
-        document.body.appendChild(downloadAnchorNode);
-        downloadAnchorNode.click();
-        downloadAnchorNode.remove();
-        showToast("Archivo descargado");
-    }
+        return exportObj;
+}
+function backup41(){
+ const by=id=>el('bk-'+id), box=by('json'), dialog=el('backup-dialog'), key='taxiRestore41';
+ const keys=['taxiHistory','taxiShiftsHistory','taxiCurrentShift'];
+ const read=()=>keys.map(k=>localStorage.getItem(k));
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ const counts=()=>{
+   by('history').textContent=masterHistory.length;
+   by('shifts').textContent=shiftsHistory.length;
+   by('recovery').hidden=!localStorage.getItem(key);
+ };
+ const msg=(s,bad=false)=>{by('status').dataset.error=String(bad);by('status').textContent=s};
+ let plan=null;
+ function clearPlan(){
+   plan=null;by('apply').hidden=true;by('conflicts').hidden=true;by('details').textContent='';
+   by('size').textContent=box.value.length.toLocaleString('es')+' caracteres';msg('');
+ }
+ function reset(){box.value='';clearPlan()}
+ dialog.addEventListener('close',reset);
+ window.openBackup41=()=>{counts();dialog.showModal()};
+ box.oninput=clearPlan;
+ by('clear').onclick=()=>{reset();box.focus()};
+ const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
+ function valid(row,shift){
+   if(!row||!['string','number'].includes(typeof row.id)||!row.id||!String(row.id).trim()||!/^\d{4}-\d{2}-\d{2}$/.test(row.dateKey))return false;
+   return shift?Array.isArray(row.legs)&&Number.isFinite(row.startTimestamp):Number.isFinite(row.monto)&&['Ingreso','Gasto','Info'].includes(row.tipo)&&typeof row.timeKey==='string';
+ }
+ function review(){
+   clearPlan();
+   try{
+     const d=JSON.parse(box.value.trim(),(k,v)=>{
+       if(['__proto__','constructor','prototype'].includes(k)||typeof v==='string'&&/[<>]/.test(v))throw Error();
+       return v;
+     });
+     if(!['4','4.0','4.1'].includes(String(d.version))||![d.history,d.currentShift,d.shiftsHistory].every(Array.isArray)
+       ||!d.history.every(x=>valid(x,false))||!d.currentShift.every(x=>valid(x,false))||!d.shiftsHistory.every(x=>valid(x,true)))throw Error();
+     const before=read();
+     if(!equal(before.map(x=>JSON.parse(x||'[]')),[masterHistory,shiftsHistory,currentShift]))return msg('Los datos locales cambiaron. Recarga la aplicación y vuelve a revisar.',true);
+     const conflicts=[];let skipped=0;
+     function merge(base,rows,label){
+       const map=new Map(base.map(x=>[String(x.id),x])),added=[];
+       for(const row of rows){
+         const id=String(row.id),old=map.get(id);
+         if(old){
+           if(equal(canonical(old),canonical(row)))skipped++;
+           else conflicts.push(label+' '+id+' · '+row.dateKey);
+         }else{map.set(id,row);added.push(row)}
+       }
+       return {added,map};
+     }
+     const inHistory=new Set(d.history.map(x=>String(x.id)));
+     const r=merge(masterHistory,d.history.concat(d.currentShift.filter(x=>!inHistory.has(String(x.id)))),'Movimiento');
+     const s=merge(shiftsHistory,d.shiftsHistory,'Turno');
+     const fresh=!masterHistory.length&&!currentShift.length&&!activeShift&&!activeRide&&!shiftsHistory.length;
+     const turn=fresh&&!d.activeShift?[...new Set(d.currentShift.map(x=>String(x.id)))].map(id=>r.map.get(id)):currentShift;
+     const next=[masterHistory.concat(r.added),shiftsHistory.concat(s.added).sort((a,b)=>b.startTimestamp-a.startTimestamp),turn];
+     const n=r.added.length+s.added.length;
+     msg('Nuevos registros: '+r.added.length+' · Turnos nuevos: '+s.added.length+'\nRepetidos: '+skipped+' · Conflictos: '+conflicts.length+'\nHistorial final: '+next[0].length+' registros.'+
+       (conflicts.length?'\nSe conserva la primera versión de cada ID, con prioridad para tus datos locales.':'')+
+       (d.activeShift||d.activeRide?'\nEl turno o viaje abierto del respaldo no se reanudará.':'')+
+       (n?'':'\nNo hay datos nuevos. No se modificó nada.'));
+     by('conflicts').hidden=!conflicts.length;by('details').textContent=conflicts.join('\n');
+     if(n){plan={before,after:next.map(x=>JSON.stringify(x))};by('apply').hidden=false}
+     by('status').scrollIntoView({block:'nearest'});
+   }catch(e){msg('No se pudo validar el respaldo V4. Comprueba que pegaste el JSON completo y que los registros tienen ID, fechas y valores válidos.',true)}
+ }
+ by('review').onclick=review;
+ el('file-input').onchange=async e=>{
+   const file=e.target.files[0];e.target.value='';if(!file)return;
+   reset();try{box.value=await file.text();review()}catch{msg('No se pudo leer el archivo.',true)}
+ };
+ function write(from,to){
+   const written=[];
+   try{
+     keys.forEach((k,i)=>{if(from[i]!==to[i]){localStorage.setItem(k,to[i]);written.push(i)}});
+     if(!equal(read(),to))throw Error();
+   }catch(err){
+     for(const i of written.reverse())from[i]===null?localStorage.removeItem(keys[i]):localStorage.setItem(keys[i],from[i]);
+     throw err;
+   }
+ }
+ function finish(text){reset();alert(text);location.reload()}
+ by('apply').onclick=()=>{
+   if(!plan)return;
+   if(!equal(read(),plan.before)){clearPlan();return msg('Los datos cambiaron. Revisa de nuevo.',true)}
+   if(!confirm('¿Agregar los datos nuevos? Se guardará una copia local que sustituirá la copia de deshacer anterior.'))return;
+   try{
+     const snapshot={...plan,backup:backupObject41()};
+     localStorage.setItem(key,JSON.stringify(snapshot));
+     write(plan.before,plan.after);
+   }catch{counts();return msg('No se completó la importación. Comprueba el espacio disponible y descarga una copia antes de reintentar.',true)}
+   finish('Importación completada. Se actualizará la pantalla.');
+ };
+ by('old').onclick=()=>download41(JSON.parse(localStorage.getItem(key)).backup,'TaxiTracker_V4.1_Anterior.json');
+ by('undo').onclick=()=>{
+   const p=JSON.parse(localStorage.getItem(key));
+   if(!p||!equal(read(),p.after))return msg('Hay cambios posteriores o ya se deshizo la importación. Para proteger tus datos solo puedes descargar la copia anterior.',true);
+   if(!confirm('¿Deshacer la última importación y volver al historial anterior?'))return;
+   try{write(p.after,p.before);localStorage.removeItem(key)}catch{return msg('No se pudo deshacer. Descarga la copia anterior.',true)}
+   finish('Se recuperó el historial anterior.');
+ };
+}
+function download41(data,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportData(){download41(backupObject41(),'TaxiTracker_V4.1_Respaldo.json')}
+backup41();
 
-    function importData(event) {
-        let file = event.target.files[0];
-        if (!file) return;
-        let reader = new FileReader();
-        reader.onload = function(e) {
-            try {
-                let importedData = JSON.parse(e.target.result);
-                
-                if(!Array.isArray(importedData) && (!importedData || !['history','masterHistory','taxiHistory','records','data'].some(k=>Array.isArray(importedData[k])))) throw new Error('Formato no reconocido');
-                if(!confirm('¿Restaurar este respaldo? Los datos locales serán reemplazados.')) {event.target.value='';return;}
-                clearGpsWatch();gpsSession={};gpsMessage='';
-                activeRide=null; storedVuelta=null; activeShift=null; shiftsHistory=[]; currentShift=[];
-                isVueltaActive=false;currentRutaIdx=-1;currentVueltaId='';currentVueltaIncome=0;currentRouteStart=null;
-                if (Array.isArray(importedData)) {
-                    masterHistory = importedData;
-                } else if (typeof importedData === 'object' && importedData !== null) {
-                    if (Array.isArray(importedData.history)) masterHistory = importedData.history;
-                    else if (Array.isArray(importedData.masterHistory)) masterHistory = importedData.masterHistory;
-                    else if (Array.isArray(importedData.taxiHistory)) masterHistory = importedData.taxiHistory;
-                    else if (Array.isArray(importedData.records)) masterHistory = importedData.records;
-                    else if (Array.isArray(importedData.data)) masterHistory = importedData.data;
-
-                    if (Array.isArray(importedData.buttons)) customAmounts = importedData.buttons;
-                    else if (Array.isArray(importedData.taxiButtons)) customAmounts = importedData.taxiButtons;
-
-                    if (Array.isArray(importedData.routes)) customRoutes = importedData.routes;
-                    else if (Array.isArray(importedData.taxiRoutes)) customRoutes = importedData.taxiRoutes;
-
-                    if (importedData.activeShift !== undefined) activeShift = importedData.activeShift;
-                    else if (importedData.taxiActiveShift !== undefined) activeShift = importedData.taxiActiveShift;
-
-                    if (Array.isArray(importedData.shiftsHistory)) shiftsHistory = importedData.shiftsHistory;
-                    else if (Array.isArray(importedData.taxiShiftsHistory)) shiftsHistory = importedData.taxiShiftsHistory;
-
-                    if (MODE_KEYS.includes(importedData.workMode)) workMode=importedData.workMode;
-                    if (importedData.activeRide && MODE_KEYS.includes(importedData.activeRide.mode)) activeRide=importedData.activeRide;
-                    storedVuelta=importedData.activeVuelta||null;
-                    gpsSession=readGpsSession(importedData.gpsSession);
-                    autoGps=true;
-                    if (Array.isArray(importedData.currentShift)) currentShift = importedData.currentShift;
-                    else if (Array.isArray(importedData.taxiCurrentShift)) currentShift = importedData.taxiCurrentShift;
-                } else {
-                    throw new Error("Formato no reconocido");
-                }
-
-                normalizeStoredRecords();
-                restoreVuelta();
-                reconcileGpsSession();
-                saveAll();
-
-                renderButtons();
-                renderRoutes();
-                renderModeUI();
-                renderShiftUI();
-                updateShiftUI();
-
-                if (masterHistory.length > 0) {
-                    const sorted = masterHistory.slice().sort((a,b) => getRecordTimestamp(b) - getRecordTimestamp(a));
-                    const latest = parseRecordDate(sorted[0]);
-                    selectedDateKey = latest.dateKey;
-                    calendarCursor = new Date(latest.dateKey + 'T00:00:00');
-                }
-                renderDiary();
-
-                calculateStats();
-                renderWeeklyShiftsList();
-                renderChart();
-
-                event.target.value = '';
-                if(el('backup-dialog').open)el('backup-dialog').close();
-                showToast("¡Datos restaurados con éxito!");
-                alert(`✅ ¡Datos restaurados con éxito!\n\nSe procesaron ${masterHistory.length} registros y ${shiftsHistory.length} jornadas.`);
-            } catch(err) { 
-                console.error("Error al importar datos:", err);
-                alert("❌ Error: Archivo inválido o incompatible.");
-                event.target.value = '';
-            }
-        };
-        reader.readAsText(file);
-    }
-
-    function showToast(msg) {
+function showToast(msg) {
         const t = document.getElementById('toast');
         t.innerHTML = `<i class="fa-solid fa-check"></i> ${msg}`;
         t.style.opacity = 1;
